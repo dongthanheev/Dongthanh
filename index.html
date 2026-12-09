@@ -581,7 +581,7 @@ function vSettings(){
 async function listenMode(L){
  const tok=++run,ov=document.createElement('div');ov.className='lm';document.body.appendChild(ov);
  const close=()=>{stopAudio();ov.remove()};
- const R0=[.5,.75,1,1.25];if(!R0.includes(S.set.lrate))S.set.lrate=.75;
+ const R0=[.5,.75,1,1.25,1.5,1.75,2];if(!R0.includes(S.set.lrate))S.set.lrate=.75;
  ov.innerHTML=`<div class="cnt" id="lmc"></div><div id="lmb"></div><div class="lmsp"><span>Tốc độ tiếng Trung</span><div>${R0.map(r=>`<button class="tg lmr" data-r="${r}">${r}×</button>`).join('')}</div></div><button class="btn lt" id="lmx">Dừng</button>`;
  const marks=()=>ov.querySelectorAll('.lmr').forEach(b=>b.classList.toggle('on',+b.dataset.r===S.set.lrate));marks();
  ov.querySelectorAll('.lmr').forEach(b=>b.onclick=()=>{S.set.lrate=+b.dataset.r;save();marks()});
