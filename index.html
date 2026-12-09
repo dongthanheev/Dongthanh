@@ -80,6 +80,10 @@ body.nohz .hz{display:none}
 body.nohz .py{font-size:19px}
 body.novi .vi{display:none}
 body.noen .en{display:none}
+.sc{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:flex-end;margin-bottom:6px}
+.sc .py i{font-style:normal}
+body.nopy .sc .py,body.nohz .sc .hz{display:block}
+body.nohz .sc .py{font-size:14px}
 .vi{margin:8px 0 0;font-weight:500}
 .en{margin:2px 0 0;color:var(--mute);font-size:15px}
 .acts{display:flex;gap:4px;margin-top:8px;border-top:1px solid var(--line);padding-top:6px;flex-wrap:wrap}
@@ -363,32 +367,65 @@ function micResult(){
  if(!said){fbr(id,'Không nghe thấy gì. Bấm <b>Nói</b> rồi đọc to, rõ câu tiếng Trung.');return}
  if(!s.length){fbr(id,`App nghe được: “${esc(said)}”. Máy chưa nhận ra tiếng Trung. Hãy nói to, rõ, sát micro hơn, hoặc bấm <b>Chậm</b> nghe lại mẫu rồi thử lại.`);return}
  const ok=lcsMark(t,s),pct=Math.round(ok.filter(Boolean).length/t.length*100);
- const marked=t.map((c,i)=>`<span class="${ok[i]?'ok':'bad'}">${esc(c)}</span>`).join('');
- fbr(id,`<div class="zh" style="font-size:22px">${marked}</div>Khớp <b>${pct}%</b> · máy nghe thành: <span class="zh">${esc(said)}</span><br>${pct>=90?'<span class="ok">Rất tốt!</span>':pct>=60?'Khá ổn. Nghe lại bản chậm và chú ý các chữ màu đỏ.':'Thử lại: bấm <b>Chậm</b>, nghe kỹ thanh điệu rồi nói lại.'}`);
+ const heard=s.join(''),heardPy=s.map(c=>PYD[c]||'?').join(' ');
+ fbr(id,`<b>Chấm phát âm: ${pct}%</b>${scoreView(x,ok)}<div class="tip">Xanh: máy nghe đúng · Đỏ: máy nghe sai hoặc thiếu</div><div style="margin-top:6px">Máy nghe thành: <span class="zh" style="font-size:18px">${esc(heard)}</span><br><span class="py" style="display:inline">${esc(heardPy)}</span></div><div style="margin-top:6px">${pct>=90?'<span class="ok">Rất tốt!</span>':pct>=60?'Khá ổn. Nghe lại bản chậm và chú ý các chữ màu đỏ.':'Thử lại: bấm <b>Chậm</b>, nghe kỹ thanh điệu rồi nói lại.'}</div>`);
  act();learn(id);if(pct<60)miss(id,false);micCb&&micCb(pct);
 }
-const fbr=(id,h)=>fb(id,h+recRow(id));
-function recRow(id){return recs[id]?`<div class="recrow"><button class="btn sm" data-a="recplay" data-id="${id}">${I.play}Nghe lại giọng tôi</button><button class="btn sm gh" data-a="play" data-id="${id}">${I.play}Giọng mẫu</button><button class="btn sm gh" data-a="reccmp" data-id="${id}">${I.rep}Mẫu rồi tôi</button></div>`:''}
+const scoreH={};
+const fbr=(id,h)=>{scoreH[id]=h;fb(id,h+recRow(id))};
+function recRow(id){
+ const rec=recs[id]?`<button class="btn sm" data-a="recplay" data-id="${id}">${I.play}Nghe lại giọng tôi</button><button class="btn sm gh" data-a="play" data-id="${id}">${I.play}Giọng mẫu</button><button class="btn sm gh" data-a="reccmp" data-id="${id}">${I.rep}Mẫu rồi tôi</button>`:'';
+ const now=!dict&&canRec()&&micMode==='seq'?`<button class="btn sm ${RN&&RN.id===id?'':'gh'}" data-a="recnow" data-id="${id}">${I.rec}${RN&&RN.id===id?'Dừng ghi':recs[id]?'Ghi âm lại':'Ghi âm để nghe lại giọng tôi'}</button>`:'';
+ return rec||now?`<div class="recrow">${rec}${now}</div>`:'';
+}
+const PYD={};
+Object.values(P).forEach(x=>x.w.forEach(w=>{const cs=[...w.h].filter(c=>/[㐀-鿿]/.test(c));if(cs.length===w.p.length)cs.forEach((c,i)=>{if(!PYD[c])PYD[c]=w.p[i]})}));
+function scoreView(x,ok){let k=0;return `<div class="sc">${x.w.map(w=>{const cs=han(w.h);if(!cs.length)return '';const n=cs.length,okc=cs.map((_,i)=>ok[k+i]);k+=n;
+ const syl=w.p.map((sy,i)=>{const idx=w.p.length===n?[i]:(i<w.p.length-1?[i]:Array.from({length:Math.max(1,n-i)},(_,q)=>i+q));return `<i class="${idx.every(j=>okc[j]!==false)?'ok':'bad'}">${esc(sy)}</i>`}).join('');
+ return `<span class="w"><span class="py">${syl}</span><span class="hz">${cs.map((c,i)=>`<span class="${okc[i]?'ok':'bad'}">${esc(c)}</span>`).join('')}</span></span>`}).join('')}</div>`}
 const canRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+let micMode=/Android/i.test(navigator.userAgent)?'seq':'dual';try{const m=localStorage.getItem('zh-micmode');if(m)micMode=m}catch(e){}
+let RN=null;
+function recNow(id){
+ if(RN){if(RN.mr&&RN.mr.state!=='inactive')RN.mr.stop();return}
+ stopAudio();RN={id,mr:null};fb(id,(scoreH[id]||'')+recRow(id)+'<p class="tip">Đang ghi âm… nói lại câu này rồi bấm <b>Dừng ghi</b>.</p>');
+ navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+  const ch=[],mr=new MediaRecorder(stream);RN.mr=mr;
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(ch.length){if(recs[id])URL.revokeObjectURL(recs[id]);recs[id]=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}))}RN=null;fb(id,(scoreH[id]||'')+recRow(id));if(recs[id])playRec(id)};
+  mr.start();setTimeout(()=>{if(mr.state!=='inactive')mr.stop()},10000);
+ }).catch(()=>{RN=null;fb(id,(scoreH[id]||'')+'<p class="bad">Không mở được micro để ghi âm. Hãy cho phép Chrome dùng micro.</p>')});
+}
 let NR=null;
 function micNative(id,btn){
  if(NR){NR.stop();return}
+ const dual=micMode==='dual'&&canRec();
+ if(!SRC&&!canRec()){fb(id,'Trình duyệt này không hỗ trợ micro. Hãy mở bằng Chrome.');return}
  stopAudio();micId=id;micTxt='';micPart='';micOn=true;btn&&btn.classList.add('on');
- fb(id,'Đang ghi âm và nghe… đọc câu này bằng tiếng Trung. Bấm <b>Nói</b> lần nữa để dừng.');
- const st={sr:null,mr:null,stream:null,srDone:true,mrDone:false};
- const fin=()=>{if(st.srDone&&st.mrDone){NR=null;if(micId===id)micResult();else{recPanel(id)}}};
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(SR){try{const r=new SR();r.lang='zh-CN';r.interimResults=true;r.continuous=true;st.sr=r;st.srDone=false;
-  r.onresult=e=>{let fin2='',part='';for(let k=0;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)fin2+=t;else part+=t}micTxt=fin2;micPart=part;fb(id,`Đang nghe… <span class="zh">${esc((fin2+part).trim())}</span>`)};
-  r.onend=()=>{st.srDone=true;if(st.mr&&st.mr.state!=='inactive')st.mr.stop();fin()};r.onerror=()=>{};r.start()}catch(e){st.srDone=true}}
+ fb(id,SRC?'Đang nghe… đọc câu này bằng tiếng Trung. App tự dừng khi bạn nói xong.':'Trình duyệt không hỗ trợ chấm điểm. Đang chỉ ghi âm…');
+ const st={sr:null,mr:null,srDone:!SRC,mrDone:!(dual||!SRC),err:''};
+ const fin=()=>{if(st.srDone&&st.mrDone){NR=null;btn&&btn.classList.remove('on');
+  if(dual&&SRC&&!(micTxt+micPart).trim()&&recs[id]&&/audio-capture|aborted|network|no-speech/.test(st.err)){micMode='seq';try{localStorage.setItem('zh-micmode','seq')}catch(e){}micOn=false;micId=null;fbr(id,'Điện thoại này không cho vừa ghi âm vừa chấm điểm cùng lúc. Từ giờ bấm <b>Nói</b> để chấm điểm trước, sau đó bấm <b>Ghi âm để nghe lại giọng tôi</b>. Bấm <b>Nói</b> để thử lại.');return}
+  if(micId===id)micResult()}};
+ if(SRC){try{const r=new SRC();r.lang='zh-CN';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;st.sr=r;
+  r.onresult=e=>{let f='',pt='';for(let k=0;k<e.results.length;k++){const tx=e.results[k][0].transcript;if(e.results[k].isFinal)f+=tx;else pt+=tx}micTxt=f;micPart=pt;fb(id,`Đang nghe… <span class="zh">${esc((f+pt).trim())}</span>`)};
+  r.onerror=e=>{st.err=(e&&e.error)||'error';if(st.err==='not-allowed'){fb(id,'Bạn chưa cho phép dùng micro. Bấm biểu tượng ổ khóa cạnh địa chỉ web để cho phép.')}};
+  r.onend=()=>{st.srDone=true;if(st.mr&&st.mr.state!=='inactive')st.mr.stop();fin()};
+ }catch(e){st.srDone=true}}
  NR={stop(){try{st.sr&&st.sr.stop()}catch(e){}try{st.mr&&st.mr.state!=='inactive'&&st.mr.stop()}catch(e){}}};
- navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
-  st.stream=stream;const ch=[];const mr=new MediaRecorder(stream);st.mr=mr;
-  mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
-  mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(ch.length){if(recs[id])URL.revokeObjectURL(recs[id]);recs[id]=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}))}st.mrDone=true;fin()};
-  mr.start();if(!NR)mr.stop();
- }).catch(()=>{st.mrDone=true;if(!st.sr){NR=null;micOn=false;micId=null;btn&&btn.classList.remove('on');fb(id,'Không mở được micro. Hãy cho phép trình duyệt dùng micro rồi thử lại.')}else fin()});
- clearTimeout(micTimer);micTimer=setTimeout(()=>{NR&&NR.stop()},9000);
+ const startSR=()=>{try{st.sr&&st.sr.start()}catch(e){st.srDone=true;fin()}};
+ if(!(dual||!SRC)){startSR()}
+ else{
+  if(SRC)startSR();
+  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+   const ch=[],mr=new MediaRecorder(stream);st.mr=mr;
+   mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+   mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(ch.length){if(recs[id])URL.revokeObjectURL(recs[id]);recs[id]=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}))}st.mrDone=true;fin()};
+   mr.start();if(!NR||(st.srDone&&SRC))mr.stop();
+  }).catch(()=>{st.mrDone=true;fin()});
+ }
+ clearTimeout(micTimer);micTimer=setTimeout(()=>{NR&&NR.stop()},10000);
 }
 function mic(id,btn){
  if(!dict&&canRec()){micNative(id,btn);return}
@@ -410,7 +447,7 @@ function words(x){return x.w.map(w=>w.p.length?`<span class="w"><span class="py"
 const ab=(a,id,ic,lb,cls='')=>`<button class="ab ${a} ${cls}" data-a="${a}" data-id="${id}" aria-label="${lb}">${ic}<span>${lb}</span></button>`;
 const recBtn=id=>`<label class="ab rec" aria-label="Ghi âm giọng tôi">${I.rec}<span>Ghi âm</span><input type="file" accept="audio/*" capture="user" data-rec="${id}"></label>`;
 const recs={};
-function recPanel(id){const u=recs[id];if(!u)return;fb(id,`<b>Bản ghi của bạn</b> · nghe lại và so với giọng mẫu<div class="recrow"><button class="btn sm" data-a="recplay" data-id="${id}">${I.play}Nghe lại giọng tôi</button><button class="btn sm gh" data-a="play" data-id="${id}">${I.play}Giọng mẫu</button><button class="btn sm gh" data-a="reccmp" data-id="${id}">${I.rep}Mẫu rồi tôi</button></div>`)}
+function recPanel(id){if(!recs[id])return;fb(id,(scoreH[id]?scoreH[id]:'<b>Bản ghi của bạn</b> · nghe lại và so với giọng mẫu')+recRow(id))}
 let recAudio=null;
 function playRec(id){return new Promise(res=>{try{recAudio&&recAudio.pause()}catch(e){}const a=new Audio(recs[id]);recAudio=a;a.onended=res;a.onerror=res;try{const pr=a.play();pr&&pr.catch&&pr.catch(res)}catch(e){res()}})}
 function card(x,tg){const hk=S.cards[x.id]&&isHard(S.cards[x.id]);return `<article class="ph" id="c-${x.id}"><div class="line" data-a="play" data-id="${x.id}">${words(x)}</div><p class="vi">${esc(x.vi)}</p><p class="en">${esc(x.en)}</p>${tg?`<p class="tip" style="margin:6px 0 0">${esc(tg)}</p>`:''}<div class="acts">${ab('play',x.id,I.play,'Nghe')}${ab('slow',x.id,I.slow,'Chậm')}${ab('shadow',x.id,I.rep,'Nhại')}${ab('mic',x.id,I.mic,'Nói')}${recBtn(x.id)}${ab('star',x.id,I.star,S.star[x.id]?'Đã lưu':'Lưu',(S.star[x.id]?'on ':'')+'st')}${ab('mark',x.id,I.flag,hk?'Câu khó':'Khó',(hk?'on ':'')+'fl')}</div><div class="fb" id="f-${x.id}"></div></article>`}
@@ -570,6 +607,7 @@ mn.addEventListener('click',e=>{
  case 'slow':stopAudio();playId(id,.5).then(()=>act());break;
  case 'shadow':stopAudio();shadow(id);break;
  case 'mic':mic(id,b);break;
+ case 'recnow':recNow(id);break;
  case 'recplay':stopAudio();playRec(id);break;
  case 'reccmp':(async()=>{stopAudio();const tok=++run;await playId(id);if(tok!==run)return;await sleep(400);await playRec(id)})();break;
  case 'star':if(S.star[id])delete S.star[id];else{S.star[id]=1;learn(id)}save();b.classList.toggle('on',!!S.star[id]);b.querySelector('span').textContent=S.star[id]?'Đã lưu':'Lưu';break;
