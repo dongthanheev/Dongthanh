@@ -33,7 +33,7 @@ header.top h1{font-size:19px;margin:0;flex:1;font-weight:700;white-space:nowrap;
 .chip-top svg{width:20px;height:20px}
 main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .wrap{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 28px}
-nav.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs button{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--mute);position:relative}
 nav.tabs button svg{width:24px;height:24px}
 nav.tabs button.on{color:var(--redt);font-weight:700}
@@ -80,6 +80,14 @@ body.nohz .hz{display:none}
 body.nohz .py{font-size:19px}
 body.novi .vi{display:none}
 body.noen .en{display:none}
+.btn{text-decoration:none}
+.fixbox{background:color-mix(in srgb,var(--bad) 10%,var(--card));border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px}
+.hint{margin-top:8px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;background:var(--card)}
+.aibar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 4px;margin-top:12px}
+#aiin{width:100%;font:16px/1.4 'Noto Sans SC','Be Vietnam Pro',sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);resize:none}
+#aiin:focus{outline:2px solid var(--red);border-color:transparent}
+.aipy{font-size:14px}
+.btn.on{background:var(--red);color:#fff}
 .sc{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:flex-end;margin-bottom:6px}
 .sc .py i{font-style:normal}
 body.nopy .sc .py,body.nohz .sc .hz{display:block}
@@ -168,6 +176,7 @@ label.ab{cursor:pointer}
 <nav class="tabs" id="nv">
 <button data-nav="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Học</button>
 <button data-nav="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Ôn tập<span class="badge" id="bdg" hidden></span></button>
+<button data-nav="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>Trợ lý</button>
 <button data-nav="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Sổ tay</button>
 <button data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Cài đặt</button>
 </nav>
@@ -457,7 +466,144 @@ dialog:[
 {r:'A',s:'哪里:nǎ+li 哪里:nǎ+li ， 还:hái 不:bú 太:tài 好:hǎo 。',vi:'Đâu có, vẫn chưa giỏi lắm.',en:'Not at all, still not very good.'},
 {r:'B',s:'你:nǐ 有:yǒu 什么:shén+me 爱好:ài+hào ？',vi:'Bạn có sở thích gì?',en:'What are your hobbies?'},
 {r:'A',s:'我:wǒ 喜欢:xǐ+huan 看:kàn 电影:diàn+yǐng 。 我们:wǒ+men 加:jiā 个:ge 微信:wēi+xìn 吧:ba ！',vi:'Tôi thích xem phim. Mình kết bạn WeChat nhé!',en:"I like movies. Let's add each other on WeChat!"},
-{r:'B',s:'好:hǎo 啊:a ！',vi:'Được thôi!',en:'Sure!'}]}
+{r:'B',s:'好:hǎo 啊:a ！',vi:'Được thôi!',en:'Sure!'}]},
+{id:'gd',seal:'家人',title:'Gia đình',en:'Family',roles:{A:'Lan',B:'Vương Minh'},
+phrases:[
+{s:'你:nǐ 家:jiā 有:yǒu 几:jǐ 口:kǒu 人:rén ？',vi:'Nhà bạn có mấy người?',en:'How many people are in your family?'},
+{s:'我:wǒ 家:jiā 有:yǒu 四:sì 口:kǒu 人:rén 。',vi:'Nhà tôi có bốn người.',en:'There are four of us.'},
+{s:'爸爸:bà+ba 、 妈妈:mā+ma 、 哥哥:gē+ge 和:hé 我:wǒ 。',vi:'Bố, mẹ, anh trai và tôi.',en:'Dad, Mom, my older brother and me.'},
+{s:'你:nǐ 结婚:jié+hūn 了:le 吗:ma ？',vi:'Bạn kết hôn chưa?',en:'Are you married?'},
+{s:'我:wǒ 还:hái 没有:méi+yǒu 结婚:jié+hūn 。',vi:'Tôi chưa kết hôn.',en:"I'm not married yet."},
+{s:'你:nǐ 有:yǒu 孩子:hái+zi 吗:ma ？',vi:'Bạn có con chưa?',en:'Do you have children?'},
+{s:'我:wǒ 有:yǒu 一:yí 个:ge 女儿:nǚ+ér 。',vi:'Tôi có một con gái.',en:'I have a daughter.'},
+{s:'她:tā 今年:jīn+nián 五:wǔ 岁:suì 。',vi:'Năm nay cháu 5 tuổi.',en:"She's five this year."},
+{s:'我:wǒ 爸爸:bà+ba 是:shì 医生:yī+shēng 。',vi:'Bố tôi là bác sĩ.',en:'My father is a doctor.'},
+{s:'我:wǒ 很:hěn 想:xiǎng 家:jiā 。',vi:'Tôi rất nhớ nhà.',en:'I really miss home.'}],
+grammar:[
+{t:'几 và 多少: mấy, bao nhiêu',te:'几 vs 多少',pat:'几 + lượng từ · 多少 + danh từ',vi:'几 (jǐ) hỏi số nhỏ, thường dưới 10, và cần lượng từ phía sau. 多少 (duōshao) hỏi số lớn hoặc chưa đoán được, có thể bỏ lượng từ.',en:'几 asks about small numbers and needs a measure word. 多少 is for larger or unknown amounts.',ex:[
+{s:'你:nǐ 有:yǒu 几:jǐ 个:ge 孩子:hái+zi ？',vi:'Bạn có mấy con?',en:'How many kids do you have?'},
+{s:'你们:nǐ+men 公司:gōng+sī 有:yǒu 多少:duō+shao 人:rén ？',vi:'Công ty bạn có bao nhiêu người?',en:'How many people work at your company?'},
+{s:'你:nǐ 几:jǐ 岁:suì 了:le ？',vi:'Cháu mấy tuổi rồi? (hỏi trẻ em)',en:'How old are you? (to a child)'}]},
+{t:'没(有): không có, chưa',te:'没(有): not have / have not',pat:'没有 + danh từ · 还没 + động từ',vi:'有 phủ định bằng 没有, không dùng 不有. 还没 + động từ nghĩa là "vẫn chưa…".',en:'The negative of 有 is 没有 (never 不有). 还没 + verb means "not yet".',ex:[
+{s:'我:wǒ 没有:méi+yǒu 兄弟:xiōng+dì 。',vi:'Tôi không có anh em trai.',en:"I don't have brothers."},
+{s:'他:tā 还:hái 没:méi 来:lái 。',vi:'Anh ấy vẫn chưa đến.',en:"He hasn't come yet."},
+{s:'我:wǒ 还:hái 没:méi 吃饭:chī+fàn 。',vi:'Tôi chưa ăn cơm.',en:"I haven't eaten yet."}]},
+{t:'的: của',te:'的: possession',pat:'我的手机 · 我妈妈',vi:'的 (de) chỉ sở hữu. Với người thân, bạn bè thân thì thường bỏ 的: nói 我妈妈, không cần 我的妈妈.',en:'的 marks possession. With family and close friends it is usually dropped: 我妈妈.',ex:[
+{s:'这:zhè 是:shì 我:wǒ 的:de 手机:shǒu+jī 。',vi:'Đây là điện thoại của tôi.',en:'This is my phone.'},
+{s:'我:wǒ 妈妈:mā+ma 是:shì 老师:lǎo+shī 。',vi:'Mẹ tôi là giáo viên.',en:'My mom is a teacher.'},
+{s:'他:tā 是:shì 我:wǒ 朋友:péng+you 。',vi:'Anh ấy là bạn tôi.',en:"He's my friend."}]}],
+dialog:[
+{r:'B',s:'你:nǐ 家:jiā 有:yǒu 几:jǐ 口:kǒu 人:rén ？',vi:'Nhà bạn có mấy người?',en:'How many people are in your family?'},
+{r:'A',s:'我:wǒ 家:jiā 有:yǒu 四:sì 口:kǒu 人:rén 。 你:nǐ 呢:ne ？',vi:'Nhà tôi có bốn người. Còn bạn?',en:'Four. And yours?'},
+{r:'B',s:'三:sān 口:kǒu 人:rén ： 我:wǒ 、 我:wǒ 太太:tài+tai 和:hé 我:wǒ 儿子:ér+zi 。',vi:'Ba người: tôi, vợ tôi và con trai tôi.',en:'Three: me, my wife and my son.'},
+{r:'A',s:'你:nǐ 儿子:ér+zi 几:jǐ 岁:suì 了:le ？',vi:'Con trai bạn mấy tuổi rồi?',en:'How old is your son?'},
+{r:'B',s:'他:tā 今年:jīn+nián 六:liù 岁:suì 。 你:nǐ 结婚:jié+hūn 了:le 吗:ma ？',vi:'Năm nay cháu 6 tuổi. Bạn kết hôn chưa?',en:'Six this year. Are you married?'},
+{r:'A',s:'我:wǒ 还:hái 没有:méi+yǒu 结婚:jié+hūn 。',vi:'Tôi chưa kết hôn.',en:"Not yet."},
+{r:'B',s:'你:nǐ 家人:jiā+rén 都:dōu 在:zài 越南:yuè+nán 吗:ma ？',vi:'Gia đình bạn đều ở Việt Nam à?',en:'Is your family all in Vietnam?'},
+{r:'A',s:'对:duì ， 我:wǒ 很:hěn 想:xiǎng 家:jiā 。',vi:'Đúng, tôi rất nhớ nhà.',en:'Yes, I miss home a lot.'}]},
+{id:'tt',seal:'天气',title:'Thời tiết',en:'Weather',roles:{A:'Bạn',B:'Tiểu Lý'},
+phrases:[
+{s:'今天:jīn+tiān 天气:tiān+qì 怎么样:zěn+me+yàng ？',vi:'Hôm nay thời tiết thế nào?',en:"How's the weather today?"},
+{s:'今天:jīn+tiān 很:hěn 热:rè 。',vi:'Hôm nay nóng.',en:"It's hot today."},
+{s:'外面:wài+mian 下雨:xià+yǔ 了:le 。',vi:'Ngoài trời mưa rồi.',en:"It's raining outside."},
+{s:'明天:míng+tiān 会:huì 下雨:xià+yǔ 吗:ma ？',vi:'Mai có mưa không?',en:'Will it rain tomorrow?'},
+{s:'别:bié 忘:wàng 了:le 带:dài 伞:sǎn 。',vi:'Đừng quên mang ô.',en:"Don't forget your umbrella."},
+{s:'今天:jīn+tiān 比:bǐ 昨天:zuó+tiān 冷:lěng 。',vi:'Hôm nay lạnh hơn hôm qua.',en:"It's colder than yesterday."},
+{s:'这里:zhè+lǐ 的:de 冬天:dōng+tiān 冷:lěng 不:bu 冷:lěng ？',vi:'Mùa đông ở đây có lạnh không?',en:'Is winter cold here?'},
+{s:'我:wǒ 最:zuì 喜欢:xǐ+huan 秋天:qiū+tiān 。',vi:'Tôi thích mùa thu nhất.',en:'Autumn is my favorite.'},
+{s:'多:duō 穿:chuān 点儿:diǎnr 衣服:yī+fu 。',vi:'Mặc thêm áo vào.',en:'Wear some more clothes.'},
+{s:'天气:tiān+qì 越来越:yuè+lái+yuè 冷:lěng 了:le 。',vi:'Trời ngày càng lạnh.',en:"It's getting colder and colder."}],
+grammar:[
+{t:'So sánh với 比',te:'Comparisons with 比',pat:'A + 比 + B + tính từ',vi:'A 比 B + tính từ nghĩa là "A … hơn B". Không đặt 很 trước tính từ trong câu so sánh.',en:'A 比 B + adjective = "A is more … than B". Never put 很 before the adjective here.',ex:[
+{s:'我:wǒ 比:bǐ 他:tā 高:gāo 。',vi:'Tôi cao hơn anh ấy.',en:"I'm taller than him."},
+{s:'今天:jīn+tiān 比:bǐ 昨天:zuó+tiān 热:rè 。',vi:'Hôm nay nóng hơn hôm qua.',en:"Today is hotter than yesterday."},
+{s:'地铁:dì+tiě 比:bǐ 打车:dǎ+chē 便宜:pián+yi 。',vi:'Đi tàu điện rẻ hơn đi taxi.',en:'The subway is cheaper than a taxi.'}]},
+{t:'Câu hỏi A 不 A',te:'A-not-A questions',pat:'冷不冷 · 是不是 · 好不好',vi:'Lặp lại động từ hoặc tính từ với 不 ở giữa để hỏi có/không, thay cho 吗. 不 ở giữa đọc nhẹ (bu).',en:'Repeat the verb/adjective with 不 in between to ask yes/no, instead of 吗. The middle 不 is unstressed.',ex:[
+{s:'你:nǐ 忙:máng 不:bu 忙:máng ？',vi:'Bạn có bận không?',en:'Are you busy?'},
+{s:'你:nǐ 是:shì 不:bu 是:shì 老师:lǎo+shī ？',vi:'Bạn có phải giáo viên không?',en:'Are you a teacher?'},
+{s:'好:hǎo 不:bu 好:hǎo ？',vi:'Được không?',en:'OK?'}]},
+{t:'了 cuối câu: tình huống thay đổi',te:'Sentence-final 了: change of state',pat:'Câu + 了',vi:'了 ở cuối câu báo một tình huống mới vừa xuất hiện, giống "… rồi".',en:'了 at the end signals a new situation: "now…".',ex:[
+{s:'下雨:xià+yǔ 了:le 。',vi:'Mưa rồi.',en:"It's raining now."},
+{s:'天:tiān 黑:hēi 了:le 。',vi:'Trời tối rồi.',en:"It's dark now."},
+{s:'我:wǒ 饿:è 了:le 。',vi:'Tôi đói rồi.',en:"I'm hungry now."}]}],
+dialog:[
+{r:'A',s:'今天:jīn+tiān 天气:tiān+qì 怎么样:zěn+me+yàng ？',vi:'Hôm nay thời tiết thế nào?',en:"How's the weather today?"},
+{r:'B',s:'有点儿:yǒu+diǎnr 冷:lěng ， 比:bǐ 昨天:zuó+tiān 冷:lěng 。',vi:'Hơi lạnh, lạnh hơn hôm qua.',en:"A bit cold, colder than yesterday."},
+{r:'A',s:'明天:míng+tiān 会:huì 下雨:xià+yǔ 吗:ma ？',vi:'Mai có mưa không?',en:'Will it rain tomorrow?'},
+{r:'B',s:'会:huì ， 别:bié 忘:wàng 了:le 带:dài 伞:sǎn 。',vi:'Có, đừng quên mang ô.',en:"Yes, don't forget your umbrella."},
+{r:'A',s:'这里:zhè+lǐ 的:de 冬天:dōng+tiān 冷:lěng 不:bu 冷:lěng ？',vi:'Mùa đông ở đây có lạnh không?',en:'Is winter cold here?'},
+{r:'B',s:'很:hěn 冷:lěng ！ 你:nǐ 要:yào 多:duō 穿:chuān 点儿:diǎnr 衣服:yī+fu 。',vi:'Rất lạnh! Bạn phải mặc ấm vào.',en:'Very cold! Wear warm clothes.'},
+{r:'A',s:'越南:yuè+nán 现在:xiàn+zài 很:hěn 热:rè 。',vi:'Việt Nam bây giờ đang nóng lắm.',en:"It's very hot in Vietnam now."},
+{r:'B',s:'真:zhēn 羡慕:xiàn+mù 你:nǐ ！',vi:'Ghen tị với bạn thật!',en:'I envy you!'}]},
+{id:'benh',seal:'看病',title:'Đi khám bệnh',en:'Seeing a doctor',roles:{A:'Bạn',B:'Bác sĩ'},
+phrases:[
+{s:'我:wǒ 不:bù 舒服:shū+fu 。',vi:'Tôi thấy không khỏe.',en:"I don't feel well."},
+{s:'我:wǒ 头疼:tóu+téng 。',vi:'Tôi đau đầu.',en:'I have a headache.'},
+{s:'我:wǒ 发烧:fā+shāo 了:le 。',vi:'Tôi bị sốt.',en:'I have a fever.'},
+{s:'我:wǒ 咳嗽:ké+sou 得:de 很:hěn 厉害:lì+hai 。',vi:'Tôi ho nhiều lắm.',en:"I'm coughing badly."},
+{s:'你:nǐ 哪儿:nǎr 不:bù 舒服:shū+fu ？',vi:'Bạn khó chịu ở đâu?',en:"What's wrong?"},
+{s:'从:cóng 什么:shén+me 时候:shí+hou 开始:kāi+shǐ 的:de ？',vi:'Bắt đầu từ khi nào?',en:'When did it start?'},
+{s:'从:cóng 昨天:zuó+tiān 晚上:wǎn+shang 开始:kāi+shǐ 的:de 。',vi:'Từ tối hôm qua.',en:'Since last night.'},
+{s:'我:wǒ 对:duì 青霉素:qīng+méi+sù 过敏:guò+mǐn 。',vi:'Tôi dị ứng penicillin.',en:"I'm allergic to penicillin."},
+{s:'这个:zhè+ge 药:yào 一:yì 天:tiān 吃:chī 几:jǐ 次:cì ？',vi:'Thuốc này một ngày uống mấy lần?',en:'How many times a day do I take this?'},
+{s:'附近:fù+jìn 有:yǒu 药店:yào+diàn 吗:ma ？',vi:'Gần đây có hiệu thuốc không?',en:'Is there a pharmacy nearby?'}],
+grammar:[
+{t:'Động từ + 得 + mức độ',te:'Verb + 得 + degree',pat:'说得很好 · 咳嗽得很厉害',vi:'得 (de) đứng sau động từ để nói việc đó được làm thế nào, ở mức độ nào.',en:'得 after a verb introduces how well / how much the action is done.',ex:[
+{s:'你:nǐ 说:shuō 得:de 很:hěn 好:hǎo 。',vi:'Bạn nói rất tốt.',en:'You speak very well.'},
+{s:'他:tā 跑:pǎo 得:de 很:hěn 快:kuài 。',vi:'Anh ấy chạy rất nhanh.',en:'He runs fast.'},
+{s:'我:wǒ 睡:shuì 得:de 不:bù 好:hǎo 。',vi:'Tôi ngủ không ngon.',en:"I didn't sleep well."}]},
+{t:'从…开始: bắt đầu từ…',te:'从…开始: starting from…',pat:'从 + thời điểm + 开始',vi:'从 (cóng) là "từ", 开始 (kāishǐ) là "bắt đầu". Hỏi: 从什么时候开始的？',en:'从 = from, 开始 = start. Ask: 从什么时候开始的？',ex:[
+{s:'从:cóng 明天:míng+tiān 开始:kāi+shǐ 。',vi:'Bắt đầu từ ngày mai.',en:'Starting tomorrow.'},
+{s:'从:cóng 上:shàng 星期:xīng+qī 开始:kāi+shǐ 的:de 。',vi:'Bắt đầu từ tuần trước.',en:'It started last week.'},
+{s:'我:wǒ 从:cóng 今天:jīn+tiān 开始:kāi+shǐ 学:xué 中文:zhōng+wén 。',vi:'Tôi bắt đầu học tiếng Trung từ hôm nay.',en:'I start learning Chinese today.'}]},
+{t:'Số lần: số + 次',te:'How often: number + 次',pat:'一天 + 三次',vi:'次 (cì) là "lần". Hỏi: 几次？ Mỗi ngày: 一天 hoặc 每天.',en:'次 means "times". Ask 几次？ Per day: 一天 / 每天.',ex:[
+{s:'一:yì 天:tiān 三:sān 次:cì 。',vi:'Mỗi ngày ba lần.',en:'Three times a day.'},
+{s:'每:měi 天:tiān 吃:chī 一:yí 次:cì 。',vi:'Mỗi ngày uống một lần.',en:'Take it once a day.'},
+{s:'我:wǒ 去:qù 了:le 两:liǎng 次:cì 。',vi:'Tôi đã đi hai lần.',en:'I went twice.'}]}],
+dialog:[
+{r:'B',s:'你:nǐ 哪儿:nǎr 不:bù 舒服:shū+fu ？',vi:'Bạn khó chịu ở đâu?',en:"What's wrong?"},
+{r:'A',s:'我:wǒ 头疼:tóu+téng ， 还:hái 发烧:fā+shāo 了:le 。',vi:'Tôi đau đầu, còn bị sốt nữa.',en:'I have a headache and a fever.'},
+{r:'B',s:'从:cóng 什么:shén+me 时候:shí+hou 开始:kāi+shǐ 的:de ？',vi:'Bắt đầu từ khi nào?',en:'When did it start?'},
+{r:'A',s:'从:cóng 昨天:zuó+tiān 晚上:wǎn+shang 开始:kāi+shǐ 的:de 。',vi:'Từ tối hôm qua.',en:'Since last night.'},
+{r:'B',s:'咳嗽:ké+sou 吗:ma ？',vi:'Có ho không?',en:'Any cough?'},
+{r:'A',s:'有点儿:yǒu+diǎnr 咳嗽:ké+sou 。',vi:'Hơi ho.',en:'A little.'},
+{r:'B',s:'你:nǐ 感冒:gǎn+mào 了:le 。 多:duō 喝:hē 水:shuǐ ， 多:duō 休息:xiū+xi 。',vi:'Bạn bị cảm rồi. Uống nhiều nước, nghỉ ngơi nhiều.',en:"You've caught a cold. Drink water and rest."},
+{r:'A',s:'这个:zhè+ge 药:yào 一:yì 天:tiān 吃:chī 几:jǐ 次:cì ？',vi:'Thuốc này một ngày uống mấy lần?',en:'How many times a day?'},
+{r:'B',s:'一:yì 天:tiān 三:sān 次:cì ， 饭:fàn 后:hòu 吃:chī 。',vi:'Ngày ba lần, uống sau ăn.',en:'Three times a day, after meals.'}]},
+{id:'sb',seal:'机场',title:'Ở sân bay',en:'At the airport',roles:{A:'Bạn',B:'Nhân viên'},
+phrases:[
+{s:'在:zài 哪儿:nǎr 办理:bàn+lǐ 登机:dēng+jī 手续:shǒu+xù ？',vi:'Làm thủ tục lên máy bay ở đâu?',en:'Where do I check in?'},
+{s:'我:wǒ 要:yào 托运:tuō+yùn 一:yí 个:ge 箱子:xiāng+zi 。',vi:'Tôi muốn ký gửi một vali.',en:"I'd like to check one suitcase."},
+{s:'我:wǒ 想:xiǎng 要:yào 靠:kào 窗:chuāng 的:de 座位:zuò+wèi 。',vi:'Tôi muốn ghế cạnh cửa sổ.',en:"I'd like a window seat."},
+{s:'几:jǐ 号:hào 登机口:dēng+jī+kǒu ？',vi:'Cửa lên máy bay số mấy?',en:'Which gate?'},
+{s:'飞机:fēi+jī 几:jǐ 点:diǎn 起飞:qǐ+fēi ？',vi:'Máy bay mấy giờ cất cánh?',en:'What time does the plane take off?'},
+{s:'航班:háng+bān 延误:yán+wù 了:le 吗:ma ？',vi:'Chuyến bay có bị trễ không?',en:'Is the flight delayed?'},
+{s:'行李:xíng+li 在:zài 哪儿:nǎr 取:qǔ ？',vi:'Lấy hành lý ở đâu?',en:'Where is baggage claim?'},
+{s:'我:wǒ 的:de 行李:xíng+li 不见:bú+jiàn 了:le 。',vi:'Hành lý của tôi bị thất lạc.',en:'My luggage is missing.'},
+{s:'我:wǒ 来:lái 中国:zhōng+guó 旅游:lǚ+yóu 。',vi:'Tôi đến Trung Quốc du lịch.',en:"I'm here as a tourist."},
+{s:'我:wǒ 住:zhù 一:yí 个:ge 星期:xīng+qī 。',vi:'Tôi ở một tuần.',en:"I'm staying for a week."}],
+grammar:[
+{t:'几 + đơn vị: số mấy, mấy…',te:'几 + unit: which number / how many',pat:'几号 · 几点 · 几天',vi:'几 ghép với 号 (số, ngày), 点 (giờ), 天 (ngày) để hỏi con số.',en:'几 combines with 号 (number/date), 点 (o\'clock), 天 (days) to ask for a number.',ex:[
+{s:'今天:jīn+tiān 几:jǐ 号:hào ？',vi:'Hôm nay ngày mấy?',en:"What's the date today?"},
+{s:'你:nǐ 住:zhù 几:jǐ 天:tiān ？',vi:'Bạn ở mấy ngày?',en:'How many days are you staying?'},
+{s:'你:nǐ 的:de 座位:zuò+wèi 是:shì 几:jǐ 号:hào ？',vi:'Ghế của bạn số mấy?',en:"What's your seat number?"}]},
+{t:'来 / 去 + nơi + mục đích',te:'来/去 + place + purpose',pat:'来中国 + 旅游',vi:'Nói đi đâu để làm gì: 来/去 + nơi chốn + việc làm. Không cần từ "để".',en:'Say where you go and why: 来/去 + place + activity, no word for "to/in order to".',ex:[
+{s:'我:wǒ 去:qù 上海:shàng+hǎi 出差:chū+chāi 。',vi:'Tôi đi Thượng Hải công tác.',en:"I'm going to Shanghai on business."},
+{s:'他:tā 来:lái 越南:yuè+nán 学习:xué+xí 。',vi:'Anh ấy đến Việt Nam học.',en:'He came to Vietnam to study.'},
+{s:'我们:wǒ+men 去:qù 饭店:fàn+diàn 吃饭:chī+fàn 。',vi:'Chúng tôi đi nhà hàng ăn cơm.',en:"We're going to a restaurant to eat."}]},
+{t:'Cụm mô tả + 的 + danh từ',te:'Description + 的 + noun',pat:'靠窗的座位',vi:'Phần mô tả đứng TRƯỚC danh từ và nối bằng 的, ngược với tiếng Việt: "ghế cạnh cửa sổ" thành 靠窗的座位.',en:'The description comes BEFORE the noun, joined by 的.',ex:[
+{s:'靠:kào 窗:chuāng 的:de 座位:zuò+wèi',vi:'ghế cạnh cửa sổ',en:'a window seat'},
+{s:'红色:hóng+sè 的:de 箱子:xiāng+zi',vi:'vali màu đỏ',en:'the red suitcase'},
+{s:'去:qù 北京:běi+jīng 的:de 飞机:fēi+jī',vi:'máy bay đi Bắc Kinh',en:'the plane to Beijing'}]}],
+dialog:[
+{r:'B',s:'您好:nín+hǎo ， 请:qǐng 出示:chū+shì 您:nín 的:de 护照:hù+zhào 。',vi:'Xin chào, vui lòng xuất trình hộ chiếu.',en:'Hello, your passport please.'},
+{r:'A',s:'给:gěi 您:nín 。',vi:'Gửi anh/chị.',en:'Here you are.'},
+{r:'B',s:'有:yǒu 行李:xíng+li 要:yào 托运:tuō+yùn 吗:ma ？',vi:'Có hành lý cần ký gửi không?',en:'Any bags to check?'},
+{r:'A',s:'有:yǒu ， 一:yí 个:ge 箱子:xiāng+zi 。 我:wǒ 想:xiǎng 要:yào 靠:kào 窗:chuāng 的:de 座位:zuò+wèi 。',vi:'Có, một vali. Tôi muốn ghế cạnh cửa sổ.',en:"Yes, one suitcase. I'd like a window seat."},
+{r:'B',s:'好的:hǎo+de 。 这:zhè 是:shì 您:nín 的:de 登机牌:dēng+jī+pái 。',vi:'Vâng. Đây là thẻ lên máy bay của quý khách.',en:"Sure. Here's your boarding pass."},
+{r:'A',s:'几:jǐ 号:hào 登机口:dēng+jī+kǒu ？',vi:'Cửa số mấy?',en:'Which gate?'},
+{r:'B',s:'二十八:èr+shí+bā 号:hào 。 十:shí 点:diǎn 开始:kāi+shǐ 登机:dēng+jī 。',vi:'Cửa số 28. 10 giờ bắt đầu lên máy bay.',en:'Gate 28. Boarding starts at 10.'},
+{r:'A',s:'谢谢:xiè+xie ！',vi:'Cảm ơn!',en:'Thanks!'}]}
 ];
 
 /* ---------- helpers ---------- */
@@ -636,12 +782,12 @@ function toggles(){return `<div class="tools">${[['py','Pinyin'],['hz','Chữ H�
 function head(){
  const g=S.days[today()]||0,G=S.set.goal,st=streak();
  const back=view.n==='lesson'?`<button class="back" data-a="home" aria-label="Quay lại">${I.back}</button>`:'';
- const t={home:'Nói tiếng Trung',review:'Ôn tập',saved:'Sổ tay câu',settings:'Cài đặt'}[view.n]||(LESSONS.find(l=>l.id===view.id)||{}).title;
+ const t={home:'Nói tiếng Trung',review:'Ôn tập',ai:'Trợ lý AI',saved:'Sổ tay câu',settings:'Cài đặt'}[view.n]||(LESSONS.find(l=>l.id===view.id)||{}).title;
  hd.innerHTML=`${back}<h1>${esc(t)}</h1><span class="chip-top" title="Chuỗi ngày học">${I.flame}${st}</span><span class="chip-top" title="Mục tiêu hôm nay">${Math.min(g,G)}/${G}</span>`;
  const n=due().length,b=$('#bdg');b.hidden=!n;b.textContent=n;
  document.querySelectorAll('#nv button').forEach(x=>x.classList.toggle('on',x.dataset.nav===(view.n==='lesson'?'home':view.n)));
 }
-function render(){bodyCls();head();const f={home:vHome,lesson:vLesson,review:vReview,saved:vSaved,settings:vSettings}[view.n];mn.innerHTML=`<div class="wrap">${f()}</div>`}
+function render(){bodyCls();head();const f={home:vHome,lesson:vLesson,review:vReview,ai:vAI,saved:vSaved,settings:vSettings}[view.n];mn.innerHTML=`<div class="wrap">${f()}</div>`}
 function go(v){stopAudio();Object.keys(view).forEach(k=>delete view[k]);Object.assign(view,v);render();mn.scrollTop=0}
 
 function vHome(){
@@ -650,7 +796,7 @@ function vHome(){
  return `</div><section class="hero"><div class="in"><div class="ring"><svg viewBox="0 0 108 108"><circle cx="54" cy="54" r="46" fill="none" stroke="#ffffff33" stroke-width="10"/><circle cx="54" cy="54" r="46" fill="none" stroke="#f2b632" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}"/></svg><b>${Math.min(g,G)}<small>/ ${G} lượt</small></b></div><div><h2>${st?`Chuỗi ${st} ngày`:'Bắt đầu hôm nay'}</h2><p>${msg}</p>${n?`<button class="btn lt" data-a="rstart" data-g="due">Ôn ${n} câu đến hạn</button>`:`<button class="btn lt" data-a="open" data-id="${(LESSONS.find(L=>L.phrases.some(x=>!S.cards[x.id]))||LESSONS[0]).id}">Học tiếp</button>`}</div></div></section><div class="wrap">
  ${(()=>{const G=groups();return G.all.length?`<div class="weak" style="margin-top:0"><button class="h" data-a="rgo" data-g="hard"><b>${G.hard.length}</b>Câu khó</button><button class="f" data-a="rgo" data-g="forgot"><b>${G.forgot.length}</b>Đã quên</button></div>`:''})()}
  <h3 class="sec">Bài học</h3><div class="lessons">${LESSONS.map(L=>{const k=L.phrases.filter(x=>S.cards[x.id]).length;return `<button class="lcard" data-a="open" data-id="${L.id}"><span class="seal zh">${esc(L.seal)}</span><span><h4>${esc(L.title)}</h4><span class="s">${esc(L.en)} · ${L.phrases.length} câu · ${L.grammar.length} mẫu ngữ pháp · hội thoại</span><span class="bar"><i style="width:${k/L.phrases.length*100}%"></i></span><span class="s">${k}/${L.phrases.length} câu đã học</span></span></button>`}).join('')}</div>
- <p class="note">Bản thử với 8 bài theo chủ đề. Âm thanh dùng giọng đọc tiếng Trung có sẵn trên điện thoại. Tiến độ được lưu trên máy này${dbRef?' và trong tài khoản Claude của bạn':''}.</p>`;
+ <p class="note">Bản thử với 12 bài theo chủ đề. Âm thanh dùng giọng đọc tiếng Trung có sẵn trên điện thoại. Tiến độ được lưu trên máy này${dbRef?' và trong tài khoản Claude của bạn':''}.</p>`;
 }
 
 function vLesson(){
@@ -754,6 +900,66 @@ function vSettings(){
  <div class="set"><div><span><b>Xóa tiến độ</b><br><span class="tip">Xóa lịch ôn, sổ tay và chuỗi ngày học</span></span><button class="btn sm gh" data-a="reset">${resetArm?'Bấm lần nữa để xóa':'Xóa'}</button></div></div>`;
 }
 
+/* AI speaking partner (uses the viewer's Claude account through the `sample` capability) */
+const CLAUDE_URL='https://claude.ai/artifact/DqG5LT2gZXAQoQwCa6LBL9';
+let sampleFn=null,sampleState=window.claude&&window.claude.use?'loading':'none';
+const AI={topic:null,turns:[],busy:false,ctl:null,err:'',draft:''};
+let chatMic=false,chatBase='',chatFinal='';
+function topics(){return [{id:'free',title:'Tự do',en:'Anything',desc:'free everyday small talk; let the learner lead'},...LESSONS.map(L=>({id:L.id,title:L.title,en:L.en,desc:L.en+' ('+L.title+')'}))]}
+function rules(t){return `You are "Tiểu Mai", a warm, patient Mandarin speaking partner for a Vietnamese beginner (about HSK 1-2) who learns SPOKEN Chinese only, no writing.
+Conversation topic: ${t.desc}. When the topic suggests it, play the other person (waiter, shopkeeper, driver, doctor, hotel clerk, airport staff, a new friend...).
+Every turn: answer the learner naturally in 1-2 SHORT sentences of simple Mandarin (HSK 1-3 words), then usually ask one easy question so the conversation keeps going.
+The learner may write Chinese characters, pinyin, Vietnamese or English. If their last message had a mistake or was not in Chinese, give a short, kind correction in Vietnamese in "fix", including the correct Chinese sentence and its pinyin. Otherwise "fix" is "".
+Reply with ONLY this JSON object and nothing else:
+{"zh":"your reply in simplified Chinese","py":"its pinyin with tone marks, syllables separated by spaces, no punctuation","vi":"Vietnamese translation","en":"English translation","fix":"","hint":{"zh":"a short natural reply the learner could say next","py":"its pinyin with tone marks","vi":"its Vietnamese meaning"}}`}
+const pyColor=py=>String(py||'').split(/\s+/).filter(Boolean).map(x=>`<i class="t${tone(x)}">${esc(x)}</i>`).join(' ');
+function aiBubble(t,k){
+ if(t.role==='user')return `<div class="bub me"><div class="who">Bạn</div><div class="zh" style="font-size:18px">${esc(t.content)}</div></div>`;
+ const d=t.data;
+ return `<div class="bub"><div class="who">Tiểu Mai</div>${d.fix?`<div class="fixbox"><b>Sửa lỗi:</b> ${esc(d.fix)}</div>`:''}<div class="aipy py">${pyColor(d.py)}</div><div class="hz">${esc(d.zh)}</div><p class="vi">${esc(d.vi)}</p><p class="en">${esc(d.en)}</p><div class="acts" style="border:0;padding:0;margin-top:4px"><button class="ab" data-a="aiplay" data-k="${k}">${I.play}<span>Nghe</span></button><button class="ab" data-a="aislow" data-k="${k}">${I.slow}<span>Chậm</span></button></div>${d.hint&&d.hint.zh?`<div class="hint"><span class="tip">Gợi ý trả lời:</span><div class="py">${pyColor(d.hint.py)}</div><div class="zh" style="font-size:18px">${esc(d.hint.zh)}</div><div class="tip">${esc(d.hint.vi||'')}</div><div class="row" style="margin-top:6px"><button class="btn sm gh" data-a="aihintplay" data-k="${k}">${I.play}Nghe</button><button class="btn sm gh" data-a="aiuse" data-k="${k}">Dùng câu này</button></div></div>`:''}</div>`;
+}
+function vAI(){
+ if(sampleState==='none')return `<section class="g"><h4>Trợ lý AI luyện nói</h4><p class="vi">Trợ lý dùng tài khoản Claude của bạn để trả lời, nên chỉ chạy khi mở app qua link Claude. Bài học, ôn tập và mọi tính năng khác vẫn dùng bình thường ở đây.</p><div class="row"><a class="btn" href="${CLAUDE_URL}" target="_blank" rel="noopener">Mở trợ lý trong Claude</a></div><p class="tip">Tiến độ học ở hai nơi được lưu riêng.</p></section>`;
+ if(sampleState==='loading')return `<div class="empty"><b>Đang kết nối trợ lý…</b>Chờ vài giây.</div>`;
+ if(sampleState==='off')return `<div class="empty"><b>Trợ lý AI chưa dùng được ở đây</b>${esc(AI.err||'Tài khoản hoặc thiết bị này chưa cho phép app dùng Claude.')}</div>`;
+ if(!AI.topic)return `<section class="g"><h4>Trò chuyện với Tiểu Mai</h4><p class="vi">Chọn một chủ đề. Tiểu Mai nói câu ngắn, dễ hiểu, sửa lỗi cho bạn bằng tiếng Việt và gợi ý câu trả lời. Bạn có thể gõ chữ Hán, pinyin, hoặc bấm micro để nói.</p><p class="tip">Mỗi câu trả lời tính vào hạn mức sử dụng Claude của bạn, như một tin nhắn chat ngắn.</p></section><div class="lessons">${topics().map(t=>`<button class="lcard" data-a="aitopic" data-id="${t.id}" style="grid-template-columns:minmax(0,1fr)"><span><h4>${esc(t.title)}</h4><span class="s">${esc(t.en)}</span></span></button>`).join('')}</div>`;
+ const t=topics().find(x=>x.id===AI.topic);
+ return `<div class="tools"><b>${esc(t.title)}</b><span class="sp"></span><button class="tg" data-a="aitopics">Đổi chủ đề</button><button class="tg" data-a="aireset">Bắt đầu lại</button></div>${toggles()}<div class="chat" id="aichat">${AI.turns.map(aiBubble).join('')}${AI.busy?`<div class="bub"><div class="who">Tiểu Mai</div><span class="tip">Đang trả lời…</span></div>`:''}${AI.err?`<div class="fixbox">${esc(AI.err)}</div>`:''}</div><div class="aibar"><textarea id="aiin" rows="2" placeholder="Gõ tiếng Trung, pinyin hoặc bấm micro…">${esc(AI.draft)}</textarea><div class="row" style="margin-top:8px">${dict?`<button class="btn gh ${chatMic?'on':''}" data-a="aimic">${I.mic}${chatMic?'Dừng':'Nói'}</button>`:''}<button class="btn" data-a="aisend" ${AI.busy?'disabled':''}>Gửi</button>${AI.busy?`<button class="btn gh" data-a="aistop">Dừng</button>`:''}</div></div>`;
+}
+function aiRender(){render();const c=document.getElementById('aichat');if(c)c.lastElementChild&&c.lastElementChild.scrollIntoView({block:'end'});}
+async function aiSend(text){
+ if(AI.busy||!sampleFn)return;text=(text||'').trim();
+ if(text){AI.turns.push({role:'user',content:text});AI.draft=''}
+ else if(AI.turns.length)return;
+ const t=topics().find(x=>x.id===AI.topic);
+ const msgs=[{role:'user',content:rules(t)},...AI.turns.slice(-16).map(x=>({role:x.role,content:x.role==='user'?x.content:x.data.zh}))];
+ if(!AI.turns.length||msgs[msgs.length-1].role!=='user')msgs.push({role:'user',content:'(Hãy mở đầu cuộc trò chuyện bằng một câu chào và một câu hỏi.)'});
+ AI.busy=true;AI.err='';AI.ctl=new AbortController();aiRender();
+ try{
+  const r=await sampleFn.json(msgs,{modelTier:'quick',cache:false,signal:AI.ctl.signal});
+  if(!r||typeof r.zh!=='string')throw {code:'invalid_json'};
+  const d={zh:String(r.zh),py:String(r.py||''),vi:String(r.vi||''),en:String(r.en||''),fix:String(r.fix||''),hint:r.hint&&typeof r.hint==='object'?{zh:String(r.hint.zh||''),py:String(r.hint.py||''),vi:String(r.hint.vi||'')}:null};
+  AI.turns.push({role:'assistant',data:d});act();
+  AI.busy=false;aiRender();speak(d.zh,'zh-CN',S.set.rate);
+ }catch(e){
+  AI.busy=false;const c=e&&e.code;
+  if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled'){sampleState='off';AI.err='Bạn chưa cho phép app dùng Claude, hoặc tài khoản chưa hỗ trợ.'}
+  else if(c==='cancelled')AI.err='';
+  else if(c==='rate_limited')AI.err='Bạn đang dùng hơi nhiều, hoặc đã chạm hạn mức Claude. Đợi một lúc rồi gửi lại.';
+  else if(c==='invalid_json')AI.err='Trợ lý trả lời sai định dạng. Bấm Gửi để thử lại.';
+  else AI.err='Có lỗi kết nối. Bấm Gửi để thử lại.';
+  if(text&&c!=='cancelled'&&AI.turns.length&&AI.turns[AI.turns.length-1].role==='user'){AI.draft=AI.turns.pop().content}
+  aiRender();
+ }
+}
+function aiMic(btn){
+ if(!dict)return;
+ if(chatMic){dict.stop().catch(()=>{});return}
+ const box=document.getElementById('aiin');chatBase=box?box.value.trim():'';chatFinal='';chatMic=true;stopAudio();
+ btn&&btn.classList.add('on');if(btn)btn.lastChild.textContent='Dừng';
+ dict.start({language:ZL[zli]}).catch(e=>{chatMic=false;const c=e&&e.code;if(c==='unavailable'&&zli<ZL.length-1)zli++;AI.err=c==='not_granted'?'Bạn chưa cho phép dùng micro.':c==='stopped'?'':'Không mở được micro. Bấm Nói lần nữa.';aiRender()});
+}
+
 /* listen-only mode */
 async function listenMode(L){
  const tok=++run,ov=document.createElement('div');ov.className='lm';document.body.appendChild(ov);
@@ -780,6 +986,8 @@ async function listenMode(L){
 /* ---------- events ---------- */
 hd.addEventListener('click',e=>{if(e.target.closest('[data-a=home]'))go({n:'home'})});
 document.getElementById('nv').addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(b){if(b.dataset.nav==='review')R=null;go({n:b.dataset.nav})}});
+mn.addEventListener('input',e=>{if(e.target.id==='aiin')AI.draft=e.target.value});
+mn.addEventListener('keydown',e=>{if(e.target.id==='aiin'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();aiSend(e.target.value)}});
 mn.addEventListener('change',e=>{const f=e.target.closest('[data-rec]');if(!f||!f.files||!f.files[0])return;const id=f.dataset.rec;if(recs[id])URL.revokeObjectURL(recs[id]);recs[id]=URL.createObjectURL(f.files[0]);f.value='';learn(id);act();recPanel(id)});
 mn.addEventListener('click',e=>{
  const nb=e.target.closest('[data-nav]');if(nb){if(nb.dataset.nav==='review')R=null;go({n:nb.dataset.nav});return}
@@ -793,6 +1001,15 @@ mn.addEventListener('click',e=>{
  case 'slow':stopAudio();playId(id,.5).then(()=>act());break;
  case 'shadow':stopAudio();shadow(id);break;
  case 'mic':mic(id,b);break;
+ case 'aitopic':AI.topic=id;AI.turns=[];AI.err='';AI.draft='';aiSend('');break;
+ case 'aitopics':AI.ctl&&AI.ctl.abort();AI.topic=null;AI.busy=false;render();mn.scrollTop=0;break;
+ case 'aireset':AI.ctl&&AI.ctl.abort();AI.busy=false;AI.turns=[];AI.err='';aiSend('');break;
+ case 'aisend':{const bx=document.getElementById('aiin');aiSend(bx?bx.value:AI.draft);break}
+ case 'aistop':AI.ctl&&AI.ctl.abort();break;
+ case 'aiplay':case 'aislow':{const t=AI.turns[+b.dataset.k];if(t&&t.data){stopAudio();speak(t.data.zh,'zh-CN',a==='aislow'?.5:S.set.rate)}break}
+ case 'aihintplay':{const t=AI.turns[+b.dataset.k];if(t&&t.data&&t.data.hint){stopAudio();speak(t.data.hint.zh,'zh-CN',S.set.rate)}break}
+ case 'aiuse':{const t=AI.turns[+b.dataset.k];if(t&&t.data&&t.data.hint){AI.draft=t.data.hint.zh;const bx=document.getElementById('aiin');if(bx){bx.value=AI.draft;bx.focus()}}break}
+ case 'aimic':aiMic(b);break;
  case 'recnow':recNow(id);break;
  case 'recplay':stopAudio();playRec(id);break;
  case 'reccmp':(async()=>{stopAudio();const tok=++run;await playId(id);if(tok!==run)return;await sleep(400);await playRec(id)})();break;
@@ -833,10 +1050,11 @@ render();
 /* ---------- optional platform capabilities ---------- */
 if(window.claude&&window.claude.use){
  claude.use('tts').then(t=>{tts=t}).catch(()=>{});
+ claude.use('sample').then(sm=>{sampleFn=sm;sampleState=sm?'ready':'off';if(view.n==='ai')render()}).catch(()=>{sampleState='off';if(view.n==='ai')render()});
  claude.use('dictation').then(d=>{if(!d)return;dict=d;
-  d.onPartial(({text})=>{micPart=text||'';if(micId)fb(micId,`Đang nghe… <span class="zh">${esc((micTxt+' '+micPart).trim())}</span>`)});
-  d.onFinal(({text})=>{micTxt+=(text||'');micPart=''});
-  d.onState(({state})=>{if(state==='idle'&&micOn)setTimeout(micResult,150)});
+  d.onPartial(({text})=>{if(chatMic){const b=document.getElementById('aiin');if(b){b.value=(chatBase+' '+chatFinal+(text||'')).trim();AI.draft=b.value}return}micPart=text||'';if(micId)fb(micId,`Đang nghe… <span class="zh">${esc((micTxt+' '+micPart).trim())}</span>`)});
+  d.onFinal(({text})=>{if(chatMic){chatFinal+=(text||'');const b=document.getElementById('aiin');if(b){b.value=(chatBase+' '+chatFinal).trim();AI.draft=b.value}return}micTxt+=(text||'');micPart=''});
+  d.onState(({state})=>{if(state==='idle'&&chatMic){chatMic=false;chatFinal='';aiRender();return}if(state==='idle'&&micOn)setTimeout(micResult,150)});
   if(view.n==='settings')render();
  }).catch(()=>{});
  (async()=>{try{
