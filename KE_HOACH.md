@@ -1,6 +1,6 @@
 # App học tiếng Trung giao tiếp: kế hoạch tính năng
 
-Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.2** đã có trong `index.html`
+Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.4** đã có trong `index.html`
 
 ## 1. Mục tiêu
 
@@ -13,7 +13,7 @@ Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.2** đã 
 
 | # | Tính năng | Mô tả | Bản thử v0.1 |
 |---|-----------|-------|--------------|
-| 1 | Bài học theo chủ đề | Chào hỏi, gọi món, hỏi đường; sau này bám HSK 1–3 | Có (3 bài, 10 câu/bài) |
+| 1 | Bài học theo chủ đề | Chào hỏi, gọi món, hỏi đường, mua sắm, thời gian & hẹn gặp, đi taxi, khách sạn, công việc & sở thích (HSK 1–2) | Có (8 bài, 10 câu/bài) |
 | 2 | Âm thanh | Nghe từng câu, tốc độ 1× / 0.75× / 0.5× | Có (giọng đọc TTS của máy) |
 | 3 | Phụ đề song ngữ | Bật/tắt tiếng Việt, tiếng Anh riêng | Có |
 | 4 | Pinyin tô màu thanh điệu | Thanh 1 đỏ, 2 xanh lá, 3 xanh dương, 4 tím, nhẹ xám; bật/tắt pinyin và chữ Hán | Có |
@@ -30,7 +30,7 @@ Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.2** đã 
 | 14 | Trợ lý AI luyện nói tự do | Trò chuyện theo chủ đề, sửa lỗi bằng tiếng Việt | Chưa |
 | 15 | Âm thanh thu sẵn của người bản xứ | Thay TTS bằng file ghi âm | Chưa |
 | 16 | Nhắc học hằng ngày, offline hoàn toàn | Cần cài như app (PWA) | Chưa |
-| 17 | Thêm bài HSK 1–3 | Mua sắm, đi taxi, khách sạn, công việc, số đếm, thời gian… | Chưa |
+| 17 | Thêm bài HSK 2–3 | Gia đình, thời tiết, đi khám bệnh, điện thoại, sân bay… | Chưa |
 
 ## 3. Cấu trúc nội dung mỗi bài
 
@@ -51,6 +51,6 @@ Dữ liệu câu viết theo dạng `汉字:pin+yin`, mỗi từ cách nhau mộ
 ## 5. Việc tiếp theo đề xuất
 
 1. Dùng thử 3 bài trên điện thoại, ghi lại chỗ khó dùng.
-2. Thêm 5–7 bài theo HSK 1–2.
+2. Thêm bài theo HSK 2–3.
 3. Chuyển sang PWA cài được (biểu tượng màn hình chính, offline, nhắc học).
 4. Thêm trợ lý AI luyện nói.
