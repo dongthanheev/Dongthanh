@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nói tiếng Trung</title>
+<meta name="claude:search" content="A mobile app for beginners learning spoken Mandarin Chinese through everyday phrases with Vietnamese and English subtitles. Learners listen to each phrase at normal or slow speed, shadow and check pronunciation, study grammar patterns, role-play dialogues, take listening quizzes and review with spaced repetition. Red and white phrasebook look with tone-coloured pinyin, similar to a phrasebook or Duolingo-style app.">
+<meta name="theme-color" content="#c8261f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: warm, clear, encouraging
+   IDEA a red pocket phrasebook: each phrase a card you hear, repeat and keep
+   PICTURE the phrase card itself, tone-coloured pinyin over large characters
+   COLOUR lantern red band, white pages, gold for streaks, four tone colours
+   TYPE Be Vietnam Pro for Vietnamese/English, Noto Sans SC for Chinese
+   LAYOUT one-screen app: red header, scrolling content, bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100f);--card:light-dark(#ffffff,#211917);--soft:light-dark(#fcf2ef,#2b201d);--line:light-dark(#eedcd6,#3d2d29);--ink:light-dark(#1d1716,#f7eeec);--mute:light-dark(#6d5d59,#bba9a4);--red:#c8261f;--redt:light-dark(#b01f19,#ff7a70);--gold:#f2b632;--ok:light-dark(#18804a,#4fd18a);--bad:light-dark(#c0322a,#ff7a70);--t1:light-dark(#d62b20,#ff6b5d);--t2:light-dark(#178a3a,#56d17f);--t3:light-dark(#1f5fd1,#79a6ff);--t4:light-dark(#8a2bb8,#c98af0);--t5:light-dark(#8a8a8a,#9a9a9a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 'Be Vietnam Pro',system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.zh,.hz{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+header.top{background:var(--red);color:#fff;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:10px;min-height:56px}
+header.top h1{font-size:19px;margin:0;flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;margin-left:-8px}
+.back:active{background:#ffffff26}
+.chip-top{display:flex;align-items:center;gap:4px;background:#ffffff22;border-radius:99px;padding:4px 10px 4px 6px;font-weight:700;font-size:14px;white-space:nowrap}
+.chip-top svg{width:20px;height:20px}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 28px}
+nav.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--mute);position:relative}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button.on{color:var(--redt);font-weight:700}
+.badge{position:absolute;top:6px;left:calc(50% + 6px);background:var(--red);color:#fff;font-size:11px;border-radius:99px;padding:0 6px;line-height:18px;font-weight:700}
+.hero{background:var(--red);color:#fff;padding:4px max(16px,env(safe-area-inset-left)) 26px}
+.hero .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.ring{width:108px;height:108px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;line-height:1.1;text-align:center}
+.ring b small{display:block;font-size:12px;font-weight:500;opacity:.85}
+.hero h2{font-size:clamp(24px,6vw,34px);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+.hero p{margin:0 0 12px;opacity:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;background:var(--red);color:#fff}
+.btn.lt{background:#fff;color:var(--red)}
+.btn.gh{background:var(--soft);color:var(--ink)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn svg{width:20px;height:20px}
+.btn:disabled{opacity:.45}
+h3.sec{font-size:20px;margin:22px 0 10px}
+.lessons{display:grid;gap:12px}
+.lcard{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;width:100%}
+.seal{width:76px;height:76px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:700;writing-mode:vertical-rl;letter-spacing:2px;box-shadow:inset 0 0 0 3px #ffffff40}
+.lcard h4{margin:0;font-size:18px}
+.lcard .s{color:var(--mute);font-size:14px}
+.bar{height:6px;background:var(--soft);border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.seg{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:12px;margin-bottom:12px;overflow-x:auto}
+.seg button{flex:1;min-height:40px;border-radius:9px;font-size:14px;font-weight:500;white-space:nowrap;padding:0 10px}
+.seg button.on{background:var(--card);color:var(--redt);font-weight:700;box-shadow:0 1px 3px #0002}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.tg{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);font-size:14px;background:var(--card)}
+.tg.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools .sp{flex:1}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px;margin-bottom:12px;transition:border-color .2s}
+.ph.play{border-color:var(--red);box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 25%,transparent)}
+.line{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:flex-end;cursor:pointer}
+.w{display:inline-flex;flex-direction:column;align-items:center}
+.py{font-size:14px;line-height:1.3;font-family:'Be Vietnam Pro',sans-serif;white-space:nowrap}
+.py i{font-style:normal;font-weight:500}
+.hz{font-size:26px;line-height:1.3}
+.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t5{color:var(--t5)}
+body.nopy .py{display:none}
+body.nohz .hz{display:none}
+body.nohz .py{font-size:19px}
+body.novi .vi{display:none}
+body.noen .en{display:none}
+.vi{margin:8px 0 0;font-weight:500}
+.en{margin:2px 0 0;color:var(--mute);font-size:15px}
+.acts{display:flex;gap:4px;margin-top:8px;border-top:1px solid var(--line);padding-top:6px;flex-wrap:wrap}
+.ab{display:flex;align-items:center;gap:5px;min-height:44px;padding:0 10px;border-radius:10px;font-size:14px;color:var(--mute)}
+.ab svg{width:20px;height:20px}
+.ab:active,.ab.on{color:var(--redt);background:var(--soft)}
+.ab.st.on svg{fill:var(--gold);stroke:var(--gold)}
+.ab.fl.on{color:var(--bad)}
+label.ab{cursor:pointer}
+.ab input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.recrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ab.fl.on svg{fill:currentColor}
+.weak{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.weak button{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:64px}
+.weak b{display:block;font-size:24px;line-height:1.1}
+.weak .h b{color:var(--t4)}
+.weak .f b{color:var(--bad)}
+.fb{font-size:14px}
+.fb:not(:empty){margin-top:8px;padding:10px 12px;background:var(--soft);border-radius:10px}
+.gap{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}
+.gap i{display:block;height:100%;width:0;background:var(--red)}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.g{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.g h4{margin:0 0 4px;font-size:18px}
+.pat{font-size:20px;background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0;font-weight:500}
+.g .ph{border-style:dashed;margin:10px 0 0}
+.tip{font-size:14px;color:var(--mute)}
+.chat{display:flex;flex-direction:column;gap:10px}
+.bub{max-width:88%;border-radius:16px;padding:10px 12px;background:var(--soft)}
+.bub.me{align-self:flex-end;background:color-mix(in srgb,var(--red) 12%,var(--card));border:1px solid color-mix(in srgb,var(--red) 35%,transparent)}
+.bub .who{font-size:12px;color:var(--mute);font-weight:700}
+.bub .hz{font-size:22px}
+.bub.cur{outline:2px solid var(--red)}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.dots{display:flex;gap:6px;margin-bottom:12px}
+.dots i{flex:1;height:6px;border-radius:9px;background:var(--soft)}
+.dots i.d{background:var(--gold)}.dots i.c{background:var(--red)}
+.big{width:96px;height:96px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;margin:8px auto 14px}
+.big svg{width:44px;height:44px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.opt.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.opt.x{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.ans,.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;padding:8px;border-radius:12px}
+.ans{border:2px dashed var(--line);margin-bottom:10px}
+.tile{display:inline-flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);box-shadow:0 2px 0 var(--line)}
+.tile .hz{font-size:22px}
+.tile.used{visibility:hidden}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.rate button{min-height:56px;border-radius:12px;background:var(--soft);font-weight:700;font-size:14px;line-height:1.2}
+.rate small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.rate .a{color:var(--bad)}.rate .e{color:var(--ok)}
+.empty{text-align:center;padding:34px 16px;color:var(--mute)}
+.empty b{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
+.set{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px}
+.set>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.set>div:last-child{border-bottom:0}
+.sw{width:52px;height:32px;border-radius:99px;background:var(--line);position:relative;flex:none}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px #0004}
+.sw.on{background:var(--ok)}
+.sw.on::after{transform:translateX(20px)}
+.lm{position:fixed;inset:0;background:var(--red);color:#fff;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:10px}
+.lm .hz{font-size:clamp(30px,9vw,48px)}
+.lm .py{font-size:18px;color:#fff}
+.lm .py i{color:#fff!important}
+.lm .vi{font-size:18px}
+.lm .en{color:#ffffffcc}
+.lm .cnt{opacity:.8;font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:700px){.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}.lessons .lcard:last-child:nth-child(odd){grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top" id="hd"><h1>Nói tiếng Trung</h1></header>
+<main id="mn"><div class="wrap"><p>Đang tải bài học…</p></div></main>
+<nav class="tabs" id="nv">
+<button data-nav="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Học</button>
+<button data-nav="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Ôn tập<span class="badge" id="bdg" hidden></span></button>
+<button data-nav="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Sổ tay</button>
+<button data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Cài đặt</button>
+</nav>
+<script>
+{
+/* ---------- Lesson data. Format: "汉字:pin+yin" per word, punctuation as its own token ---------- */
+const LESSONS=[
+{id:'chao',seal:'你好',title:'Chào hỏi',en:'Greetings',roles:{A:'Lan',B:'Vương Minh'},
+phrases:[
+{s:'你好:nǐ+hǎo ！',vi:'Xin chào!',en:'Hello!'},
+{s:'你:nǐ 叫:jiào 什么:shén+me 名字:míng+zi ？',vi:'Bạn tên là gì?',en:"What's your name?"},
+{s:'我:wǒ 叫:jiào 小明:xiǎo+míng 。',vi:'Tôi tên là Tiểu Minh.',en:'My name is Xiaoming.'},
+{s:'认识:rèn+shi 你:nǐ 很:hěn 高兴:gāo+xìng 。',vi:'Rất vui được làm quen với bạn.',en:'Nice to meet you.'},
+{s:'你:nǐ 是:shì 哪:nǎ 国:guó 人:rén ？',vi:'Bạn là người nước nào?',en:'Where are you from?'},
+{s:'我:wǒ 是:shì 越南人:yuè+nán+rén 。',vi:'Tôi là người Việt Nam.',en:"I'm Vietnamese."},
+{s:'你:nǐ 好:hǎo 吗:ma ？',vi:'Bạn khỏe không?',en:'How are you?'},
+{s:'我:wǒ 很:hěn 好:hǎo ， 谢谢:xiè+xie 。',vi:'Tôi khỏe, cảm ơn.',en:"I'm fine, thanks."},
+{s:'最近:zuì+jìn 忙:máng 吗:ma ？',vi:'Dạo này bận không?',en:'Busy lately?'},
+{s:'再见:zài+jiàn ！',vi:'Tạm biệt!',en:'Goodbye!'}],
+grammar:[
+{t:'Câu hỏi có/không với 吗',te:'Yes/no questions with 吗',pat:'Câu khẳng định + 吗？',vi:'Thêm 吗 (ma) vào cuối câu khẳng định là thành câu hỏi có/không. Không cần đảo trật tự từ.',en:'Add 吗 to the end of a statement to turn it into a yes/no question. Word order stays the same.',ex:[
+{s:'你:nǐ 是:shì 越南人:yuè+nán+rén 吗:ma ？',vi:'Bạn là người Việt Nam phải không?',en:'Are you Vietnamese?'},
+{s:'你:nǐ 忙:máng 吗:ma ？',vi:'Bạn có bận không?',en:'Are you busy?'},
+{s:'你:nǐ 喜欢:xǐ+huan 喝:hē 咖啡:kā+fēi 吗:ma ？',vi:'Bạn có thích uống cà phê không?',en:'Do you like coffee?'}]},
+{t:'A 是 B: A là B',te:'A 是 B: A is B',pat:'A + 是 + B · A + 不是 + B',vi:'是 (shì) nối hai danh từ, giống "là". Phủ định thêm 不 phía trước: 不是 (bú shì). 不 đọc thành bú khi đứng trước thanh 4.',en:'是 links two nouns like "to be". Negate with 不是 (bú shì); 不 becomes bú before a 4th tone.',ex:[
+{s:'我:wǒ 是:shì 学生:xué+sheng 。',vi:'Tôi là sinh viên.',en:"I'm a student."},
+{s:'我:wǒ 不:bú 是:shì 老师:lǎo+shī 。',vi:'Tôi không phải giáo viên.',en:"I'm not a teacher."},
+{s:'她:tā 是:shì 中国人:zhōng+guó+rén 。',vi:'Cô ấy là người Trung Quốc.',en:"She's Chinese."}]},
+{t:'Chủ ngữ + 很 + tính từ',te:'Subject + 很 + adjective',pat:'我 + 很 + 好',vi:'Tính từ làm vị ngữ trực tiếp, KHÔNG dùng 是. 很 thường được thêm vào cho tự nhiên, nghĩa "rất" rất nhẹ. Mẹo: hai thanh 3 đứng liền nhau thì thanh đầu đọc thành thanh 2 (nǐ hǎo → ní hǎo).',en:'Adjectives act as the verb, with no 是. 很 is usually added and only means "very" lightly. Tip: two 3rd tones in a row, the first becomes a 2nd tone (nǐ hǎo → ní hǎo).',ex:[
+{s:'我:wǒ 很:hěn 忙:máng 。',vi:'Tôi bận.',en:"I'm busy."},
+{s:'今天:jīn+tiān 很:hěn 冷:lěng 。',vi:'Hôm nay lạnh.',en:"It's cold today."},
+{s:'这个:zhè+ge 很:hěn 好吃:hǎo+chī 。',vi:'Món này ngon.',en:'This is tasty.'}]}],
+dialog:[
+{r:'A',s:'你好:nǐ+hǎo ！',vi:'Xin chào!',en:'Hi!'},
+{r:'B',s:'你好:nǐ+hǎo ！ 你:nǐ 叫:jiào 什么:shén+me 名字:míng+zi ？',vi:'Chào bạn! Bạn tên là gì?',en:"Hi! What's your name?"},
+{r:'A',s:'我:wǒ 叫:jiào 阿兰:ā+lán 。 你:nǐ 呢:ne ？',vi:'Tôi tên là Lan. Còn bạn?',en:"I'm Lan. And you?"},
+{r:'B',s:'我:wǒ 叫:jiào 王明:wáng+míng 。 认识:rèn+shi 你:nǐ 很:hěn 高兴:gāo+xìng 。',vi:'Tôi tên là Vương Minh. Rất vui được làm quen.',en:"I'm Wang Ming. Nice to meet you."},
+{r:'A',s:'认识:rèn+shi 你:nǐ 我:wǒ 也:yě 很:hěn 高兴:gāo+xìng ！',vi:'Tôi cũng rất vui được làm quen!',en:'Nice to meet you too!'},
+{r:'B',s:'你:nǐ 是:shì 哪:nǎ 国:guó 人:rén ？',vi:'Bạn là người nước nào?',en:'Where are you from?'},
+{r:'A',s:'我:wǒ 是:shì 越南人:yuè+nán+rén 。',vi:'Tôi là người Việt Nam.',en:"I'm Vietnamese."},
+{r:'B',s:'好:hǎo ， 再见:zài+jiàn ！',vi:'Được rồi, tạm biệt!',en:'OK, bye!'},
+{r:'A',s:'再见:zài+jiàn ！',vi:'Tạm biệt!',en:'Bye!'}]},
+{id:'an',seal:'点菜',title:'Gọi món',en:'Ordering food',roles:{A:'Bạn (khách)',B:'Phục vụ'},
+phrases:[
+{s:'服务员:fú+wù+yuán ， 菜单:cài+dān ！',vi:'Phục vụ ơi, cho xin thực đơn!',en:'Excuse me, the menu please!'},
+{s:'有:yǒu 什么:shén+me 推荐:tuī+jiàn 的:de 吗:ma ？',vi:'Có món nào gợi ý không?',en:'Anything you recommend?'},
+{s:'我:wǒ 要:yào 一:yì 碗:wǎn 牛肉面:niú+ròu+miàn 。',vi:'Tôi lấy một bát mì bò.',en:"I'll have a bowl of beef noodles."},
+{s:'不要:bú+yào 太:tài 辣:là 。',vi:'Đừng cay quá.',en:'Not too spicy.'},
+{s:'再:zài 来:lái 一:yì 杯:bēi 水:shuǐ 。',vi:'Cho thêm một cốc nước.',en:'And a glass of water, please.'},
+{s:'就:jiù 这些:zhè+xiē 。',vi:'Vậy thôi.',en:"That's all."},
+{s:'很:hěn 好吃:hǎo+chī ！',vi:'Ngon quá!',en:'Delicious!'},
+{s:'买单:mǎi+dān ！',vi:'Tính tiền!',en:'The bill, please!'},
+{s:'一共:yí+gòng 多少:duō+shao 钱:qián ？',vi:'Tổng cộng bao nhiêu tiền?',en:'How much altogether?'},
+{s:'可以:kě+yǐ 扫码:sǎo+mǎ 吗:ma ？',vi:'Quét mã QR trả tiền được không?',en:'Can I pay by QR code?'}],
+grammar:[
+{t:'Số + lượng từ + danh từ',te:'Number + measure word + noun',pat:'一 + 碗 + 面',vi:'Giữa số và danh từ luôn có lượng từ, giống "một BÁT phở", "một CỐC nước". 个 (ge) là lượng từ chung. Số 2 trước lượng từ dùng 两 (liǎng), không dùng 二.',en:'A measure word always sits between a number and a noun. 个 is the general one. Use 两 (liǎng), not 二, for "two" before a measure word.',ex:[
+{s:'一:yì 杯:bēi 咖啡:kā+fēi',vi:'một cốc cà phê',en:'a cup of coffee'},
+{s:'两:liǎng 碗:wǎn 米饭:mǐ+fàn',vi:'hai bát cơm',en:'two bowls of rice'},
+{s:'三:sān 个:ge 人:rén',vi:'ba người',en:'three people'}]},
+{t:'我要… / 我不要…',te:"I'd like… / I don't want…",pat:'我 + (不)要 + món',vi:'要 (yào) = muốn/lấy, cách gọi món tự nhiên nhất. Thêm 不 để từ chối. Có thể nói 来 (lái) + món, nghĩa "cho tôi…".',en:'要 means "want / I\'ll have", the natural way to order. Add 不 to refuse. 来 + item ("bring me…") also works.',ex:[
+{s:'我:wǒ 要:yào 这个:zhè+ge 。',vi:'Tôi lấy cái này.',en:"I'll take this one."},
+{s:'我:wǒ 要:yào 一:yì 杯:bēi 茶:chá 。',vi:'Tôi lấy một cốc trà.',en:"I'd like a cup of tea."},
+{s:'我:wǒ 不:bú 要:yào 香菜:xiāng+cài 。',vi:'Tôi không ăn rau mùi.',en:'No coriander for me.'}]},
+{t:'Biến điệu của 一 và 不',te:'Tone changes of 一 and 不',pat:'一/不 + thanh 4 → yí / bú',vi:'一 (yī) đứng trước thanh 4 đọc yí; trước thanh 1, 2, 3 đọc yì. 不 (bù) trước thanh 4 đọc bú. Pinyin trong app đã ghi theo cách đọc thực tế.',en:'一 is read yí before a 4th tone and yì before tones 1–3. 不 is read bú before a 4th tone. Pinyin in this app shows the spoken tones.',ex:[
+{s:'一:yí 个:ge',vi:'một cái',en:'one (item)'},
+{s:'一:yì 杯:bēi',vi:'một cốc',en:'one cup'},
+{s:'不:bú 要:yào',vi:'không cần / không muốn',en:"don't want"}]}],
+dialog:[
+{r:'B',s:'你好:nǐ+hǎo ， 几:jǐ 位:wèi ？',vi:'Xin chào, mấy người ạ?',en:'Hello, how many?'},
+{r:'A',s:'一:yí 个:ge 人:rén 。',vi:'Một người.',en:'Just one.'},
+{r:'B',s:'这:zhè 是:shì 菜单:cài+dān 。',vi:'Đây là thực đơn.',en:"Here's the menu."},
+{r:'A',s:'我:wǒ 要:yào 一:yì 碗:wǎn 牛肉面:niú+ròu+miàn ， 不要:bú+yào 太:tài 辣:là 。',vi:'Tôi lấy một bát mì bò, đừng cay quá.',en:"A bowl of beef noodles, not too spicy."},
+{r:'B',s:'喝:hē 什么:shén+me ？',vi:'Uống gì ạ?',en:'Anything to drink?'},
+{r:'A',s:'来:lái 一:yì 杯:bēi 水:shuǐ 。 就:jiù 这些:zhè+xiē 。',vi:'Cho một cốc nước. Vậy thôi.',en:"A glass of water. That's all."},
+{r:'B',s:'好的:hǎo+de ， 请:qǐng 稍:shāo 等:děng 。',vi:'Vâng, xin chờ một chút.',en:'OK, one moment please.'},
+{r:'A',s:'服务员:fú+wù+yuán ， 买单:mǎi+dān ！',vi:'Phục vụ ơi, tính tiền!',en:'Waiter, the bill please!'},
+{r:'B',s:'一共:yí+gòng 三十五:sān+shí+wǔ 块:kuài 。',vi:'Tổng cộng 35 tệ.',en:"That's 35 yuan."},
+{r:'A',s:'可以:kě+yǐ 扫码:sǎo+mǎ 吗:ma ？',vi:'Quét mã được không?',en:'Can I scan to pay?'},
+{r:'B',s:'可以:kě+yǐ 。',vi:'Được ạ.',en:'Sure.'}]},
+{id:'duong',seal:'问路',title:'Hỏi đường',en:'Asking directions',roles:{A:'Bạn',B:'Người qua đường'},
+phrases:[
+{s:'请问:qǐng+wèn ， 地铁站:dì+tiě+zhàn 在:zài 哪儿:nǎr ？',vi:'Xin hỏi, ga tàu điện ngầm ở đâu?',en:'Excuse me, where is the subway station?'},
+{s:'离:lí 这儿:zhèr 远:yuǎn 吗:ma ？',vi:'Có xa đây không?',en:'Is it far from here?'},
+{s:'不:bù 远:yuǎn ， 走路:zǒu+lù 五:wǔ 分钟:fēn+zhōng 。',vi:'Không xa, đi bộ năm phút.',en:'Not far, five minutes on foot.'},
+{s:'一直:yì+zhí 往:wǎng 前:qián 走:zǒu 。',vi:'Cứ đi thẳng về phía trước.',en:'Go straight ahead.'},
+{s:'到:dào 路口:lù+kǒu 往:wǎng 左:zuǒ 拐:guǎi 。',vi:'Đến ngã tư thì rẽ trái.',en:'Turn left at the intersection.'},
+{s:'就:jiù 在:zài 你:nǐ 的:de 右边:yòu+bian 。',vi:'Nó ở ngay bên phải bạn.',en:"It's right on your right."},
+{s:'我:wǒ 迷路:mí+lù 了:le 。',vi:'Tôi bị lạc đường rồi.',en:"I'm lost."},
+{s:'你:nǐ 能:néng 说:shuō 慢:màn 一点儿:yì+diǎnr 吗:ma ？',vi:'Bạn nói chậm một chút được không?',en:'Could you speak a bit slower?'},
+{s:'谢谢:xiè+xie 你:nǐ ！',vi:'Cảm ơn bạn!',en:'Thank you!'},
+{s:'不客气:bú+kè+qi 。',vi:'Không có gì.',en:"You're welcome."}],
+grammar:[
+{t:'X 在哪儿？ X ở đâu?',te:'Where is X?',pat:'Nơi chốn + 在 + 哪儿？',vi:'在 (zài) = ở. Hỏi vị trí: X 在哪儿？ Trả lời: X 在 + nơi chốn. Thêm 请问 (qǐngwèn) ở đầu câu cho lịch sự.',en:'在 means "to be at". Ask: X 在哪儿？ Answer: X 在 + place. Start with 请问 to be polite.',ex:[
+{s:'洗手间:xǐ+shǒu+jiān 在:zài 哪儿:nǎr ？',vi:'Nhà vệ sinh ở đâu?',en:'Where is the restroom?'},
+{s:'我:wǒ 在:zài 酒店:jiǔ+diàn 。',vi:'Tôi đang ở khách sạn.',en:"I'm at the hotel."},
+{s:'银行:yín+háng 在:zài 前面:qián+mian 。',vi:'Ngân hàng ở phía trước.',en:'The bank is up ahead.'}]},
+{t:'A 离 B 远/近',te:'A is far from / close to B',pat:'A + 离 + B + (很) 远 / 近',vi:'离 (lí) dùng để nói khoảng cách giữa hai nơi. Nếu A là "chỗ đó" thì có thể bỏ A.',en:'离 expresses distance between two places. A can be dropped when it is obvious.',ex:[
+{s:'离:lí 这儿:zhèr 很:hěn 近:jìn 。',vi:'Rất gần đây.',en:"It's very close to here."},
+{s:'机场:jī+chǎng 离:lí 这儿:zhèr 远:yuǎn 吗:ma ？',vi:'Sân bay có xa đây không?',en:'Is the airport far from here?'},
+{s:'我:wǒ 家:jiā 离:lí 公司:gōng+sī 不:bù 远:yuǎn 。',vi:'Nhà tôi cách công ty không xa.',en:"My home isn't far from work."}]},
+{t:'往 + hướng + động từ',te:'往 + direction + verb',pat:'往 + 左/右/前 + 拐/走',vi:'往 (wǎng) = về phía. Đặt hướng ngay sau 往, rồi đến động từ 走 (đi) hoặc 拐 (rẽ).',en:'往 means "towards". Put the direction after it, then the verb 走 (walk) or 拐 (turn).',ex:[
+{s:'往:wǎng 右:yòu 拐:guǎi 。',vi:'Rẽ phải.',en:'Turn right.'},
+{s:'往:wǎng 前:qián 走:zǒu 。',vi:'Đi về phía trước.',en:'Walk forward.'},
+{s:'往:wǎng 回:huí 走:zǒu 。',vi:'Quay lại.',en:'Go back.'}]}],
+dialog:[
+{r:'A',s:'请问:qǐng+wèn ， 地铁站:dì+tiě+zhàn 在:zài 哪儿:nǎr ？',vi:'Xin hỏi, ga tàu điện ngầm ở đâu?',en:'Excuse me, where is the subway station?'},
+{r:'B',s:'一直:yì+zhí 往:wǎng 前:qián 走:zǒu 。',vi:'Cứ đi thẳng về phía trước.',en:'Go straight ahead.'},
+{r:'A',s:'离:lí 这儿:zhèr 远:yuǎn 吗:ma ？',vi:'Có xa đây không?',en:'Is it far?'},
+{r:'B',s:'不:bù 远:yuǎn ， 走路:zǒu+lù 五:wǔ 分钟:fēn+zhōng 。 到:dào 路口:lù+kǒu 往:wǎng 左:zuǒ 拐:guǎi ， 就:jiù 在:zài 你:nǐ 的:de 右边:yòu+bian 。',vi:'Không xa, đi bộ năm phút. Đến ngã tư rẽ trái, nó ở ngay bên phải bạn.',en:"Not far, five minutes' walk. Turn left at the intersection, it's on your right."},
+{r:'A',s:'你:nǐ 能:néng 说:shuō 慢:màn 一点儿:yì+diǎnr 吗:ma ？',vi:'Bạn nói chậm một chút được không?',en:'Could you speak a bit slower?'},
+{r:'B',s:'好:hǎo 。 到:dào 路口:lù+kǒu ， 往:wǎng 左:zuǒ 拐:guǎi 。',vi:'Được. Đến ngã tư, rẽ trái.',en:'OK. At the intersection, turn left.'},
+{r:'A',s:'明白:míng+bai 了:le ， 谢谢:xiè+xie 你:nǐ ！',vi:'Hiểu rồi, cảm ơn bạn!',en:'Got it, thank you!'},
+{r:'B',s:'不客气:bú+kè+qi 。',vi:'Không có gì.',en:"You're welcome."}]}
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TM={};'āēīōūǖ'.split('').forEach(c=>TM[c]=1);'áéíóúǘ'.split('').forEach(c=>TM[c]=2);'ǎěǐǒǔǚ'.split('').forEach(c=>TM[c]=3);'àèìòùǜ'.split('').forEach(c=>TM[c]=4);
+const tone=s=>{for(const c of s)if(TM[c])return TM[c];return 5};
+const parse=s=>s.split(' ').filter(Boolean).map(t=>{const k=t.indexOf(':');return k<0?{h:t,p:[]}:{h:t.slice(0,k),p:t.slice(k+1).split('+')}});
+const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const I={
+play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+slow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>',
+rep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
+rec:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>',
+mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>',
+star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.3l7-.8z"/></svg>',
+back:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>',
+head:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>',
+flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
+flame:'<svg viewBox="0 0 24 24" fill="#f2b632"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>'};
+
+/* index all phrases */
+const P={};
+LESSONS.forEach(L=>{
+ L.phrases.forEach((x,i)=>{x.id=L.id+'-'+i});
+ L.grammar.forEach((g,gi)=>g.ex.forEach((x,i)=>{x.id=L.id+'-g'+gi+'-'+i}));
+ L.dialog.forEach((x,i)=>{x.id=L.id+'-d'+i});
+ [...L.phrases,...L.grammar.flatMap(g=>g.ex),...L.dialog].forEach(x=>{x.L=L;x.w=parse(x.s);x.h=x.w.map(w=>w.h).join('');P[x.id]=x});
+});
+
+/* ---------- state (local, synced to Claude account when available) ---------- */
+const KEY='zh-giaotiep-v1';
+const DEF={set:{py:1,hz:1,vi:1,en:1,rate:1,goal:15,rmode:'l'},cards:{},star:{},days:{},upd:0};
+let S=JSON.parse(JSON.stringify(DEF));
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S=Object.assign(S,o,{set:Object.assign({},DEF.set,o.set||{})})}catch(e){}
+let dbRef=null,dbBusy=false,dbAgain=false,dbTimer=0;
+function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(dbTimer);dbTimer=setTimeout(push,1500)}
+async function push(){if(!dbRef)return;if(dbBusy){dbAgain=true;return}dbBusy=true;try{await dbRef.set(JSON.parse(JSON.stringify(S)))}catch(e){}dbBusy=false;if(dbAgain){dbAgain=false;push()}}
+function act(n=1){const d=today();S.days[d]=(S.days[d]||0)+n;save();head()}
+function streak(){let d=today(),n=0;if(!S.days[d])d--;while(S.days[d]){n++;d--}return n}
+function learn(id){if(!S.cards[id]){S.cards[id]={due:today(),iv:0,ef:2.5,r:0};save()}}
+const due=()=>Object.keys(S.cards).filter(id=>P[id]&&S.cards[id].due<=today());
+
+/* ---------- audio ---------- */
+const synth=window.speechSynthesis;let zhV=null,viV=null,tts=null,dict=null;
+function lv(){if(!synth)return;const vs=synth.getVoices();zhV=vs.find(v=>/^zh[-_]CN/i.test(v.lang))||vs.find(v=>/^cmn/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang)&&!/HK|yue/i.test(v.lang))||null;viV=vs.find(v=>/^vi/i.test(v.lang))||null}
+if(synth){lv();try{synth.addEventListener('voiceschanged',lv)}catch(e){}}
+function speak(text,lang='zh-CN',rate=1){
+ return new Promise(res=>{
+  let t;const done=()=>{clearTimeout(t);res()};
+  t=setTimeout(res,3000+text.length*600/rate);
+  const zh=lang.startsWith('zh');
+  const native=synth&&(zh?(zhV||!tts):(viV||!tts||lang.startsWith('en')));
+  if(native){try{synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=zh?zhV:(lang.startsWith('vi')?viV:null);if(v)u.voice=v;u.rate=rate;u.onend=done;u.onerror=done;synth.speak(u)}catch(e){done()}}
+  else if(tts){tts.speak(text,{language:zh?'zh-CN':lang.slice(0,2),rate:Math.max(.7,Math.min(1.5,rate))}).then(done,done)}
+  else done();
+ });
+}
+function stopAudio(){run++;try{synth&&synth.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}try{recAudio&&recAudio.pause()}catch(e){}}
+let run=0;
+async function playId(id,rate){const x=P[id];if(!x)return;const el=document.getElementById('c-'+id);el&&el.classList.add('play');learn(id);await speak(x.h,'zh-CN',rate||S.set.rate);el&&el.classList.remove('play')}
+const fb=(id,h)=>{const e=document.getElementById('f-'+id);if(e)e.innerHTML=h};
+async function shadow(id){
+ const x=P[id],tok=++run,sp=[.6,.8,1];learn(id);
+ for(let k=0;k<3;k++){
+  if(tok!==run)return;
+  fb(id,`Lượt ${k+1}/3 · nghe ở tốc độ ${sp[k]}×`);
+  await playId(id,sp[k]);if(tok!==run)return;
+  const ms=1200+[...x.h].length*480/sp[k];
+  fb(id,`<b>Nói theo ngay!</b><div class="gap"><i id="gb"></i></div>`);
+  requestAnimationFrame(()=>{const g=document.getElementById('gb');if(g){g.style.transition=`width ${ms}ms linear`;requestAnimationFrame(()=>g.style.width='100%')}});
+  await sleep(ms);
+ }
+ if(tok===run){fb(id,'<span class="ok">Xong 3 lượt nhại.</span> Bấm <b>Nói</b> để app kiểm tra phát âm.');act()}
+}
+
+/* pronunciation check through dictation */
+const han=s=>(s.match(/[㐀-鿿]/g)||[]);
+function lcsMark(t,s){const n=t.length,m=s.length,D=Array.from({length:n+1},()=>new Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=t[i]===s[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(t[i]===s[j]){ok[i]=true;i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}return ok}
+const ZL=['zh-CN','zh'];let zli=0;
+let micId=null,micTxt='',micPart='',micTimer=0,micOn=false,micCb=null;
+function micResult(){
+ const id=micId;if(!id)return;micOn=false;micId=null;clearTimeout(micTimer);
+ const x=P[id],said=(micTxt+' '+micPart).trim(),t=han(x.h),s=han(said);
+ document.querySelectorAll('.ab.mic').forEach(b=>b.classList.remove('on'));
+ if(!said){fbr(id,'Không nghe thấy gì. Bấm <b>Nói</b> rồi đọc to, rõ câu tiếng Trung.');return}
+ if(!s.length){fbr(id,`App nghe được: “${esc(said)}”. Máy chưa nhận ra tiếng Trung. Hãy nói to, rõ, sát micro hơn, hoặc bấm <b>Chậm</b> nghe lại mẫu rồi thử lại.`);return}
+ const ok=lcsMark(t,s),pct=Math.round(ok.filter(Boolean).length/t.length*100);
+ const marked=t.map((c,i)=>`<span class="${ok[i]?'ok':'bad'}">${esc(c)}</span>`).join('');
+ fbr(id,`<div class="zh" style="font-size:22px">${marked}</div>Khớp <b>${pct}%</b> · máy nghe thành: <span class="zh">${esc(said)}</span><br>${pct>=90?'<span class="ok">Rất tốt!</span>':pct>=60?'Khá ổn. Nghe lại bản chậm và chú ý các chữ màu đỏ.':'Thử lại: bấm <b>Chậm</b>, nghe kỹ thanh điệu rồi nói lại.'}`);
+ act();learn(id);if(pct<60)miss(id,false);micCb&&micCb(pct);
+}
+const fbr=(id,h)=>fb(id,h+recRow(id));
+function recRow(id){return recs[id]?`<div class="recrow"><button class="btn sm" data-a="recplay" data-id="${id}">${I.play}Nghe lại giọng tôi</button><button class="btn sm gh" data-a="play" data-id="${id}">${I.play}Giọng mẫu</button><button class="btn sm gh" data-a="reccmp" data-id="${id}">${I.rep}Mẫu rồi tôi</button></div>`:''}
+const canRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+let NR=null;
+function micNative(id,btn){
+ if(NR){NR.stop();return}
+ stopAudio();micId=id;micTxt='';micPart='';micOn=true;btn&&btn.classList.add('on');
+ fb(id,'Đang ghi âm và nghe… đọc câu này bằng tiếng Trung. Bấm <b>Nói</b> lần nữa để dừng.');
+ const st={sr:null,mr:null,stream:null,srDone:true,mrDone:false};
+ const fin=()=>{if(st.srDone&&st.mrDone){NR=null;if(micId===id)micResult();else{recPanel(id)}}};
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(SR){try{const r=new SR();r.lang='zh-CN';r.interimResults=true;r.continuous=true;st.sr=r;st.srDone=false;
+  r.onresult=e=>{let fin2='',part='';for(let k=0;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)fin2+=t;else part+=t}micTxt=fin2;micPart=part;fb(id,`Đang nghe… <span class="zh">${esc((fin2+part).trim())}</span>`)};
+  r.onend=()=>{st.srDone=true;if(st.mr&&st.mr.state!=='inactive')st.mr.stop();fin()};r.onerror=()=>{};r.start()}catch(e){st.srDone=true}}
+ NR={stop(){try{st.sr&&st.sr.stop()}catch(e){}try{st.mr&&st.mr.state!=='inactive'&&st.mr.stop()}catch(e){}}};
+ navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+  st.stream=stream;const ch=[];const mr=new MediaRecorder(stream);st.mr=mr;
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(ch.length){if(recs[id])URL.revokeObjectURL(recs[id]);recs[id]=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}))}st.mrDone=true;fin()};
+  mr.start();if(!NR)mr.stop();
+ }).catch(()=>{st.mrDone=true;if(!st.sr){NR=null;micOn=false;micId=null;btn&&btn.classList.remove('on');fb(id,'Không mở được micro. Hãy cho phép trình duyệt dùng micro rồi thử lại.')}else fin()});
+ clearTimeout(micTimer);micTimer=setTimeout(()=>{NR&&NR.stop()},9000);
+}
+function mic(id,btn){
+ if(!dict&&canRec()){micNative(id,btn);return}
+ if(!dict){fb(id,'Thiết bị/trình duyệt này chưa bật nhận giọng nói cho app (cần Chrome hoặc app Claude trên máy tính). Hãy dùng <b>Nhại</b>: nghe, nói theo và tự so sánh.');return}
+ if(micOn){dict.stop().catch(()=>{});return}
+ stopAudio();micId=id;micTxt='';micPart='';micOn=true;
+ btn&&btn.classList.add('on');fb(id,'Đang nghe… đọc câu này bằng tiếng Trung. Bấm <b>Nói</b> lần nữa để dừng.');
+ dict.start({language:ZL[zli]}).catch(e=>{micOn=false;btn&&btn.classList.remove('on');micId=null;const c=e&&e.code;
+  if(c==='unavailable'&&zli<ZL.length-1){zli++;fb(id,'Đang chuyển sang chế độ nhận giọng tiếng Trung khác. Bấm <b>Nói</b> lần nữa.');return}
+  fb(id,c==='not_granted'?'Bạn chưa cho phép dùng micro. Hãy dùng Nhại để luyện.':c==='unavailable'?'Dịch vụ nhận giọng chưa hỗ trợ tiếng Trung ở đây. Hãy dùng Nhại để luyện.':c==='stopped'?'':'Không mở được micro. Thử lại sau.')});
+ clearTimeout(micTimer);micTimer=setTimeout(()=>{if(micOn)dict.stop().catch(()=>{})},9000);
+}
+
+/* ---------- rendering ---------- */
+const view={n:'home'};
+const mn=$('#mn'),hd=$('#hd');
+function bodyCls(){const b=document.body.classList;b.toggle('nopy',!S.set.py);b.toggle('nohz',!S.set.hz);b.toggle('novi',!S.set.vi);b.toggle('noen',!S.set.en)}
+function words(x){return x.w.map(w=>w.p.length?`<span class="w"><span class="py">${w.p.map(s=>`<i class="t${tone(s)}">${esc(s)}</i>`).join('')}</span><span class="hz">${esc(w.h)}</span></span>`:`<span class="w"><span class="py">&nbsp;</span><span class="hz">${esc(w.h)}</span></span>`).join('')}
+const ab=(a,id,ic,lb,cls='')=>`<button class="ab ${a} ${cls}" data-a="${a}" data-id="${id}" aria-label="${lb}">${ic}<span>${lb}</span></button>`;
+const recBtn=id=>`<label class="ab rec" aria-label="Ghi âm giọng tôi">${I.rec}<span>Ghi âm</span><input type="file" accept="audio/*" capture="user" data-rec="${id}"></label>`;
+const recs={};
+function recPanel(id){const u=recs[id];if(!u)return;fb(id,`<b>Bản ghi của bạn</b> · nghe lại và so với giọng mẫu<div class="recrow"><button class="btn sm" data-a="recplay" data-id="${id}">${I.play}Nghe lại giọng tôi</button><button class="btn sm gh" data-a="play" data-id="${id}">${I.play}Giọng mẫu</button><button class="btn sm gh" data-a="reccmp" data-id="${id}">${I.rep}Mẫu rồi tôi</button></div>`)}
+let recAudio=null;
+function playRec(id){return new Promise(res=>{try{recAudio&&recAudio.pause()}catch(e){}const a=new Audio(recs[id]);recAudio=a;a.onended=res;a.onerror=res;try{const pr=a.play();pr&&pr.catch&&pr.catch(res)}catch(e){res()}})}
+function card(x,tg){const hk=S.cards[x.id]&&isHard(S.cards[x.id]);return `<article class="ph" id="c-${x.id}"><div class="line" data-a="play" data-id="${x.id}">${words(x)}</div><p class="vi">${esc(x.vi)}</p><p class="en">${esc(x.en)}</p>${tg?`<p class="tip" style="margin:6px 0 0">${esc(tg)}</p>`:''}<div class="acts">${ab('play',x.id,I.play,'Nghe')}${ab('slow',x.id,I.slow,'Chậm')}${ab('shadow',x.id,I.rep,'Nhại')}${ab('mic',x.id,I.mic,'Nói')}${recBtn(x.id)}${ab('star',x.id,I.star,S.star[x.id]?'Đã lưu':'Lưu',(S.star[x.id]?'on ':'')+'st')}${ab('mark',x.id,I.flag,hk?'Câu khó':'Khó',(hk?'on ':'')+'fl')}</div><div class="fb" id="f-${x.id}"></div></article>`}
+function toggles(){return `<div class="tools">${[['py','Pinyin'],['hz','Chữ Hán'],['vi','Tiếng Việt'],['en','English']].map(([k,l])=>`<button class="tg ${S.set[k]?'on':''}" data-a="tog" data-k="${k}">${l}</button>`).join('')}<span class="sp"></span>${[1,.75,.5].map(r=>`<button class="tg ${S.set.rate===r?'on':''}" data-a="rate" data-r="${r}">${r}×</button>`).join('')}</div>`}
+function head(){
+ const g=S.days[today()]||0,G=S.set.goal,st=streak();
+ const back=view.n==='lesson'?`<button class="back" data-a="home" aria-label="Quay lại">${I.back}</button>`:'';
+ const t={home:'Nói tiếng Trung',review:'Ôn tập',saved:'Sổ tay câu',settings:'Cài đặt'}[view.n]||(LESSONS.find(l=>l.id===view.id)||{}).title;
+ hd.innerHTML=`${back}<h1>${esc(t)}</h1><span class="chip-top" title="Chuỗi ngày học">${I.flame}${st}</span><span class="chip-top" title="Mục tiêu hôm nay">${Math.min(g,G)}/${G}</span>`;
+ const n=due().length,b=$('#bdg');b.hidden=!n;b.textContent=n;
+ document.querySelectorAll('#nv button').forEach(x=>x.classList.toggle('on',x.dataset.nav===(view.n==='lesson'?'home':view.n)));
+}
+function render(){bodyCls();head();const f={home:vHome,lesson:vLesson,review:vReview,saved:vSaved,settings:vSettings}[view.n];mn.innerHTML=`<div class="wrap">${f()}</div>`}
+function go(v){stopAudio();Object.keys(view).forEach(k=>delete view[k]);Object.assign(view,v);render();mn.scrollTop=0}
+
+function vHome(){
+ const g=S.days[today()]||0,G=S.set.goal,pc=Math.min(1,g/G),C=2*Math.PI*46,n=due().length,st=streak();
+ const msg=g>=G?'Đã đạt mục tiêu hôm nay. Giỏi lắm!':g?`Còn ${G-g} lượt nữa là đạt mục tiêu hôm nay.`:'Mỗi ngày 5–10 phút: nghe, nhại, nói.';
+ return `</div><section class="hero"><div class="in"><div class="ring"><svg viewBox="0 0 108 108"><circle cx="54" cy="54" r="46" fill="none" stroke="#ffffff33" stroke-width="10"/><circle cx="54" cy="54" r="46" fill="none" stroke="#f2b632" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}"/></svg><b>${Math.min(g,G)}<small>/ ${G} lượt</small></b></div><div><h2>${st?`Chuỗi ${st} ngày`:'Bắt đầu hôm nay'}</h2><p>${msg}</p>${n?`<button class="btn lt" data-a="rstart" data-g="due">Ôn ${n} câu đến hạn</button>`:`<button class="btn lt" data-a="open" data-id="${(LESSONS.find(L=>L.phrases.some(x=>!S.cards[x.id]))||LESSONS[0]).id}">Học tiếp</button>`}</div></div></section><div class="wrap">
+ ${(()=>{const G=groups();return G.all.length?`<div class="weak" style="margin-top:0"><button class="h" data-a="rgo" data-g="hard"><b>${G.hard.length}</b>Câu khó</button><button class="f" data-a="rgo" data-g="forgot"><b>${G.forgot.length}</b>Đã quên</button></div>`:''})()}
+ <h3 class="sec">Bài học</h3><div class="lessons">${LESSONS.map(L=>{const k=L.phrases.filter(x=>S.cards[x.id]).length;return `<button class="lcard" data-a="open" data-id="${L.id}"><span class="seal zh">${esc(L.seal)}</span><span><h4>${esc(L.title)}</h4><span class="s">${esc(L.en)} · ${L.phrases.length} câu · ${L.grammar.length} mẫu ngữ pháp · hội thoại</span><span class="bar"><i style="width:${k/L.phrases.length*100}%"></i></span><span class="s">${k}/${L.phrases.length} câu đã học</span></span></button>`}).join('')}</div>
+ <p class="note">Bản thử với 3 bài mẫu. Âm thanh dùng giọng đọc tiếng Trung có sẵn trên điện thoại. Tiến độ được lưu trên máy này${dbRef?' và trong tài khoản Claude của bạn':''}.</p>`;
+}
+
+function vLesson(){
+ const L=LESSONS.find(l=>l.id===view.id),tab=view.tab||'p';
+ const tabs=[['p','Câu'],['g','Ngữ pháp'],['d','Hội thoại'],['q','Quiz']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-a="tab" data-t="${k}">${l}</button>`).join('');
+ let body='';
+ if(tab==='p')body=`<div class="tools"><button class="btn sm" data-a="listen" data-id="${L.id}">${I.head}Chế độ chỉ nghe</button><button class="btn sm gh" data-a="playall" data-id="${L.id}">${I.play}Phát lần lượt</button></div>${toggles()}${L.phrases.map(card).join('')}`;
+ if(tab==='g')body=toggles()+L.grammar.map(g=>`<section class="g"><h4>${esc(g.t)}</h4><div class="tip en">${esc(g.te)}</div><div class="pat zh">${esc(g.pat)}</div><p class="vi">${esc(g.vi)}</p><p class="en">${esc(g.en)}</p>${g.ex.map(card).join('')}</section>`).join('');
+ if(tab==='d')body=toggles()+vDialog(L);
+ if(tab==='q')body=vQuiz(L);
+ return `<div class="seg">${tabs}</div>${body}`;
+}
+
+/* role-play */
+let D=null;
+function vDialog(L){
+ if(!D||D.L!==L.id)D={L:L.id,role:null,i:0,hide:false,rev:false};
+ if(!D.role)return `<section class="g"><h4>Đóng vai</h4><p class="vi">Chọn vai của bạn. App đọc lời người kia, đến lượt bạn thì nói câu của mình (có thể che chữ để tự nhớ).</p><div class="row">${Object.entries(L.roles).map(([k,v])=>`<button class="btn" data-a="role" data-r="${k}">Tôi là ${esc(v)}</button>`).join('')}<button class="btn gh" data-a="dlgall">${I.play}Nghe cả bài</button></div></section><div class="chat">${L.dialog.map(x=>bubble(L,x,false)).join('')}</div>`;
+ const lines=L.dialog.slice(0,D.i+1),end=D.i>=L.dialog.length;
+ return `<div class="tools"><button class="tg ${D.hide?'on':''}" data-a="hide">Che câu của tôi</button><span class="sp"></span><button class="tg" data-a="role" data-r="">Đổi vai</button></div><div class="chat">${lines.filter(Boolean).map((x,i)=>bubble(L,x,i===D.i)).join('')}</div>${end?`<div class="row"><span class="ok">Hoàn thành hội thoại!</span><button class="btn sm" data-a="role" data-r="${D.role==='A'?'B':'A'}">Đổi vai, làm lại</button></div>`:''}`;
+}
+function bubble(L,x,cur){
+ const me=D&&D.role===x.r,hide=cur&&me&&D.hide&&!D.rev;
+ const inner=hide?`<p class="vi">Hãy nói bằng tiếng Trung: “${esc(x.vi)}”</p><div class="row"><button class="btn sm gh" data-a="rev">Hiện câu</button></div>`:`<div class="line" data-a="play" data-id="${x.id}">${words(x)}</div><p class="vi">${esc(x.vi)}</p><p class="en">${esc(x.en)}</p>`;
+ const acts=cur&&me?`<div class="acts">${ab('play',x.id,I.play,'Nghe mẫu')}${ab('mic',x.id,I.mic,'Nói')}<button class="ab" data-a="next">Tiếp ›</button></div><div class="fb" id="f-${x.id}"></div>`:'';
+ return `<div class="bub ${me?'me':''} ${cur?'cur':''}" id="c-${x.id}"><div class="who">${esc(L.roles[x.r])}</div>${inner}${acts}</div>`;
+}
+async function dlgAdvance(){
+ const L=LESSONS.find(l=>l.id===D.L),tok=++run;
+ while(D.i<L.dialog.length&&L.dialog[D.i].r!==D.role){
+  render();const el=document.getElementById('c-'+L.dialog[D.i].id);el&&el.scrollIntoView({block:'center',behavior:'smooth'});
+  await speak(L.dialog[D.i].h,'zh-CN',S.set.rate);if(tok!==run)return;await sleep(350);D.i++;
+ }
+ D.rev=false;render();const x=L.dialog[D.i];const el=x&&document.getElementById('c-'+x.id);el?el.scrollIntoView({block:'center',behavior:'smooth'}):(mn.scrollTop=mn.scrollHeight);
+ if(D.i>=L.dialog.length)act(2);
+}
+
+/* quiz */
+let Q=null;
+function mkQuiz(L){
+ const qs=[],ps=shuffle(L.phrases.slice()),ord=shuffle(L.phrases.filter(x=>x.w.filter(w=>w.p.length).length>=3));
+ for(let i=0;i<8;i++){
+  if(i%2===0){const x=ps[(i/2)%ps.length];qs.push({t:'l',x,opts:shuffle([x,...shuffle(L.phrases.filter(y=>y!==x)).slice(0,3)])})}
+  else{const x=ord[((i-1)/2)%ord.length],tk=x.w.filter(w=>w.p.length);let pool;for(let k=0;k<9;k++){pool=shuffle(tk.map((w,j)=>j));if(pool.some((v,j)=>v!==j))break}qs.push({t:'o',x,tk,pool,ans:[]})}
+ }
+ return {L:L.id,qs,i:0,ok:0,done:null};
+}
+function vQuiz(L){
+ if(!Q||Q.L!==L.id)Q=mkQuiz(L);
+ if(Q.i>=Q.qs.length)return `<div class="qbox empty"><b>${Q.ok}/${Q.qs.length} câu đúng</b>${Q.ok>=6?'Tuyệt! Bạn đã nắm khá chắc bài này.':'Ôn lại phần Câu rồi làm lại nhé.'}<div class="row" style="justify-content:center"><button class="btn" data-a="qnew">Làm bộ mới</button><button class="btn gh" data-a="tab" data-t="p">Về phần Câu</button></div></div>`;
+ const q=Q.qs[Q.i],dots=Q.qs.map((_,i)=>`<i class="${i<Q.i?'d':i===Q.i?'c':''}"></i>`).join('');
+ let b='';
+ if(q.t==='l'){
+  b=`<p class="tip">Nghe và chọn nghĩa đúng</p><button class="big" data-a="qplay" aria-label="Nghe">${I.play}</button><div class="row" style="justify-content:center;margin:-6px 0 12px"><button class="tg" data-a="qslow">Nghe chậm 0.5×</button></div><div class="opts">${q.opts.map((o,k)=>{let c='';if(Q.done){if(o===q.x)c='r';else if(Q.done.k===k)c='x'}return `<button class="opt ${c}" data-a="qpick" data-k="${k}" ${Q.done?'disabled':''}><span class="vi" style="margin:0">${esc(o.vi)}</span><span class="en" style="display:block">${esc(o.en)}</span></button>`}).join('')}</div>`;
+ }else{
+  b=`<p class="tip">Sắp xếp thành câu đúng</p><p class="vi" style="font-size:18px">“${esc(q.x.vi)}”</p><p class="en">${esc(q.x.en)}</p><div class="row" style="margin:6px 0 10px"><button class="tg" data-a="qplay">${'Nghe gợi ý'}</button></div><div class="ans">${q.ans.map((j,k)=>tileH(q.tk[j],`data-a="qun" data-k="${k}"`)).join('')}</div><div class="pool">${q.pool.map(j=>tileH(q.tk[j],`data-a="qtk" data-j="${j}"`,q.ans.includes(j))).join('')}</div>${Q.done?'':`<div class="row"><button class="btn" data-a="qchk" ${q.ans.length<q.tk.length?'disabled':''}>Kiểm tra</button></div>`}`;
+ }
+ const res=Q.done?`<div class="fb" style="margin-top:12px;padding:12px;background:var(--soft);border-radius:12px">${Q.done.ok?'<span class="ok">Chính xác!</span>':'<span class="bad">Chưa đúng.</span> Đáp án:'}<div class="line" data-a="play" data-id="${q.x.id}" style="margin-top:6px">${words(q.x)}</div><div class="row"><button class="btn" data-a="qnext">${Q.i+1<Q.qs.length?'Câu tiếp':'Xem kết quả'}</button></div></div>`:'';
+ return `<div class="qbox"><div class="dots">${dots}</div>${b}${res}</div>`;
+}
+const tileH=(w,a,used)=>`<button class="tile ${used?'used':''}" ${a}><span class="py">${w.p.map(s=>`<i class="t${tone(s)}">${esc(s)}</i>`).join('')}</span><span class="hz">${esc(w.h)}</span></button>`;
+
+/* review (spaced repetition) */
+let R=null;
+function ivPreview(c,g){const x=Object.assign({},c);grade(x,g);return g===0?'hôm nay':x.iv+' ngày'}
+function grade(c,g){c.last=g;if(g===0)c.lp=(c.lp||0)+1;if(g===1)c.hd=(c.hd||0)+1;if(g===3){c.lp=0;c.hd=0}if(g===0){c.r=0;c.iv=0;c.ef=Math.max(1.3,c.ef-.2);c.due=today();return}c.r++;if(g===1){c.iv=Math.max(1,Math.round((c.iv||1)*1.2));c.ef=Math.max(1.3,c.ef-.15)}else if(g===2){c.iv=c.iv?Math.max(c.iv+1,Math.round(c.iv*c.ef)):1}else{c.iv=c.iv?Math.round(c.iv*c.ef*1.3)+1:3;c.ef+=.15}c.due=today()+c.iv}
+let RG='due';
+const GN={due:'Đến hạn',hard:'Câu khó',forgot:'Đã quên',all:'Tất cả'};
+const GD={due:'Các câu app lên lịch ôn hôm nay.',hard:'Câu bạn đánh dấu Khó, chấm Khó, hoặc đã quên / nói sai từ 2 lần. Khi ôn, chấm Dễ (hoặc bấm lại nút Khó trên câu) để đưa câu ra khỏi nhóm này.',forgot:'Câu bạn chấm Quên hoặc làm sai trong quiz ở lần gần nhất. Ôn lại và chấm Nhớ hoặc Dễ để đưa câu ra khỏi nhóm này.',all:'Mọi câu bạn đã học. Có thể ôn trước hạn bất cứ lúc nào.'};
+const weak=c=>(c.lp||0)*2+(c.hd||0);
+const isHard=c=>c.last!==0&&(c.last===1||(c.lp||0)+(c.hd||0)>=2);
+function groups(){
+ const C=S.cards,t=today(),ids=Object.keys(C).filter(id=>P[id]),byWeak=a=>a.sort((x,y)=>weak(C[y])-weak(C[x]));
+ return {due:ids.filter(id=>C[id].due<=t),hard:byWeak(ids.filter(id=>isHard(C[id]))),forgot:byWeak(ids.filter(id=>C[id].last===0)),all:ids};
+}
+function tagOf(id){const c=S.cards[id];if(!c)return '';const a=[];if(c.lp)a.push(`Quên ${c.lp} lần`);if(c.hd)a.push(`Khó ${c.hd} lần`);a.push(c.due<=today()?'Đến hạn hôm nay':`Lịch ôn: sau ${c.due-today()} ngày`);return a.join(' · ')}
+function miss(id,forgot){learn(id);const c=S.cards[id];if(forgot){c.lp=(c.lp||0)+1;c.last=0;c.due=today()}else{c.hd=(c.hd||0)+1;if(c.last===undefined||c.last>1)c.last=1}save()}
+function startReview(g){RG=g;R={q:shuffle(groups()[g].slice()),i:0,show:false,n:0,g};if(view.n!=='review')go({n:'review'});else{render();mn.scrollTop=0}if(S.set.rmode==='l'&&R.q[0])playId(R.q[0])}
+function vReview(){
+ if(!R){const G=groups(),ids=G[RG];
+  return `<div class="seg">${Object.keys(GN).map(k=>`<button class="${RG===k?'on':''}" data-a="rg" data-g="${k}">${GN[k]} (${G[k].length})</button>`).join('')}</div><p class="tip">${GD[RG]}</p>${ids.length?`<div class="row" style="margin:0 0 14px"><button class="btn" data-a="rstart" data-g="${RG}">${I.rep}Ôn ngay ${ids.length} câu</button></div>${toggles()}${ids.map(id=>card(P[id],tagOf(id))).join('')}`:`<div class="empty"><b>${{due:'Không có câu nào đến hạn',hard:'Chưa có câu khó',forgot:'Không có câu nào bị quên',all:'Chưa có câu nào'}[RG]}</b>${G.all.length?'Bấm "Tất cả" để ôn trước hạn bất cứ lúc nào.':'Mở một bài học và nghe các câu, chúng sẽ tự vào đây.'}</div>`}`;
+ }
+ const mode=S.set.rmode,mt=`<div class="tools"><button class="tg" data-a="rback">‹ Danh sách</button><span class="sp"></span><span class="tip">Đang ôn: ${GN[R.g]}</span></div><div class="seg"><button class="${mode==='l'?'on':''}" data-a="rmode" data-m="l">Nghe → hiểu</button><button class="${mode==='s'?'on':''}" data-a="rmode" data-m="s">Việt → nói</button></div>`;
+ if(R.i>=R.q.length){
+  return mt+`<div class="empty"><b>${R.n?`Đã ôn ${R.n} lượt. Xong rồi!`:'Nhóm này đang trống'}</b><div class="row" style="justify-content:center"><button class="btn" data-a="rstart" data-g="${R.g}">Ôn lại nhóm này</button><button class="btn gh" data-a="rback">Về danh sách</button></div></div>`}
+ const x=P[R.q[R.i]],c=S.cards[x.id];
+ const front=mode==='l'?`<p class="tip">Nghe và nhớ lại nghĩa</p><button class="big" data-a="play" data-id="${x.id}" aria-label="Nghe">${I.play}</button>`:`<p class="tip">Nói câu này bằng tiếng Trung</p><p class="vi" style="font-size:22px;text-align:center">${esc(x.vi)}</p><p class="en" style="text-align:center">${esc(x.en)}</p><div class="row" style="justify-content:center">${ab('mic',x.id,I.mic,'Nói')}</div><div class="fb" id="f-${x.id}"></div>`;
+ const back=R.show?`${card(x)}<p class="tip">Bạn nhớ câu này thế nào?</p><div class="rate">${[['a','Quên'],['','Khó'],['','Nhớ'],['e','Dễ']].map(([k,l],g)=>`<button class="${k}" data-a="grade" data-g="${g}">${l}<small>${ivPreview(c,g)}</small></button>`).join('')}</div>`:`<div class="row" style="justify-content:center"><button class="btn" data-a="reveal">Hiện đáp án</button></div>`;
+ return mt+`<div class="dots">${R.q.map((_,i)=>`<i class="${i<R.i?'d':i===R.i?'c':''}"></i>`).join('')}</div><div class="qbox">${R.show&&mode==='s'?'':front}${back}</div>`;
+}
+function vSaved(){
+ const ids=Object.keys(S.star).filter(id=>P[id]);
+ return ids.length?toggles()+ids.map(id=>card(P[id])).join(''):`<div class="empty"><b>Sổ tay đang trống</b>Bấm <b>Lưu</b> ở câu bất kỳ để giữ lại những câu bạn hay dùng.</div>`;
+}
+let resetArm=false;
+function vSettings(){
+ const sw=(k,l,d)=>`<div><span><b>${l}</b><br><span class="tip">${d}</span></span><button class="sw ${S.set[k]?'on':''}" data-a="tog" data-k="${k}" aria-label="${l}"></button></div>`;
+ return `<div class="set">${sw('py','Pinyin','Phiên âm tô màu theo thanh điệu')}${sw('hz','Chữ Hán','Chỉ để tham khảo, không cần viết')}${sw('vi','Phụ đề tiếng Việt','')}${sw('en','Phụ đề tiếng Anh','')}</div>
+ <div class="set"><div><span><b>Tốc độ đọc</b></span><span>${[1,.75,.5].map(r=>`<button class="tg ${S.set.rate===r?'on':''}" data-a="rate" data-r="${r}">${r}×</button>`).join(' ')}</span></div><div><span><b>Mục tiêu mỗi ngày</b><br><span class="tip">Số lượt nghe, nói, quiz, ôn tập</span></span><span>${[10,15,25].map(g=>`<button class="tg ${S.set.goal===g?'on':''}" data-a="goal" data-g="${g}">${g}</button>`).join(' ')}</span></div></div>
+ <div class="set"><div><span><b>Giọng tiếng Trung</b><br><span class="tip">${zhV?esc(zhV.name):tts?'Giọng đọc của Claude':'Không thấy giọng tiếng Trung trên máy. Hãy cài giọng đọc “Chinese (China)” trong cài đặt Chuyển văn bản thành giọng nói của điện thoại.'}</span></span><button class="btn sm gh" data-a="test">${I.play}Thử</button></div><div><span><b>Nhận giọng nói</b><br><span class="tip">${dict?'Sẵn sàng. App tự nhận giọng bằng tiếng Trung (普通话).':'Chưa khả dụng ở đây. Dùng nút Nhại để luyện nói theo.'}</span></span></div></div>
+ <div class="set"><div><span><b>Xóa tiến độ</b><br><span class="tip">Xóa lịch ôn, sổ tay và chuỗi ngày học</span></span><button class="btn sm gh" data-a="reset">${resetArm?'Bấm lần nữa để xóa':'Xóa'}</button></div></div>`;
+}
+
+/* listen-only mode */
+async function listenMode(L){
+ const tok=++run,ov=document.createElement('div');ov.className='lm';document.body.appendChild(ov);
+ const close=()=>{stopAudio();ov.remove()};
+ let k=0;
+ while(tok===run){
+  const x=L.phrases[k%L.phrases.length];
+  ov.innerHTML=`<div class="cnt">Chế độ chỉ nghe · ${esc(L.title)} · ${k%L.phrases.length+1}/${L.phrases.length}</div><div class="line" style="justify-content:center">${words(x)}</div><p class="vi">${esc(x.vi)}</p><p class="en">${esc(x.en)}</p><button class="btn lt" id="lmx">Dừng</button>`;
+  ov.querySelector('#lmx').onclick=close;
+  learn(x.id);
+  await speak(x.h,'zh-CN',.75);if(tok!==run)break;await sleep(900);
+  if(viV||tts){await speak(x.vi,'vi-VN',1);if(tok!==run)break;await sleep(600)}
+  await speak(x.h,'zh-CN',1);if(tok!==run)break;
+  await sleep(1500+[...x.h].length*350);k++;if(k%3===0)act();
+ }
+ ov.remove();
+}
+
+/* ---------- events ---------- */
+hd.addEventListener('click',e=>{if(e.target.closest('[data-a=home]'))go({n:'home'})});
+document.getElementById('nv').addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(b){if(b.dataset.nav==='review')R=null;go({n:b.dataset.nav})}});
+mn.addEventListener('change',e=>{const f=e.target.closest('[data-rec]');if(!f||!f.files||!f.files[0])return;const id=f.dataset.rec;if(recs[id])URL.revokeObjectURL(recs[id]);recs[id]=URL.createObjectURL(f.files[0]);f.value='';learn(id);act();recPanel(id)});
+mn.addEventListener('click',e=>{
+ const nb=e.target.closest('[data-nav]');if(nb){if(nb.dataset.nav==='review')R=null;go({n:nb.dataset.nav});return}
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a,id=b.dataset.id;
+ const L=view.n==='lesson'?LESSONS.find(l=>l.id===view.id):null;
+ switch(a){
+ case 'open':D=null;Q=null;go({n:'lesson',id,tab:'p'});break;
+ case 'tab':stopAudio();view.tab=b.dataset.t;if(b.dataset.t==='q'&&Q&&Q.i>=Q.qs.length)Q=null;render();break;
+ case 'play':stopAudio();playId(id).then(()=>act());break;
+ case 'slow':stopAudio();playId(id,.5).then(()=>act());break;
+ case 'shadow':stopAudio();shadow(id);break;
+ case 'mic':mic(id,b);break;
+ case 'recplay':stopAudio();playRec(id);break;
+ case 'reccmp':(async()=>{stopAudio();const tok=++run;await playId(id);if(tok!==run)return;await sleep(400);await playRec(id)})();break;
+ case 'star':if(S.star[id])delete S.star[id];else{S.star[id]=1;learn(id)}save();b.classList.toggle('on',!!S.star[id]);b.querySelector('span').textContent=S.star[id]?'Đã lưu':'Lưu';break;
+ case 'tog':{const k=b.dataset.k;S.set[k]=S.set[k]?0:1;if(!S.set.py&&!S.set.hz)S.set[k==='py'?'hz':'py']=1;save();const y=mn.scrollTop;render();mn.scrollTop=y;break}
+ case 'rate':S.set.rate=+b.dataset.r;save();{const y=mn.scrollTop;render();mn.scrollTop=y}break;
+ case 'goal':S.set.goal=+b.dataset.g;save();render();break;
+ case 'listen':listenMode(L);break;
+ case 'playall':(async()=>{const tok=++run;for(const x of L.phrases){if(tok!==run)return;const el=document.getElementById('c-'+x.id);el&&el.scrollIntoView({block:'center',behavior:'smooth'});await playId(x.id);await sleep(700)}act(2)})();break;
+ case 'home':go({n:'home'});break;
+ case 'role':stopAudio();D.role=b.dataset.r||null;D.i=0;D.rev=false;if(D.role)dlgAdvance();else render();break;
+ case 'hide':D.hide=!D.hide;render();break;
+ case 'rev':D.rev=true;render();break;
+ case 'next':stopAudio();act();D.i++;dlgAdvance();break;
+ case 'dlgall':(async()=>{const tok=++run;for(const x of L.dialog){if(tok!==run)return;const el=document.getElementById('c-'+x.id);el&&el.classList.add('cur');el&&el.scrollIntoView({block:'center',behavior:'smooth'});await speak(x.h,'zh-CN',S.set.rate);el&&el.classList.remove('cur');await sleep(400)}act()})();break;
+ case 'qplay':case 'qslow':{const q=Q.qs[Q.i];stopAudio();speak(q.x.h,'zh-CN',a==='qslow'?.5:S.set.rate);break}
+ case 'qpick':{const q=Q.qs[Q.i],k=+b.dataset.k,ok=q.opts[k]===q.x;Q.done={k,ok};if(ok)Q.ok++;learn(q.x.id);if(!ok)miss(q.x.id,true);act();render();break}
+ case 'mark':{learn(id);const c=S.cards[id];if(isHard(c)){c.hd=0;c.lp=0;c.last=2}else{c.hd=Math.max(2,(c.hd||0)+1);c.last=1}save();const y=mn.scrollTop;render();mn.scrollTop=y;break}
+ case 'rg':RG=b.dataset.g;render();mn.scrollTop=0;break;
+ case 'rstart':stopAudio();startReview(b.dataset.g);break;
+ case 'rgo':RG=b.dataset.g;R=null;go({n:'review'});break;
+ case 'rback':stopAudio();R=null;render();mn.scrollTop=0;break;
+ case 'qtk':{const q=Q.qs[Q.i],j=+b.dataset.j;if(Q.done||q.ans.includes(j))break;q.ans.push(j);render();break}
+ case 'qun':{const q=Q.qs[Q.i];if(Q.done)break;q.ans.splice(+b.dataset.k,1);render();break}
+ case 'qchk':{const q=Q.qs[Q.i],ok=q.ans.map(j=>q.tk[j].h).join('')===q.tk.map(w=>w.h).join('');Q.done={ok};if(ok)Q.ok++;learn(q.x.id);if(!ok)miss(q.x.id,true);act();render();speak(q.x.h,'zh-CN',S.set.rate);break}
+ case 'qnext':Q.i++;Q.done=null;render();{const q=Q.qs[Q.i];if(q&&q.t==='l')speak(q.x.h,'zh-CN',S.set.rate)}break;
+ case 'qnew':Q=mkQuiz(L);render();break;
+ case 'rmode':S.set.rmode=b.dataset.m;save();R.show=false;render();break;
+ case 'reveal':R.show=true;render();playId(R.q[R.i]);break;
+ case 'grade':{const g=+b.dataset.g,cid=R.q[R.i];grade(S.cards[cid],g);if(g===0)R.q.push(cid);R.i++;R.n++;R.show=false;act();render();if(S.set.rmode==='l'&&R.q[R.i])playId(R.q[R.i]);break}
+ case 'test':speak('你好！欢迎学习中文。','zh-CN',S.set.rate);break;
+ case 'reset':if(!resetArm){resetArm=true;render();setTimeout(()=>{resetArm=false;view.n==='settings'&&render()},4000)}else{resetArm=false;const set=S.set;S=JSON.parse(JSON.stringify(DEF));S.set=set;save();render()}break;
+ }
+});
+
+render();
+
+/* ---------- optional platform capabilities ---------- */
+if(window.claude&&window.claude.use){
+ claude.use('tts').then(t=>{tts=t}).catch(()=>{});
+ claude.use('dictation').then(d=>{if(!d)return;dict=d;
+  d.onPartial(({text})=>{micPart=text||'';if(micId)fb(micId,`Đang nghe… <span class="zh">${esc((micTxt+' '+micPart).trim())}</span>`)});
+  d.onFinal(({text})=>{micTxt+=(text||'');micPart=''});
+  d.onState(({state})=>{if(state==='idle'&&micOn)setTimeout(micResult,150)});
+  if(view.n==='settings')render();
+ }).catch(()=>{});
+ (async()=>{try{
+  const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;
+  const uid=await u.id();if(!uid)return;
+  const ref=db.collection('data/users/'+uid).doc('progress');
+  const snap=await ref.get();
+  if(snap.exists){const r=JSON.parse(JSON.stringify(snap.data()));if((r.upd||0)>(S.upd||0)){S=Object.assign(JSON.parse(JSON.stringify(DEF)),r,{set:Object.assign({},DEF.set,r.set||{})});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}dbRef=ref;if((S.upd||0)>(r.upd||0))push()}
+  else if(!(snap.metadata&&snap.metadata.fromCache)){dbRef=ref;if(S.upd)push()}
+  if(view.n!=='lesson')render();
+ }catch(e){}})();
+}
+}
+</script>
+</body>
+</html>

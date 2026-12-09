@@ -1,0 +1,56 @@
+# App học tiếng Trung giao tiếp: kế hoạch tính năng
+
+Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.2** đã có trong `index.html`
+
+## 1. Mục tiêu
+
+- Người học: người Việt mới bắt đầu, học trên điện thoại.
+- Trọng tâm: **nghe và nói giao tiếp**. Không luyện viết chữ Hán.
+- Học theo **câu (phrase) dùng được ngay**, ngữ pháp gắn với câu.
+- Mọi câu đều **có âm thanh**, phụ đề song ngữ **tiếng Việt + tiếng Anh**.
+
+## 2. Tính năng
+
+| # | Tính năng | Mô tả | Bản thử v0.1 |
+|---|-----------|-------|--------------|
+| 1 | Bài học theo chủ đề | Chào hỏi, gọi món, hỏi đường; sau này bám HSK 1–3 | Có (3 bài, 10 câu/bài) |
+| 2 | Âm thanh | Nghe từng câu, tốc độ 1× / 0.75× / 0.5× | Có (giọng đọc TTS của máy) |
+| 3 | Phụ đề song ngữ | Bật/tắt tiếng Việt, tiếng Anh riêng | Có |
+| 4 | Pinyin tô màu thanh điệu | Thanh 1 đỏ, 2 xanh lá, 3 xanh dương, 4 tím, nhẹ xám; bật/tắt pinyin và chữ Hán | Có |
+| 5 | Ngữ pháp gắn với câu | Mỗi mẫu: công thức, giải thích Việt/Anh, 3 câu ví dụ có âm thanh | Có (3 mẫu/bài) |
+| 6 | Shadowing (nhại) | Nghe 3 lượt 0.6× → 0.8× → 1×, sau mỗi lượt có thanh đếm giờ để nói theo | Có |
+| 7 | Kiểm tra phát âm | Nói vào micro, app so từng chữ với câu mẫu, tô xanh/đỏ, cho % khớp | Có (khi trình duyệt hỗ trợ nhận giọng nói) |
+| 8 | Hội thoại đóng vai | Chọn vai, app đọc lời người kia, đến lượt mình thì nói; có thể che câu | Có |
+| 9 | Quiz | Nghe chọn nghĩa; sắp xếp từ thành câu | Có (8 câu/bộ) |
+| 10 | Ôn tập lặp lại ngắt quãng (SRS) | Hai chế độ: Nghe → hiểu, Việt → nói; chấm Quên/Khó/Nhớ/Dễ | Có |
+| 10b | Câu khó / Đã quên | Tab Ôn tập chia nhóm Đến hạn, Câu khó, Đã quên, Tất cả; xem danh sách và bấm Ôn ngay không cần chờ lịch. Câu tự vào nhóm khi chấm Quên/Khó, sai quiz, phát âm dưới 60%; có nút Khó để tự đánh dấu | Có (v0.2) |
+| 11 | Sổ tay câu | Lưu câu yêu thích | Có |
+| 12 | Động lực | Chuỗi ngày học, mục tiêu lượt/ngày (10/15/25) | Có |
+| 13 | Chế độ chỉ nghe | Phát vòng: tiếng Trung chậm → tiếng Việt → tiếng Trung thường | Có |
+| 14 | Trợ lý AI luyện nói tự do | Trò chuyện theo chủ đề, sửa lỗi bằng tiếng Việt | Chưa |
+| 15 | Âm thanh thu sẵn của người bản xứ | Thay TTS bằng file ghi âm | Chưa |
+| 16 | Nhắc học hằng ngày, offline hoàn toàn | Cần cài như app (PWA) | Chưa |
+| 17 | Thêm bài HSK 1–3 | Mua sắm, đi taxi, khách sạn, công việc, số đếm, thời gian… | Chưa |
+
+## 3. Cấu trúc nội dung mỗi bài
+
+1. **Câu**: 10 câu cốt lõi, mỗi câu có pinyin, chữ Hán, nghĩa Việt, nghĩa Anh.
+2. **Ngữ pháp**: 3 mẫu câu rút ra từ chính các câu trong bài.
+3. **Hội thoại**: 8–11 lượt lời, 2 vai.
+4. **Quiz**: tự sinh từ các câu trong bài.
+
+Dữ liệu câu viết theo dạng `汉字:pin+yin`, mỗi từ cách nhau một dấu cách, dấu câu là một mục riêng. Pinyin ghi theo **cách đọc thực tế** (biến điệu của 一 và 不).
+
+## 4. Kỹ thuật
+
+- Một file `index.html` duy nhất (HTML + CSS + JavaScript), không cần cài đặt.
+- Âm thanh: Web Speech API (`speechSynthesis`, giọng `zh-CN`). Trên Android cần có giọng Google tiếng Trung; trên iPhone dùng giọng Tingting.
+- Nhận giọng nói: khi mở trong Claude, dùng tính năng dictation của trang; mở trực tiếp bằng trình duyệt thì chưa có (cần thêm Web Speech Recognition ở bản sau).
+- Lưu tiến độ: `localStorage` trên máy; khi mở trong Claude còn đồng bộ vào tài khoản.
+
+## 5. Việc tiếp theo đề xuất
+
+1. Dùng thử 3 bài trên điện thoại, ghi lại chỗ khó dùng.
+2. Thêm 5–7 bài theo HSK 1–2.
+3. Chuyển sang PWA cài được (biểu tượng màn hình chính, offline, nhắc học).
+4. Thêm trợ lý AI luyện nói.
