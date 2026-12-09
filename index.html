@@ -903,16 +903,18 @@ async function listenMode(L){
  ov.querySelectorAll('.lmr').forEach(b=>b.onclick=()=>{S.set.lrate=+b.dataset.r;save();marks()});
  ov.querySelector('#lmx').onclick=close;
  let k=0;
- while(tok===run){
-  const x=L.phrases[k%L.phrases.length];
-  ov.querySelector('#lmc').textContent=`Chế độ chỉ nghe · ${L.title} · ${k%L.phrases.length+1}/${L.phrases.length}`;
+ const N=L.phrases.length,ROUNDS=2;
+ while(tok===run&&k<N*ROUNDS){
+  const x=L.phrases[k%N];
+  ov.querySelector('#lmc').textContent=`Chế độ chỉ nghe · ${L.title} · lượt ${Math.floor(k/N)+1}/${ROUNDS} · câu ${k%N+1}/${N}`;
   ov.querySelector('#lmb').innerHTML=`<div class="line" style="justify-content:center">${words(x)}</div><p class="vi" style="font-size:20px">${esc(x.en)}</p><p class="en">${esc(x.vi)}</p>`;
   learn(x.id);
   await speak(x.h,'zh-CN',S.set.lrate);if(tok!==run)break;await sleep(900);
   await speak(x.en,'en-US',1);if(tok!==run)break;await sleep(600);
   await speak(x.h,'zh-CN',S.set.lrate);if(tok!==run)break;
-  await sleep(1500+[...x.h].length*350/S.set.lrate);k++;if(k%3===0)act();
+  k++;if(k%3===0)act();if(k<N*ROUNDS)await sleep(1500+[...x.h].length*350/S.set.lrate);
  }
+ if(tok===run&&k>=N*ROUNDS){ov.querySelector('#lmc').textContent=`Chế độ chỉ nghe · ${L.title}`;ov.querySelector('#lmb').innerHTML=`<p class="vi" style="font-size:22px">Đã nghe xong ${ROUNDS} lượt ${N} câu.</p>`;const sp=ov.querySelector('.lmsp');if(sp)sp.remove();const x2=ov.querySelector('#lmx');x2.textContent='Đóng';x2.onclick=()=>ov.remove();return}
  ov.remove();
 }
 
