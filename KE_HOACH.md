@@ -27,7 +27,7 @@ Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.5** đã 
 | 11 | Sổ tay câu | Lưu câu yêu thích | Có |
 | 12 | Động lực | Chuỗi ngày học, mục tiêu lượt/ngày (10/15/25) | Có |
 | 13 | Chế độ chỉ nghe | Phát vòng: tiếng Trung chậm → tiếng Anh → tiếng Trung thường | Có |
-| 14 | Trợ lý AI luyện nói tự do | Tab Trợ lý: chọn chủ đề, Tiểu Mai trò chuyện bằng câu ngắn, sửa lỗi bằng tiếng Việt, gợi ý câu trả lời, có âm thanh và micro. Dùng tài khoản Claude của người học nên chỉ chạy trong link Claude | Có (v0.5) |
+| 14 | Trợ lý AI luyện nói tự do | Đã thử rồi bỏ theo yêu cầu (cần tài khoản Claude hoặc API key) | Bỏ |
 | 15 | Âm thanh thu sẵn của người bản xứ | Thay TTS bằng file ghi âm | Chưa |
 | 16 | Nhắc học hằng ngày, offline hoàn toàn | Cần cài như app (PWA) | Chưa |
 | 17 | Thêm bài HSK 3 | Điện thoại, ngân hàng, thuê nhà, công sở… | Chưa |

@@ -33,7 +33,7 @@ header.top h1{font-size:19px;margin:0;flex:1;font-weight:700;white-space:nowrap;
 .chip-top svg{width:20px;height:20px}
 main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .wrap{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 28px}
-nav.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs button{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--mute);position:relative}
 nav.tabs button svg{width:24px;height:24px}
 nav.tabs button.on{color:var(--redt);font-weight:700}
@@ -81,12 +81,6 @@ body.nohz .py{font-size:19px}
 body.novi .vi{display:none}
 body.noen .en{display:none}
 .btn{text-decoration:none}
-.fixbox{background:color-mix(in srgb,var(--bad) 10%,var(--card));border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px}
-.hint{margin-top:8px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;background:var(--card)}
-.aibar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 4px;margin-top:12px}
-#aiin{width:100%;font:16px/1.4 'Noto Sans SC','Be Vietnam Pro',sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);resize:none}
-#aiin:focus{outline:2px solid var(--red);border-color:transparent}
-.aipy{font-size:14px}
 .btn.on{background:var(--red);color:#fff}
 .sc{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:flex-end;margin-bottom:6px}
 .sc .py i{font-style:normal}
@@ -176,7 +170,6 @@ label.ab{cursor:pointer}
 <nav class="tabs" id="nv">
 <button data-nav="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Học</button>
 <button data-nav="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Ôn tập<span class="badge" id="bdg" hidden></span></button>
-<button data-nav="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>Trợ lý</button>
 <button data-nav="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Sổ tay</button>
 <button data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Cài đặt</button>
 </nav>
@@ -782,12 +775,12 @@ function toggles(){return `<div class="tools">${[['py','Pinyin'],['hz','Chữ H�
 function head(){
  const g=S.days[today()]||0,G=S.set.goal,st=streak();
  const back=view.n==='lesson'?`<button class="back" data-a="home" aria-label="Quay lại">${I.back}</button>`:'';
- const t={home:'Nói tiếng Trung',review:'Ôn tập',ai:'Trợ lý AI',saved:'Sổ tay câu',settings:'Cài đặt'}[view.n]||(LESSONS.find(l=>l.id===view.id)||{}).title;
+ const t={home:'Nói tiếng Trung',review:'Ôn tập',saved:'Sổ tay câu',settings:'Cài đặt'}[view.n]||(LESSONS.find(l=>l.id===view.id)||{}).title;
  hd.innerHTML=`${back}<h1>${esc(t)}</h1><span class="chip-top" title="Chuỗi ngày học">${I.flame}${st}</span><span class="chip-top" title="Mục tiêu hôm nay">${Math.min(g,G)}/${G}</span>`;
  const n=due().length,b=$('#bdg');b.hidden=!n;b.textContent=n;
  document.querySelectorAll('#nv button').forEach(x=>x.classList.toggle('on',x.dataset.nav===(view.n==='lesson'?'home':view.n)));
 }
-function render(){bodyCls();head();const f={home:vHome,lesson:vLesson,review:vReview,ai:vAI,saved:vSaved,settings:vSettings}[view.n];mn.innerHTML=`<div class="wrap">${f()}</div>`}
+function render(){bodyCls();head();const f={home:vHome,lesson:vLesson,review:vReview,saved:vSaved,settings:vSettings}[view.n];mn.innerHTML=`<div class="wrap">${f()}</div>`}
 function go(v){stopAudio();Object.keys(view).forEach(k=>delete view[k]);Object.assign(view,v);render();mn.scrollTop=0}
 
 function vHome(){
@@ -900,66 +893,6 @@ function vSettings(){
  <div class="set"><div><span><b>Xóa tiến độ</b><br><span class="tip">Xóa lịch ôn, sổ tay và chuỗi ngày học</span></span><button class="btn sm gh" data-a="reset">${resetArm?'Bấm lần nữa để xóa':'Xóa'}</button></div></div>`;
 }
 
-/* AI speaking partner (uses the viewer's Claude account through the `sample` capability) */
-const CLAUDE_URL='https://claude.ai/artifact/DqG5LT2gZXAQoQwCa6LBL9';
-let sampleFn=null,sampleState=window.claude&&window.claude.use?'loading':'none';
-const AI={topic:null,turns:[],busy:false,ctl:null,err:'',draft:''};
-let chatMic=false,chatBase='',chatFinal='';
-function topics(){return [{id:'free',title:'Tự do',en:'Anything',desc:'free everyday small talk; let the learner lead'},...LESSONS.map(L=>({id:L.id,title:L.title,en:L.en,desc:L.en+' ('+L.title+')'}))]}
-function rules(t){return `You are "Tiểu Mai", a warm, patient Mandarin speaking partner for a Vietnamese beginner (about HSK 1-2) who learns SPOKEN Chinese only, no writing.
-Conversation topic: ${t.desc}. When the topic suggests it, play the other person (waiter, shopkeeper, driver, doctor, hotel clerk, airport staff, a new friend...).
-Every turn: answer the learner naturally in 1-2 SHORT sentences of simple Mandarin (HSK 1-3 words), then usually ask one easy question so the conversation keeps going.
-The learner may write Chinese characters, pinyin, Vietnamese or English. If their last message had a mistake or was not in Chinese, give a short, kind correction in Vietnamese in "fix", including the correct Chinese sentence and its pinyin. Otherwise "fix" is "".
-Reply with ONLY this JSON object and nothing else:
-{"zh":"your reply in simplified Chinese","py":"its pinyin with tone marks, syllables separated by spaces, no punctuation","vi":"Vietnamese translation","en":"English translation","fix":"","hint":{"zh":"a short natural reply the learner could say next","py":"its pinyin with tone marks","vi":"its Vietnamese meaning"}}`}
-const pyColor=py=>String(py||'').split(/\s+/).filter(Boolean).map(x=>`<i class="t${tone(x)}">${esc(x)}</i>`).join(' ');
-function aiBubble(t,k){
- if(t.role==='user')return `<div class="bub me"><div class="who">Bạn</div><div class="zh" style="font-size:18px">${esc(t.content)}</div></div>`;
- const d=t.data;
- return `<div class="bub"><div class="who">Tiểu Mai</div>${d.fix?`<div class="fixbox"><b>Sửa lỗi:</b> ${esc(d.fix)}</div>`:''}<div class="aipy py">${pyColor(d.py)}</div><div class="hz">${esc(d.zh)}</div><p class="vi">${esc(d.vi)}</p><p class="en">${esc(d.en)}</p><div class="acts" style="border:0;padding:0;margin-top:4px"><button class="ab" data-a="aiplay" data-k="${k}">${I.play}<span>Nghe</span></button><button class="ab" data-a="aislow" data-k="${k}">${I.slow}<span>Chậm</span></button></div>${d.hint&&d.hint.zh?`<div class="hint"><span class="tip">Gợi ý trả lời:</span><div class="py">${pyColor(d.hint.py)}</div><div class="zh" style="font-size:18px">${esc(d.hint.zh)}</div><div class="tip">${esc(d.hint.vi||'')}</div><div class="row" style="margin-top:6px"><button class="btn sm gh" data-a="aihintplay" data-k="${k}">${I.play}Nghe</button><button class="btn sm gh" data-a="aiuse" data-k="${k}">Dùng câu này</button></div></div>`:''}</div>`;
-}
-function vAI(){
- if(sampleState==='none')return `<section class="g"><h4>Trợ lý AI luyện nói</h4><p class="vi">Trợ lý dùng tài khoản Claude của bạn để trả lời, nên chỉ chạy khi mở app qua link Claude. Bài học, ôn tập và mọi tính năng khác vẫn dùng bình thường ở đây.</p><div class="row"><a class="btn" href="${CLAUDE_URL}" target="_blank" rel="noopener">Mở trợ lý trong Claude</a></div><p class="tip">Tiến độ học ở hai nơi được lưu riêng.</p></section>`;
- if(sampleState==='loading')return `<div class="empty"><b>Đang kết nối trợ lý…</b>Chờ vài giây.</div>`;
- if(sampleState==='off')return `<div class="empty"><b>Trợ lý AI chưa dùng được ở đây</b>${esc(AI.err||'Tài khoản hoặc thiết bị này chưa cho phép app dùng Claude.')}</div>`;
- if(!AI.topic)return `<section class="g"><h4>Trò chuyện với Tiểu Mai</h4><p class="vi">Chọn một chủ đề. Tiểu Mai nói câu ngắn, dễ hiểu, sửa lỗi cho bạn bằng tiếng Việt và gợi ý câu trả lời. Bạn có thể gõ chữ Hán, pinyin, hoặc bấm micro để nói.</p><p class="tip">Mỗi câu trả lời tính vào hạn mức sử dụng Claude của bạn, như một tin nhắn chat ngắn.</p></section><div class="lessons">${topics().map(t=>`<button class="lcard" data-a="aitopic" data-id="${t.id}" style="grid-template-columns:minmax(0,1fr)"><span><h4>${esc(t.title)}</h4><span class="s">${esc(t.en)}</span></span></button>`).join('')}</div>`;
- const t=topics().find(x=>x.id===AI.topic);
- return `<div class="tools"><b>${esc(t.title)}</b><span class="sp"></span><button class="tg" data-a="aitopics">Đổi chủ đề</button><button class="tg" data-a="aireset">Bắt đầu lại</button></div>${toggles()}<div class="chat" id="aichat">${AI.turns.map(aiBubble).join('')}${AI.busy?`<div class="bub"><div class="who">Tiểu Mai</div><span class="tip">Đang trả lời…</span></div>`:''}${AI.err?`<div class="fixbox">${esc(AI.err)}</div>`:''}</div><div class="aibar"><textarea id="aiin" rows="2" placeholder="Gõ tiếng Trung, pinyin hoặc bấm micro…">${esc(AI.draft)}</textarea><div class="row" style="margin-top:8px">${dict?`<button class="btn gh ${chatMic?'on':''}" data-a="aimic">${I.mic}${chatMic?'Dừng':'Nói'}</button>`:''}<button class="btn" data-a="aisend" ${AI.busy?'disabled':''}>Gửi</button>${AI.busy?`<button class="btn gh" data-a="aistop">Dừng</button>`:''}</div></div>`;
-}
-function aiRender(){render();const c=document.getElementById('aichat');if(c)c.lastElementChild&&c.lastElementChild.scrollIntoView({block:'end'});}
-async function aiSend(text){
- if(AI.busy||!sampleFn)return;text=(text||'').trim();
- if(text){AI.turns.push({role:'user',content:text});AI.draft=''}
- else if(AI.turns.length)return;
- const t=topics().find(x=>x.id===AI.topic);
- const msgs=[{role:'user',content:rules(t)},...AI.turns.slice(-16).map(x=>({role:x.role,content:x.role==='user'?x.content:x.data.zh}))];
- if(!AI.turns.length||msgs[msgs.length-1].role!=='user')msgs.push({role:'user',content:'(Hãy mở đầu cuộc trò chuyện bằng một câu chào và một câu hỏi.)'});
- AI.busy=true;AI.err='';AI.ctl=new AbortController();aiRender();
- try{
-  const r=await sampleFn.json(msgs,{modelTier:'quick',cache:false,signal:AI.ctl.signal});
-  if(!r||typeof r.zh!=='string')throw {code:'invalid_json'};
-  const d={zh:String(r.zh),py:String(r.py||''),vi:String(r.vi||''),en:String(r.en||''),fix:String(r.fix||''),hint:r.hint&&typeof r.hint==='object'?{zh:String(r.hint.zh||''),py:String(r.hint.py||''),vi:String(r.hint.vi||'')}:null};
-  AI.turns.push({role:'assistant',data:d});act();
-  AI.busy=false;aiRender();speak(d.zh,'zh-CN',S.set.rate);
- }catch(e){
-  AI.busy=false;const c=e&&e.code;
-  if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled'){sampleState='off';AI.err='Bạn chưa cho phép app dùng Claude, hoặc tài khoản chưa hỗ trợ.'}
-  else if(c==='cancelled')AI.err='';
-  else if(c==='rate_limited')AI.err='Bạn đang dùng hơi nhiều, hoặc đã chạm hạn mức Claude. Đợi một lúc rồi gửi lại.';
-  else if(c==='invalid_json')AI.err='Trợ lý trả lời sai định dạng. Bấm Gửi để thử lại.';
-  else AI.err='Có lỗi kết nối. Bấm Gửi để thử lại.';
-  if(text&&c!=='cancelled'&&AI.turns.length&&AI.turns[AI.turns.length-1].role==='user'){AI.draft=AI.turns.pop().content}
-  aiRender();
- }
-}
-function aiMic(btn){
- if(!dict)return;
- if(chatMic){dict.stop().catch(()=>{});return}
- const box=document.getElementById('aiin');chatBase=box?box.value.trim():'';chatFinal='';chatMic=true;stopAudio();
- btn&&btn.classList.add('on');if(btn)btn.lastChild.textContent='Dừng';
- dict.start({language:ZL[zli]}).catch(e=>{chatMic=false;const c=e&&e.code;if(c==='unavailable'&&zli<ZL.length-1)zli++;AI.err=c==='not_granted'?'Bạn chưa cho phép dùng micro.':c==='stopped'?'':'Không mở được micro. Bấm Nói lần nữa.';aiRender()});
-}
-
 /* listen-only mode */
 async function listenMode(L){
  const tok=++run,ov=document.createElement('div');ov.className='lm';document.body.appendChild(ov);
@@ -986,8 +919,6 @@ async function listenMode(L){
 /* ---------- events ---------- */
 hd.addEventListener('click',e=>{if(e.target.closest('[data-a=home]'))go({n:'home'})});
 document.getElementById('nv').addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(b){if(b.dataset.nav==='review')R=null;go({n:b.dataset.nav})}});
-mn.addEventListener('input',e=>{if(e.target.id==='aiin')AI.draft=e.target.value});
-mn.addEventListener('keydown',e=>{if(e.target.id==='aiin'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();aiSend(e.target.value)}});
 mn.addEventListener('change',e=>{const f=e.target.closest('[data-rec]');if(!f||!f.files||!f.files[0])return;const id=f.dataset.rec;if(recs[id])URL.revokeObjectURL(recs[id]);recs[id]=URL.createObjectURL(f.files[0]);f.value='';learn(id);act();recPanel(id)});
 mn.addEventListener('click',e=>{
  const nb=e.target.closest('[data-nav]');if(nb){if(nb.dataset.nav==='review')R=null;go({n:nb.dataset.nav});return}
@@ -1001,15 +932,6 @@ mn.addEventListener('click',e=>{
  case 'slow':stopAudio();playId(id,.5).then(()=>act());break;
  case 'shadow':stopAudio();shadow(id);break;
  case 'mic':mic(id,b);break;
- case 'aitopic':AI.topic=id;AI.turns=[];AI.err='';AI.draft='';aiSend('');break;
- case 'aitopics':AI.ctl&&AI.ctl.abort();AI.topic=null;AI.busy=false;render();mn.scrollTop=0;break;
- case 'aireset':AI.ctl&&AI.ctl.abort();AI.busy=false;AI.turns=[];AI.err='';aiSend('');break;
- case 'aisend':{const bx=document.getElementById('aiin');aiSend(bx?bx.value:AI.draft);break}
- case 'aistop':AI.ctl&&AI.ctl.abort();break;
- case 'aiplay':case 'aislow':{const t=AI.turns[+b.dataset.k];if(t&&t.data){stopAudio();speak(t.data.zh,'zh-CN',a==='aislow'?.5:S.set.rate)}break}
- case 'aihintplay':{const t=AI.turns[+b.dataset.k];if(t&&t.data&&t.data.hint){stopAudio();speak(t.data.hint.zh,'zh-CN',S.set.rate)}break}
- case 'aiuse':{const t=AI.turns[+b.dataset.k];if(t&&t.data&&t.data.hint){AI.draft=t.data.hint.zh;const bx=document.getElementById('aiin');if(bx){bx.value=AI.draft;bx.focus()}}break}
- case 'aimic':aiMic(b);break;
  case 'recnow':recNow(id);break;
  case 'recplay':stopAudio();playRec(id);break;
  case 'reccmp':(async()=>{stopAudio();const tok=++run;await playId(id);if(tok!==run)return;await sleep(400);await playRec(id)})();break;
@@ -1050,11 +972,10 @@ render();
 /* ---------- optional platform capabilities ---------- */
 if(window.claude&&window.claude.use){
  claude.use('tts').then(t=>{tts=t}).catch(()=>{});
- claude.use('sample').then(sm=>{sampleFn=sm;sampleState=sm?'ready':'off';if(view.n==='ai')render()}).catch(()=>{sampleState='off';if(view.n==='ai')render()});
  claude.use('dictation').then(d=>{if(!d)return;dict=d;
-  d.onPartial(({text})=>{if(chatMic){const b=document.getElementById('aiin');if(b){b.value=(chatBase+' '+chatFinal+(text||'')).trim();AI.draft=b.value}return}micPart=text||'';if(micId)fb(micId,`Đang nghe… <span class="zh">${esc((micTxt+' '+micPart).trim())}</span>`)});
-  d.onFinal(({text})=>{if(chatMic){chatFinal+=(text||'');const b=document.getElementById('aiin');if(b){b.value=(chatBase+' '+chatFinal).trim();AI.draft=b.value}return}micTxt+=(text||'');micPart=''});
-  d.onState(({state})=>{if(state==='idle'&&chatMic){chatMic=false;chatFinal='';aiRender();return}if(state==='idle'&&micOn)setTimeout(micResult,150)});
+  d.onPartial(({text})=>{micPart=text||'';if(micId)fb(micId,`Đang nghe… <span class="zh">${esc((micTxt+' '+micPart).trim())}</span>`)});
+  d.onFinal(({text})=>{micTxt+=(text||'');micPart=''});
+  d.onState(({state})=>{if(state==='idle'&&micOn)setTimeout(micResult,150)});
   if(view.n==='settings')render();
  }).catch(()=>{});
  (async()=>{try{
