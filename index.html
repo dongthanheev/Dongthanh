@@ -153,6 +153,10 @@ label.ab{cursor:pointer}
 .lm .vi{font-size:18px}
 .lm .en{color:#ffffffcc}
 .lm .cnt{opacity:.8;font-size:14px}
+.lmsp{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0 4px;font-size:14px}
+.lmsp div{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.lm .tg{background:#ffffff22;color:#fff;border-color:#ffffff55}
+.lm .tg.on{background:#fff;color:var(--red);border-color:#fff}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(min-width:700px){.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}.lessons .lcard:last-child:nth-child(odd){grid-column:1/-1}}
@@ -577,16 +581,21 @@ function vSettings(){
 async function listenMode(L){
  const tok=++run,ov=document.createElement('div');ov.className='lm';document.body.appendChild(ov);
  const close=()=>{stopAudio();ov.remove()};
+ const R0=[.5,.75,1,1.25];if(!R0.includes(S.set.lrate))S.set.lrate=.75;
+ ov.innerHTML=`<div class="cnt" id="lmc"></div><div id="lmb"></div><div class="lmsp"><span>Tốc độ tiếng Trung</span><div>${R0.map(r=>`<button class="tg lmr" data-r="${r}">${r}×</button>`).join('')}</div></div><button class="btn lt" id="lmx">Dừng</button>`;
+ const marks=()=>ov.querySelectorAll('.lmr').forEach(b=>b.classList.toggle('on',+b.dataset.r===S.set.lrate));marks();
+ ov.querySelectorAll('.lmr').forEach(b=>b.onclick=()=>{S.set.lrate=+b.dataset.r;save();marks()});
+ ov.querySelector('#lmx').onclick=close;
  let k=0;
  while(tok===run){
   const x=L.phrases[k%L.phrases.length];
-  ov.innerHTML=`<div class="cnt">Chế độ chỉ nghe · ${esc(L.title)} · ${k%L.phrases.length+1}/${L.phrases.length}</div><div class="line" style="justify-content:center">${words(x)}</div><p class="vi" style="font-size:20px">${esc(x.en)}</p><p class="en">${esc(x.vi)}</p><button class="btn lt" id="lmx">Dừng</button>`;
-  ov.querySelector('#lmx').onclick=close;
+  ov.querySelector('#lmc').textContent=`Chế độ chỉ nghe · ${L.title} · ${k%L.phrases.length+1}/${L.phrases.length}`;
+  ov.querySelector('#lmb').innerHTML=`<div class="line" style="justify-content:center">${words(x)}</div><p class="vi" style="font-size:20px">${esc(x.en)}</p><p class="en">${esc(x.vi)}</p>`;
   learn(x.id);
-  await speak(x.h,'zh-CN',.75);if(tok!==run)break;await sleep(900);
+  await speak(x.h,'zh-CN',S.set.lrate);if(tok!==run)break;await sleep(900);
   await speak(x.en,'en-US',1);if(tok!==run)break;await sleep(600);
-  await speak(x.h,'zh-CN',1);if(tok!==run)break;
-  await sleep(1500+[...x.h].length*350);k++;if(k%3===0)act();
+  await speak(x.h,'zh-CN',S.set.lrate);if(tok!==run)break;
+  await sleep(1500+[...x.h].length*350/S.set.lrate);k++;if(k%3===0)act();
  }
  ov.remove();
 }
