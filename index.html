@@ -580,11 +580,11 @@ async function listenMode(L){
  let k=0;
  while(tok===run){
   const x=L.phrases[k%L.phrases.length];
-  ov.innerHTML=`<div class="cnt">Chế độ chỉ nghe · ${esc(L.title)} · ${k%L.phrases.length+1}/${L.phrases.length}</div><div class="line" style="justify-content:center">${words(x)}</div><p class="vi">${esc(x.vi)}</p><p class="en">${esc(x.en)}</p><button class="btn lt" id="lmx">Dừng</button>`;
+  ov.innerHTML=`<div class="cnt">Chế độ chỉ nghe · ${esc(L.title)} · ${k%L.phrases.length+1}/${L.phrases.length}</div><div class="line" style="justify-content:center">${words(x)}</div><p class="vi" style="font-size:20px">${esc(x.en)}</p><p class="en">${esc(x.vi)}</p><button class="btn lt" id="lmx">Dừng</button>`;
   ov.querySelector('#lmx').onclick=close;
   learn(x.id);
   await speak(x.h,'zh-CN',.75);if(tok!==run)break;await sleep(900);
-  if(viV||tts){await speak(x.vi,'vi-VN',1);if(tok!==run)break;await sleep(600)}
+  await speak(x.en,'en-US',1);if(tok!==run)break;await sleep(600);
   await speak(x.h,'zh-CN',1);if(tok!==run)break;
   await sleep(1500+[...x.h].length*350);k++;if(k%3===0)act();
  }

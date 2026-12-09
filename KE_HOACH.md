@@ -26,7 +26,7 @@ Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.2** đã 
 | 10b | Câu khó / Đã quên | Tab Ôn tập chia nhóm Đến hạn, Câu khó, Đã quên, Tất cả; xem danh sách và bấm Ôn ngay không cần chờ lịch. Câu tự vào nhóm khi chấm Quên/Khó, sai quiz, phát âm dưới 60%; có nút Khó để tự đánh dấu | Có (v0.2) |
 | 11 | Sổ tay câu | Lưu câu yêu thích | Có |
 | 12 | Động lực | Chuỗi ngày học, mục tiêu lượt/ngày (10/15/25) | Có |
-| 13 | Chế độ chỉ nghe | Phát vòng: tiếng Trung chậm → tiếng Việt → tiếng Trung thường | Có |
+| 13 | Chế độ chỉ nghe | Phát vòng: tiếng Trung chậm → tiếng Anh → tiếng Trung thường | Có |
 | 14 | Trợ lý AI luyện nói tự do | Trò chuyện theo chủ đề, sửa lỗi bằng tiếng Việt | Chưa |
 | 15 | Âm thanh thu sẵn của người bản xứ | Thay TTS bằng file ghi âm | Chưa |
 | 16 | Nhắc học hằng ngày, offline hoàn toàn | Cần cài như app (PWA) | Chưa |
