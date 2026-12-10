@@ -964,7 +964,7 @@ mn.addEventListener('click',e=>{
  case 'qnext':Q.i++;Q.done=null;render();{const q=Q.qs[Q.i];if(q&&q.t==='l')speak(q.x.h,'zh-CN',S.set.rate)}break;
  case 'qnew':Q=mkQuiz(L);render();break;
  case 'rmode':S.set.rmode=b.dataset.m;save();R.show=false;render();break;
- case 'reveal':R.show=true;render();playId(R.q[R.i]);break;
+ case 'reveal':{R.show=true;render();const id=R.q[R.i],tk=++run;(async()=>{await playId(id);if(tk!==run||!R.show||R.q[R.i]!==id)return;await sleep(300);P[id]&&P[id].en&&speak(P[id].en,'en-US',1)})();break}
  case 'grade':{const g=+b.dataset.g,cid=R.q[R.i];grade(S.cards[cid],g);if(g===0)R.q.push(cid);R.i++;R.n++;R.show=false;act();render();if(S.set.rmode==='l'&&R.q[R.i])playId(R.q[R.i]);break}
  case 'test':speak('你好！欢迎学习中文。','zh-CN',S.set.rate);break;
  case 'reset':if(!resetArm){resetArm=true;render();setTimeout(()=>{resetArm=false;view.n==='settings'&&render()},4000)}else{resetArm=false;const set=S.set;S=JSON.parse(JSON.stringify(DEF));S.set=set;save();render()}break;
