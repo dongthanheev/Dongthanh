@@ -647,14 +647,24 @@ const due=()=>Object.keys(S.cards).filter(id=>P[id]&&S.cards[id].due<=today());
 /* ---------- audio ---------- */
 const synth=window.speechSynthesis;let zhV=null,viV=null,tts=null,dict=null;
 function lv(){if(!synth)return;const vs=synth.getVoices();zhV=vs.find(v=>/^zh[-_]CN/i.test(v.lang))||vs.find(v=>/^cmn/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang)&&!/HK|yue/i.test(v.lang))||null;viV=vs.find(v=>/^vi/i.test(v.lang))||null}
-if(synth){lv();try{synth.addEventListener('voiceschanged',lv)}catch(e){}}
+if(synth){lv();try{synth.addEventListener('voiceschanged',lv)}catch(e){}document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{synth.cancel();synth.resume()}catch(e){}lv()}})}
 function speak(text,lang='zh-CN',rate=1){
  return new Promise(res=>{
-  let t;const done=()=>{clearTimeout(t);res()};
+  let t,fin=false;const done=()=>{fin=true;clearTimeout(t);res()};
   t=setTimeout(res,3000+text.length*600/rate);
   const zh=lang.startsWith('zh');
   const native=synth&&(zh?(zhV||!tts):(viV||!tts||lang.startsWith('en')));
-  if(native){try{synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=zh?zhV:(lang.startsWith('vi')?viV:null);if(v)u.voice=v;u.rate=rate;u.onend=done;u.onerror=done;synth.speak(u)}catch(e){done()}}
+  if(native){
+   if(!zhV)lv();
+   const go=(retry)=>{try{
+    const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=zh?zhV:(lang.startsWith('vi')?viV:null);if(v)u.voice=v;u.rate=rate;
+    let started=false;u.onstart=()=>{started=true};u.onend=done;u.onerror=e=>{if(retry&&!started&&e&&e.error!=='interrupted'&&e.error!=='canceled'){synth.cancel();setTimeout(()=>go(false),250)}else done()};
+    try{synth.resume()}catch(e){}synth.speak(u);
+    if(retry)setTimeout(()=>{if(!started&&!fin&&!synth.speaking){try{synth.cancel()}catch(e){}go(false)}},1500);
+   }catch(e){done()}};
+   try{if(synth.speaking||synth.pending)synth.cancel()}catch(e){}
+   setTimeout(()=>go(true),60);
+  }
   else if(tts){tts.speak(text,{language:zh?'zh-CN':lang.slice(0,2),rate:Math.max(.7,Math.min(1.5,rate))}).then(done,done)}
   else done();
  });
