@@ -648,19 +648,32 @@ const due=()=>Object.keys(S.cards).filter(id=>P[id]&&S.cards[id].due<=today());
 const synth=window.speechSynthesis;let zhV=null,viV=null,tts=null,dict=null;
 function lv(){if(!synth)return;const vs=synth.getVoices();zhV=vs.find(v=>/^zh[-_]CN/i.test(v.lang))||vs.find(v=>/^cmn/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang)&&!/HK|yue/i.test(v.lang))||null;viV=vs.find(v=>/^vi/i.test(v.lang))||null}
 if(synth){lv();try{synth.addEventListener('voiceschanged',lv)}catch(e){}document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{synth.cancel();synth.resume()}catch(e){}lv()}})}
+let netA=null,netMode=false;
+function netSpeak(text,lang,rate){return new Promise(res=>{try{netA&&netA.pause()}catch(e){}
+ const tl=lang.startsWith('zh')?'zh-CN':lang.slice(0,2);
+ const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+tl+'&q='+encodeURIComponent(text.slice(0,190)));
+ netA=a;a.playbackRate=Math.max(.5,Math.min(2,rate||1));try{a.preservesPitch=true}catch(e){}
+ const t=setTimeout(res,4000+text.length*700/(rate||1));const d=()=>{clearTimeout(t);res()};a.onended=d;a.onerror=d;
+ try{const pr=a.play();pr&&pr.catch&&pr.catch(d)}catch(e){d()}})}
 function speak(text,lang='zh-CN',rate=1){
+ const src=S.set.src||'auto';
+ if(src==='net'||(src==='auto'&&netMode&&!tts))return netSpeak(text,lang,rate);
+ return speakNative(text,lang,rate);
+}
+function speakNative(text,lang='zh-CN',rate=1){
  return new Promise(res=>{
   let t,fin=false;const done=()=>{fin=true;clearTimeout(t);res()};
   t=setTimeout(res,3000+text.length*600/rate);
   const zh=lang.startsWith('zh');
+  if(!synth&&!tts){clearTimeout(t);netSpeak(text,lang,rate).then(res);return}
   const native=synth&&(zh?(zhV||!tts):(viV||!tts||lang.startsWith('en')));
   if(native){
    if(!zhV)lv();
    const go=(retry)=>{try{
     const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=zh?zhV:(lang.startsWith('vi')?viV:null);if(v)u.voice=v;u.rate=rate;
-    let started=false;u.onstart=()=>{started=true};u.onend=done;u.onerror=e=>{if(retry&&!started&&e&&e.error!=='interrupted'&&e.error!=='canceled'){synth.cancel();setTimeout(()=>go(false),250)}else done()};
+    let started=false;u.onstart=()=>{started=true};u.onend=done;u.onerror=e=>{if(!started&&e&&e.error!=='interrupted'&&e.error!=='canceled'&&(S.set.src||'auto')==='auto'&&!tts){netMode=true;clearTimeout(t);fin=true;netSpeak(text,lang,rate).then(res)}else if(retry&&!started&&e&&e.error!=='interrupted'&&e.error!=='canceled'){synth.cancel();setTimeout(()=>go(false),250)}else done()};
     try{synth.resume()}catch(e){}synth.speak(u);
-    if(retry)setTimeout(()=>{if(!started&&!fin&&!synth.speaking){try{synth.cancel()}catch(e){}go(false)}},1500);
+    if(retry)setTimeout(()=>{if(!started&&!fin&&!synth.speaking){try{synth.cancel()}catch(e){}if((S.set.src||'auto')==='auto'&&!tts){netMode=true;clearTimeout(t);netSpeak(text,lang,rate).then(done)}else go(false)}},1500);
    }catch(e){done()}};
    try{if(synth.speaking||synth.pending)synth.cancel()}catch(e){}
    setTimeout(()=>go(true),60);
@@ -669,7 +682,7 @@ function speak(text,lang='zh-CN',rate=1){
   else done();
  });
 }
-function stopAudio(){run++;try{synth&&synth.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}try{recAudio&&recAudio.pause()}catch(e){}}
+function stopAudio(){run++;try{netA&&netA.pause()}catch(e){}try{synth&&synth.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}try{recAudio&&recAudio.pause()}catch(e){}}
 let run=0;
 async function playId(id,rate){const x=P[id];if(!x)return;const el=document.getElementById('c-'+id);el&&el.classList.add('play');learn(id);await speak(x.h,'zh-CN',rate||S.set.rate);el&&el.classList.remove('play')}
 const fb=(id,h)=>{const e=document.getElementById('f-'+id);if(e)e.innerHTML=h};
@@ -901,7 +914,7 @@ function vSettings(){
  const sw=(k,l,d)=>`<div><span><b>${l}</b><br><span class="tip">${d}</span></span><button class="sw ${S.set[k]?'on':''}" data-a="tog" data-k="${k}" aria-label="${l}"></button></div>`;
  return `<div class="set">${sw('py','Pinyin','Phiên âm tô màu theo thanh điệu')}${sw('hz','Chữ Hán','Chỉ để tham khảo, không cần viết')}${sw('vi','Phụ đề tiếng Việt','')}${sw('en','Phụ đề tiếng Anh','')}</div>
  <div class="set"><div><span><b>Tốc độ đọc</b></span><span>${[1,.75,.5].map(r=>`<button class="tg ${S.set.rate===r?'on':''}" data-a="rate" data-r="${r}">${r}×</button>`).join(' ')}</span></div><div><span><b>Mục tiêu mỗi ngày</b><br><span class="tip">Số lượt nghe, nói, quiz, ôn tập</span></span><span>${[10,15,25].map(g=>`<button class="tg ${S.set.goal===g?'on':''}" data-a="goal" data-g="${g}">${g}</button>`).join(' ')}</span></div></div>
- <div class="set"><div><span><b>Giọng tiếng Trung</b><br><span class="tip">${zhV?esc(zhV.name):tts?'Giọng đọc của Claude':'Không thấy giọng tiếng Trung trên máy. Hãy cài giọng đọc “Chinese (China)” trong cài đặt Chuyển văn bản thành giọng nói của điện thoại.'}</span></span><button class="btn sm gh" data-a="test">${I.play}Thử</button></div><div><span><b>Nhận giọng nói</b><br><span class="tip">${dict?'Sẵn sàng. App tự nhận giọng bằng tiếng Trung (普通话).':'Chưa khả dụng ở đây. Dùng nút Nhại để luyện nói theo.'}</span></span></div></div>
+ <div class="set"><div><span><b>Giọng tiếng Trung</b><br><span class="tip">${zhV?esc(zhV.name):tts?'Giọng đọc của Claude':'Không thấy giọng tiếng Trung trên máy. Hãy cài giọng đọc “Chinese (China)” trong cài đặt Chuyển văn bản thành giọng nói của điện thoại.'}</span></span><button class="btn sm gh" data-a="test">${I.play}Thử</button></div><div><span><b>Nguồn giọng đọc</b><br><span class="tip">Tự động: dùng giọng của máy, lỗi thì chuyển sang giọng qua mạng. Chọn “Mạng” nếu máy không phát tiếng.${synth?` · Máy có ${synth.getVoices().length} giọng`:' · Trình duyệt không có giọng đọc'}${netMode?' · đang dùng giọng mạng':''}</span></span><span>${[['auto','Tự động'],['dev','Máy'],['net','Mạng']].map(([k,l])=>`<button class="tg ${(S.set.src||'auto')===k?'on':''}" data-a="src" data-k="${k}">${l}</button>`).join(' ')}</span></div><div><span><b>Nhận giọng nói</b><br><span class="tip">${dict?'Sẵn sàng. App tự nhận giọng bằng tiếng Trung (普通话).':'Chưa khả dụng ở đây. Dùng nút Nhại để luyện nói theo.'}</span></span></div></div>
  <div class="set"><div><span><b>Xóa tiến độ</b><br><span class="tip">Xóa lịch ôn, sổ tay và chuỗi ngày học</span></span><button class="btn sm gh" data-a="reset">${resetArm?'Bấm lần nữa để xóa':'Xóa'}</button></div></div>`;
 }
 
@@ -951,6 +964,7 @@ mn.addEventListener('click',e=>{
  case 'reccmp':(async()=>{stopAudio();const tok=++run;await playId(id);if(tok!==run)return;await sleep(400);await playRec(id)})();break;
  case 'star':if(S.star[id])delete S.star[id];else{S.star[id]=1;learn(id)}save();b.classList.toggle('on',!!S.star[id]);b.querySelector('span').textContent=S.star[id]?'Đã lưu':'Lưu';break;
  case 'tog':{const k=b.dataset.k;S.set[k]=S.set[k]?0:1;if(!S.set.py&&!S.set.hz)S.set[k==='py'?'hz':'py']=1;save();const y=mn.scrollTop;render();mn.scrollTop=y;break}
+ case 'src':S.set.src=b.dataset.k;netMode=false;save();render();speak('你好','zh-CN',1);break;
  case 'rate':S.set.rate=+b.dataset.r;save();{const y=mn.scrollTop;render();mn.scrollTop=y}break;
  case 'goal':S.set.goal=+b.dataset.g;save();render();break;
  case 'listen':listenMode(L);break;
