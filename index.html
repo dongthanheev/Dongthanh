@@ -1047,7 +1047,155 @@ dialog:[
 {r:'B',s:'很:hěn 好:hǎo ！ 你:nǐ 能:néng 用:yòng 打算:dǎ+suàn 说:shuō 一:yí 个:ge 句子:jù+zi 吗:ma ？',vi:'Rất tốt! Em đặt một câu với dǎsuàn được không?',en:'Very good! Can you make a sentence with it?'},
 {r:'A',s:'我:wǒ 打算:dǎ+suàn 明年:míng+nián 去:qù 中国:zhōng+guó 留学:liú+xué 。',vi:'Em dự định sang năm đi du học Trung Quốc.',en:'I plan to study in China next year.'},
 {r:'B',s:'太:tài 棒:bàng 了:le ！ 今天:jīn+tiān 的:de 作业:zuò+yè 是:shì 把:bǎ 课文:kè+wén 读:dú 三:sān 遍:biàn 。',vi:'Giỏi lắm! Bài tập hôm nay là đọc bài khóa ba lượt.',en:"Excellent! Today's homework is to read the text three times."},
-{r:'A',s:'好的:hǎo+de ， 谢谢:xiè+xie 老师:lǎo+shī ！',vi:'Vâng, em cảm ơn cô!',en:'OK, thank you, teacher!'}]}
+{r:'A',s:'好的:hǎo+de ， 谢谢:xiè+xie 老师:lǎo+shī ！',vi:'Vâng, em cảm ơn cô!',en:'OK, thank you, teacher!'}]},
+
+{id:'yj',lv:3,seal:'邮局',title:'Gửi đồ ở bưu điện',en:'Sending a parcel',roles:{A:'Bạn',B:'Nhân viên'},
+phrases:[
+{s:'我:wǒ 想:xiǎng 寄:jì 一:yí 个:ge 包裹:bāo+guǒ 到:dào 越南:yuè+nán 。',vi:'Tôi muốn gửi một bưu kiện về Việt Nam.',en:"I'd like to send a parcel to Vietnam."},
+{s:'里面:lǐ+miàn 是:shì 什么:shén+me 东西:dōng+xi ？',vi:'Bên trong là đồ gì?',en:"What's inside?"},
+{s:'是:shì 一些:yì+xiē 衣服:yī+fu 和:hé 书:shū 。',vi:'Là ít quần áo và sách.',en:'Some clothes and books.'},
+{s:'寄:jì 空运:kōng+yùn 还是:hái+shi 海运:hǎi+yùn ？',vi:'Gửi đường hàng không hay đường biển?',en:'Air or sea mail?'},
+{s:'空运:kōng+yùn 多:duō 长:cháng 时间:shí+jiān 能:néng 到:dào ？',vi:'Gửi hàng không bao lâu thì đến?',en:'How long does air mail take?'},
+{s:'这个:zhè+ge 包裹:bāo+guǒ 有:yǒu 多:duō 重:zhòng ？',vi:'Bưu kiện này nặng bao nhiêu?',en:'How heavy is this parcel?'},
+{s:'请:qǐng 写:xiě 一下:yí+xià 收件人:shōu+jiàn+rén 的:de 地址:dì+zhǐ 和:hé 电话:diàn+huà 。',vi:'Vui lòng ghi địa chỉ và số điện thoại người nhận.',en:"Please write the recipient's address and phone number."},
+{s:'我:wǒ 要:yào 把:bǎ 这:zhè 封:fēng 信:xìn 寄:jì 给:gěi 我:wǒ 妈妈:mā+ma 。',vi:'Tôi muốn gửi lá thư này cho mẹ.',en:'I want to send this letter to my mom.'}],
+grammar:[
+{t:'Động từ + 给 + người nhận',te:'Verb + 给 + receiver',pat:'寄给妈妈 · 送给你',vi:'Chỉ người nhận: 寄给 (gửi cho), 送给 (tặng cho), 借给 (cho mượn), 发给 (gửi cho, qua mạng).',en:'Marks the receiver: 寄给 send to, 送给 give to, 借给 lend to, 发给 send (online) to.',ex:[
+{s:'这:zhè 本:běn 书:shū 送:sòng 给:gěi 你:nǐ 。',vi:'Cuốn sách này tặng bạn.',en:'This book is for you.'},
+{s:'我:wǒ 把:bǎ 照片:zhào+piàn 发:fā 给:gěi 你:nǐ 了:le 。',vi:'Tôi gửi ảnh cho bạn rồi.',en:"I've sent you the photos."},
+{s:'你:nǐ 能:néng 借:jiè 给:gěi 我:wǒ 一百:yì+bǎi 块:kuài 吗:ma ？',vi:'Bạn cho tôi mượn 100 tệ được không?',en:'Can you lend me 100 yuan?'}]},
+{t:'多 + tính từ: bao (nặng, xa, lớn…)',te:'多 + adjective: how…?',pat:'多重 · 多远 · 多大',vi:'Hỏi mức độ: 多 + tính từ. Có thể thêm 有 phía trước: 有多远?',en:'Ask about degree: 多 + adjective. 有 can go in front: 有多远?',ex:[
+{s:'你:nǐ 今年:jīn+nián 多:duō 大:dà ？',vi:'Năm nay bạn bao nhiêu tuổi?',en:'How old are you?'},
+{s:'你:nǐ 家:jiā 离:lí 这里:zhè+lǐ 有:yǒu 多:duō 远:yuǎn ？',vi:'Nhà bạn cách đây bao xa?',en:'How far is your home from here?'},
+{s:'他:tā 有:yǒu 多:duō 高:gāo ？',vi:'Anh ấy cao bao nhiêu?',en:'How tall is he?'}]}],
+dialog:[
+{r:'A',s:'你好:nǐ+hǎo ， 我:wǒ 想:xiǎng 寄:jì 一:yí 个:ge 包裹:bāo+guǒ 到:dào 越南:yuè+nán 。',vi:'Chào chị, tôi muốn gửi một bưu kiện về Việt Nam.',en:"Hi, I'd like to send a parcel to Vietnam."},
+{r:'B',s:'好的:hǎo+de ， 里面:lǐ+miàn 是:shì 什么:shén+me ？',vi:'Vâng, bên trong là gì?',en:"Sure. What's inside?"},
+{r:'A',s:'一些:yì+xiē 衣服:yī+fu 和:hé 茶叶:chá+yè ， 是:shì 送:sòng 给:gěi 家人:jiā+rén 的:de 。',vi:'Ít quần áo và trà, tặng cho gia đình.',en:'Some clothes and tea, gifts for my family.'},
+{r:'B',s:'请:qǐng 放:fàng 上来:shàng+lái 称:chēng 一下:yí+xià 。 三:sān 公斤:gōng+jīn 。',vi:'Vui lòng đặt lên cân. Ba cân.',en:'Please put it on the scale. Three kilos.'},
+{r:'A',s:'寄:jì 空运:kōng+yùn 多少:duō+shao 钱:qián ？ 要:yào 多:duō 长:cháng 时间:shí+jiān ？',vi:'Gửi hàng không bao nhiêu tiền? Mất bao lâu?',en:'How much by air? How long does it take?'},
+{r:'B',s:'两百:liǎng+bǎi 八十:bā+shí 块:kuài ， 一:yí 个:ge 星期:xīng+qī 左右:zuǒ+yòu 能:néng 到:dào 。',vi:'280 tệ, khoảng một tuần là đến.',en:'280 yuan. It arrives in about a week.'},
+{r:'A',s:'好:hǎo ， 就:jiù 寄:jì 空运:kōng+yùn 吧:ba 。',vi:'Được, gửi hàng không nhé.',en:'OK, air mail then.'},
+{r:'B',s:'请:qǐng 填:tián 一下:yí+xià 收件人:shōu+jiàn+rén 的:de 地址:dì+zhǐ 和:hé 电话:diàn+huà 。',vi:'Vui lòng điền địa chỉ và số điện thoại người nhận.',en:"Please fill in the recipient's address and phone number."}]},
+
+{id:'xl',lv:3,seal:'修理',title:'Gọi thợ sửa đồ',en:'Getting things fixed',roles:{A:'Bạn',B:'Thợ sửa'},
+phrases:[
+{s:'我:wǒ 家:jiā 的:de 空调:kōng+tiáo 坏:huài 了:le 。',vi:'Điều hòa nhà tôi hỏng rồi.',en:'My air conditioner is broken.'},
+{s:'洗衣机:xǐ+yī+jī 又:yòu 不:bú 转:zhuàn 了:le 。',vi:'Máy giặt lại không quay nữa.',en:'The washing machine stopped spinning again.'},
+{s:'厕所:cè+suǒ 的:de 水管:shuǐ+guǎn 漏水:lòu+shuǐ 了:le 。',vi:'Ống nước nhà vệ sinh bị rò.',en:'The pipe in the bathroom is leaking.'},
+{s:'你们:nǐ+men 什么:shén+me 时候:shí+hou 能:néng 来:lái 修:xiū ？',vi:'Khi nào các anh đến sửa được?',en:'When can you come to fix it?'},
+{s:'师傅:shī+fu 正在:zhèng+zài 路上:lù+shang 呢:ne 。',vi:'Thợ đang trên đường đến.',en:'The repairman is on his way.'},
+{s:'修:xiū 好:hǎo 要:yào 多少:duō+shao 钱:qián ？',vi:'Sửa xong hết bao nhiêu tiền?',en:'How much will the repair cost?'},
+{s:'要:yào 换:huàn 一:yí 个:ge 新:xīn 的:de 零件:líng+jiàn 。',vi:'Phải thay một linh kiện mới.',en:'A new part is needed.'},
+{s:'修:xiū 好:hǎo 了:le ， 你:nǐ 试试:shì+shi 吧:ba 。',vi:'Sửa xong rồi, bạn thử đi.',en:"It's fixed. Give it a try."}],
+grammar:[
+{t:'正在… 呢: đang…',te:'正在…呢: in progress',pat:'正在路上呢',vi:'Nhấn mạnh việc đang diễn ra ngay lúc nói. Có thể dùng 正在, 在, hoặc chỉ 呢 cuối câu.',en:'Stresses an action happening right now. Use 正在, 在, or just 呢 at the end.',ex:[
+{s:'我:wǒ 正在:zhèng+zài 开会:kāi+huì 呢:ne ， 等:děng 一下:yí+xià 给:gěi 你:nǐ 回:huí 电话:diàn+huà 。',vi:'Tôi đang họp, lát nữa gọi lại cho bạn.',en:"I'm in a meeting. I'll call you back in a bit."},
+{s:'妈妈:mā+ma 正在:zhèng+zài 做饭:zuò+fàn 呢:ne 。',vi:'Mẹ đang nấu cơm.',en:'Mom is cooking.'},
+{s:'他们:tā+men 正在:zhèng+zài 看:kàn 电视:diàn+shì 。',vi:'Họ đang xem tivi.',en:"They're watching TV."}]},
+{t:'又: lại (việc đã lặp lại)',te:'又: again (already happened)',pat:'又坏了 · 又迟到了',vi:'Việc đã xảy ra thêm lần nữa, thường mang ý phàn nàn. Câu thường có 了.',en:'Something happened again, often as a complaint. Usually with 了.',ex:[
+{s:'他:tā 今天:jīn+tiān 又:yòu 迟到:chí+dào 了:le 。',vi:'Hôm nay anh ấy lại đến muộn.',en:'He was late again today.'},
+{s:'又:yòu 下雨:xià+yǔ 了:le ！',vi:'Lại mưa rồi!',en:"It's raining again!"},
+{s:'我:wǒ 又:yòu 忘:wàng 了:le 带:dài 钥匙:yào+shi 。',vi:'Tôi lại quên mang chìa khóa.',en:'I forgot my keys again.'}]}],
+dialog:[
+{r:'A',s:'喂:wéi ， 是:shì 维修:wéi+xiū 中心:zhōng+xīn 吗:ma ？ 我:wǒ 家:jiā 的:de 空调:kōng+tiáo 坏:huài 了:le 。',vi:'Alô, trung tâm sửa chữa phải không? Điều hòa nhà tôi hỏng rồi.',en:'Hello, is this the repair center? My air conditioner is broken.'},
+{r:'B',s:'什么:shén+me 问题:wèn+tí ？',vi:'Lỗi gì vậy?',en:"What's the problem?"},
+{r:'A',s:'开:kāi 了:le 半:bàn 个:ge 小时:xiǎo+shí ， 还是:hái+shi 不:bù 凉:liáng 。',vi:'Bật nửa tiếng rồi mà vẫn không mát.',en:"It's been on for half an hour and still isn't cooling."},
+{r:'B',s:'好:hǎo ， 我们:wǒ+men 下午:xià+wǔ 三:sān 点:diǎn 派:pài 师傅:shī+fu 过去:guò+qù 。',vi:'Được, ba giờ chiều chúng tôi cử thợ qua.',en:"OK, we'll send someone over at three this afternoon."},
+{r:'B',s:'您好:nín+hǎo ， 我:wǒ 是:shì 来:lái 修:xiū 空调:kōng+tiáo 的:de 。',vi:'Chào anh/chị, tôi đến sửa điều hòa.',en:"Hello, I'm here to fix the air conditioner."},
+{r:'A',s:'请:qǐng 进:jìn ， 就是:jiù+shì 这:zhè 台:tái 。',vi:'Mời vào, chính là cái này.',en:"Come in. It's this one."},
+{r:'B',s:'零件:líng+jiàn 坏:huài 了:le ， 要:yào 换:huàn 一:yí 个:ge 新:xīn 的:de ， 一共:yí+gòng 两百:liǎng+bǎi 块:kuài 。',vi:'Linh kiện hỏng rồi, phải thay cái mới, tổng cộng 200 tệ.',en:'A part is broken and needs replacing. 200 yuan in total.'},
+{r:'A',s:'好:hǎo ， 修:xiū 吧:ba 。',vi:'Được, sửa đi.',en:'OK, go ahead.'},
+{r:'B',s:'修:xiū 好:hǎo 了:le ， 你:nǐ 试试:shì+shi 。',vi:'Sửa xong rồi, bạn thử xem.',en:'All fixed. Give it a try.'},
+{r:'A',s:'凉快:liáng+kuai 多了:duō+le ， 谢谢:xiè+xie 师傅:shī+fu ！',vi:'Mát hơn nhiều rồi, cảm ơn anh!',en:'Much cooler. Thank you!'}]},
+
+{id:'ly',lv:3,seal:'旅游',title:'Đi tham quan',en:'Sightseeing',roles:{A:'Bạn',B:'Hướng dẫn viên'},
+phrases:[
+{s:'这里:zhè+lǐ 有:yǒu 什么:shén+me 好玩:hǎo+wán 的:de 地方:dì+fang ？',vi:'Ở đây có chỗ nào vui không?',en:'What fun places are there around here?'},
+{s:'门票:mén+piào 多少:duō+shao 钱:qián 一:yì 张:zhāng ？',vi:'Vé vào cửa bao nhiêu tiền một vé?',en:'How much is an entrance ticket?'},
+{s:'学生:xué+sheng 有:yǒu 优惠:yōu+huì 吗:ma ？',vi:'Sinh viên có giảm giá không?',en:'Is there a student discount?'},
+{s:'可以:kě+yǐ 帮:bāng 我们:wǒ+men 拍:pāi 张:zhāng 照:zhào 吗:ma ？',vi:'Chụp giúp chúng tôi một tấm ảnh được không?',en:'Could you take a photo of us?'},
+{s:'这个:zhè+ge 地方:dì+fang 不但:bú+dàn 漂亮:piào+liang ， 而且:ér+qiě 很:hěn 有:yǒu 历史:lì+shǐ 。',vi:'Nơi này không những đẹp mà còn giàu lịch sử.',en:'This place is not only beautiful but also full of history.'},
+{s:'洗手间:xǐ+shǒu+jiān 在:zài 哪里:nǎ+lǐ ？',vi:'Nhà vệ sinh ở đâu?',en:'Where is the restroom?'},
+{s:'几:jǐ 点:diǎn 关门:guān+mén ？',vi:'Mấy giờ đóng cửa?',en:'What time does it close?'},
+{s:'这里:zhè+lǐ 值得:zhí+de 来:lái 一:yí 次:cì 。',vi:'Chỗ này đáng đến một lần.',en:"It's worth a visit."}],
+grammar:[
+{t:'不但… 而且…: không những… mà còn…',te:'Not only… but also…',pat:'不但…，而且…',vi:'Thêm một ý mạnh hơn ý trước.',en:'Adds a second, stronger point.',ex:[
+{s:'他:tā 不但:bú+dàn 会:huì 说:shuō 汉语:hàn+yǔ ， 而且:ér+qiě 说:shuō 得:de 很:hěn 好:hǎo 。',vi:'Anh ấy không những biết nói tiếng Trung mà còn nói rất giỏi.',en:'He not only speaks Chinese, he speaks it well.'},
+{s:'这:zhè 家:jiā 饭馆:fàn+guǎn 不但:bú+dàn 便宜:pián+yi ， 而且:ér+qiě 好吃:hǎo+chī 。',vi:'Quán này không những rẻ mà còn ngon.',en:'This restaurant is cheap and tasty too.'},
+{s:'今天:jīn+tiān 不但:bú+dàn 下雨:xià+yǔ ， 而且:ér+qiě 很:hěn 冷:lěng 。',vi:'Hôm nay không những mưa mà còn lạnh.',en:"Today it's not only raining but also cold."}]},
+{t:'值得 + động từ: đáng để…',te:'值得: worth doing',pat:'值得去 · 值得一看',vi:'值得 + động từ: việc đó đáng làm.',en:'值得 + verb: worth doing.',ex:[
+{s:'这:zhè 本:běn 书:shū 值得:zhí+de 看:kàn 。',vi:'Cuốn sách này đáng đọc.',en:'This book is worth reading.'},
+{s:'长城:cháng+chéng 很:hěn 值得:zhí+de 去:qù 。',vi:'Vạn Lý Trường Thành rất đáng đi.',en:'The Great Wall is well worth visiting.'},
+{s:'为了:wèi+le 这:zhè 点:diǎn 小事:xiǎo+shì 生气:shēng+qì ， 不:bù 值得:zhí+de 。',vi:'Vì chuyện nhỏ này mà giận thì không đáng.',en:"It's not worth getting angry over such a small thing."}]}],
+dialog:[
+{r:'B',s:'大家:dà+jiā 好:hǎo ！ 欢迎:huān+yíng 来到:lái+dào 西湖:xī+hú 。',vi:'Chào mọi người! Chào mừng đến Tây Hồ.',en:'Hello, everyone! Welcome to West Lake.'},
+{r:'A',s:'导游:dǎo+yóu ， 西湖:xī+hú 有:yǒu 什么:shén+me 特别:tè+bié 的:de 地方:dì+fang ？',vi:'Hướng dẫn viên ơi, Tây Hồ có gì đặc biệt?',en:"What's special about West Lake?"},
+{r:'B',s:'西湖:xī+hú 不但:bú+dàn 风景:fēng+jǐng 美:měi ， 而且:ér+qiě 有:yǒu 很多:hěn+duō 历史:lì+shǐ 故事:gù+shi 。',vi:'Tây Hồ không những phong cảnh đẹp mà còn có nhiều câu chuyện lịch sử.',en:'West Lake has not only beautiful scenery but also many stories from history.'},
+{r:'A',s:'我们:wǒ+men 可以:kě+yǐ 坐:zuò 船:chuán 吗:ma ？',vi:'Chúng tôi có thể đi thuyền không?',en:'Can we take a boat?'},
+{r:'B',s:'可以:kě+yǐ ， 船票:chuán+piào 五十五:wǔ+shí+wǔ 块:kuài ， 学生:xué+sheng 半价:bàn+jià 。',vi:'Được, vé thuyền 55 tệ, sinh viên nửa giá.',en:'Yes. Boat tickets are 55 yuan, half price for students.'},
+{r:'A',s:'太:tài 好:hǎo 了:le ！ 我们:wǒ+men 几:jǐ 点:diǎn 集合:jí+hé ？',vi:'Tuyệt! Mấy giờ chúng ta tập trung?',en:'Great! What time do we meet up?'},
+{r:'B',s:'下午:xià+wǔ 四:sì 点:diǎn ， 在:zài 这里:zhè+lǐ 集合:jí+hé ， 别:bié 迟到:chí+dào 。',vi:'Bốn giờ chiều, tập trung ở đây, đừng đến muộn.',en:"Four p.m., right here. Don't be late."},
+{r:'A',s:'好的:hǎo+de 。 能:néng 帮:bāng 我们:wǒ+men 拍:pāi 张:zhāng 照:zhào 吗:ma ？',vi:'Vâng. Chụp giúp chúng tôi một tấm ảnh được không?',en:'OK. Could you take a photo of us?'}]},
+
+{id:'yh',lv:3,seal:'约会',title:'Hẹn hò',en:'Going on a date',roles:{A:'Bạn',B:'Tiểu Tuyết'},
+phrases:[
+{s:'你:nǐ 周六:zhōu+liù 晚上:wǎn+shang 有空:yǒu+kòng 吗:ma ？',vi:'Tối thứ Bảy bạn rảnh không?',en:'Are you free Saturday evening?'},
+{s:'我:wǒ 想:xiǎng 请:qǐng 你:nǐ 吃饭:chī+fàn 。',vi:'Tôi muốn mời bạn đi ăn.',en:"I'd like to take you to dinner."},
+{s:'你:nǐ 今天:jīn+tiān 真:zhēn 好看:hǎo+kàn ！',vi:'Hôm nay bạn đẹp quá!',en:'You look great today!'},
+{s:'跟:gēn 你:nǐ 在:zài 一起:yì+qǐ 很:hěn 开心:kāi+xīn 。',vi:'Ở bên bạn rất vui.',en:"I'm really happy when I'm with you."},
+{s:'我:wǒ 觉得:jué+de 我们:wǒ+men 很:hěn 合:hé 得:de 来:lái 。',vi:'Tôi thấy chúng mình rất hợp nhau.',en:'I think we really get along.'},
+{s:'我:wǒ 送:sòng 你:nǐ 回家:huí+jiā 吧:ba 。',vi:'Để tôi đưa bạn về nhà.',en:'Let me take you home.'},
+{s:'到:dào 家:jiā 了:le 给:gěi 我:wǒ 发:fā 个:ge 消息:xiāo+xi 。',vi:'Về đến nhà thì nhắn tin cho tôi.',en:'Text me when you get home.'},
+{s:'我:wǒ 一点:yì+diǎn 也:yě 不:bú 累:lèi 。',vi:'Tôi chẳng mệt chút nào.',en:"I'm not tired at all."}],
+grammar:[
+{t:'觉得: cảm thấy, cho rằng',te:'觉得: to feel / to think',pat:'我觉得…',vi:'Nói ý kiến hoặc cảm giác của mình. Nhẹ nhàng hơn 认为.',en:'Give your opinion or feeling. Softer than 认为.',ex:[
+{s:'我:wǒ 觉得:jué+de 这:zhè 件:jiàn 衣服:yī+fu 很:hěn 适合:shì+hé 你:nǐ 。',vi:'Tôi thấy cái áo này rất hợp với bạn.',en:'I think this outfit really suits you.'},
+{s:'你:nǐ 觉得:jué+de 怎么样:zěn+me+yàng ？',vi:'Bạn thấy thế nào?',en:'What do you think?'},
+{s:'我:wǒ 觉得:jué+de 有点:yǒu+diǎn 冷:lěng 。',vi:'Tôi thấy hơi lạnh.',en:'I feel a bit cold.'}]},
+{t:'一点也不 / 一点也没: chẳng… chút nào',te:'Not… at all',pat:'一点也不累',vi:'Phủ định mạnh: 一点 + 也/都 + 不/没 + tính từ hoặc động từ.',en:'Strong negative: 一点 + 也/都 + 不/没 + adjective or verb.',ex:[
+{s:'这个:zhè+ge 菜:cài 一点:yì+diǎn 也:yě 不:bú 辣:là 。',vi:'Món này chẳng cay chút nào.',en:"This dish isn't spicy at all."},
+{s:'我:wǒ 一点:yì+diǎn 都:dōu 不:bú 怕:pà 。',vi:'Tôi chẳng sợ chút nào.',en:"I'm not scared at all."},
+{s:'他:tā 一点:yì+diǎn 也:yě 没:méi 变:biàn 。',vi:'Anh ấy chẳng thay đổi chút nào.',en:"He hasn't changed a bit."}]}],
+dialog:[
+{r:'A',s:'小雪:xiǎo+xuě ， 你:nǐ 周六:zhōu+liù 晚上:wǎn+shang 有空:yǒu+kòng 吗:ma ？',vi:'Tiểu Tuyết, tối thứ Bảy bạn rảnh không?',en:'Xiaoxue, are you free Saturday evening?'},
+{r:'B',s:'有空:yǒu+kòng ， 怎么:zěn+me 了:le ？',vi:'Rảnh, sao vậy?',en:'Yes, why?'},
+{r:'A',s:'我:wǒ 想:xiǎng 请:qǐng 你:nǐ 吃饭:chī+fàn ， 我:wǒ 知道:zhī+dào 一:yì 家:jiā 很:hěn 好:hǎo 的:de 越南:yuè+nán 餐厅:cān+tīng 。',vi:'Tôi muốn mời bạn đi ăn, tôi biết một nhà hàng Việt rất ngon.',en:"I'd like to take you to dinner. I know a great Vietnamese restaurant."},
+{r:'B',s:'好啊:hǎo+a ， 我:wǒ 一直:yì+zhí 想:xiǎng 尝尝:cháng+chang 越南:yuè+nán 菜:cài 。',vi:'Được đấy, tôi luôn muốn nếm thử đồ Việt.',en:"Sure! I've always wanted to try Vietnamese food."},
+{r:'A',s:'那:nà 我:wǒ 七:qī 点:diǎn 去:qù 接:jiē 你:nǐ 。',vi:'Vậy bảy giờ tôi đến đón bạn.',en:"Then I'll pick you up at seven."},
+{r:'B',s:'今天:jīn+tiān 吃:chī 得:de 太:tài 开心:kāi+xīn 了:le ， 谢谢:xiè+xie 你:nǐ ！',vi:'Hôm nay ăn vui quá, cảm ơn bạn!',en:'I had such a great time tonight. Thank you!'},
+{r:'A',s:'我:wǒ 也:yě 是:shì 。 跟:gēn 你:nǐ 聊天:liáo+tiān 一点:yì+diǎn 也:yě 不:bù 无聊:wú+liáo 。',vi:'Tôi cũng vậy. Nói chuyện với bạn chẳng chán chút nào.',en:'Me too. Talking with you is never boring.'},
+{r:'B',s:'哈哈:hā+ha ， 那:nà 下次:xià+cì 我:wǒ 请:qǐng 你:nǐ 看:kàn 电影:diàn+yǐng 。',vi:'Haha, vậy lần sau tôi mời bạn xem phim.',en:"Haha, then next time I'll take you to a movie."}]},
+
+{id:'sm',lv:3,seal:'超市',title:'Đi siêu thị',en:'At the supermarket',roles:{A:'Bạn',B:'Nhân viên'},
+phrases:[
+{s:'请问:qǐng+wèn ， 牛奶:niú+nǎi 在:zài 哪里:nǎ+lǐ ？',vi:'Xin hỏi, sữa ở đâu?',en:"Excuse me, where's the milk?"},
+{s:'在:zài 第三:dì+sān 排:pái ， 饮料:yǐn+liào 旁边:páng+biān 。',vi:'Ở dãy thứ ba, cạnh đồ uống.',en:'Aisle three, next to the drinks.'},
+{s:'这个:zhè+ge 苹果:píng+guǒ 怎么:zěn+me 卖:mài ？',vi:'Táo này bán thế nào?',en:'How much are these apples?'},
+{s:'今天:jīn+tiān 鸡蛋:jī+dàn 打折:dǎ+zhé 。',vi:'Hôm nay trứng giảm giá.',en:'Eggs are on sale today.'},
+{s:'买:mǎi 一:yī 送:sòng 一:yī 。',vi:'Mua một tặng một.',en:'Buy one, get one free.'},
+{s:'你:nǐ 需要:xū+yào 袋子:dài+zi 吗:ma ？',vi:'Bạn có cần túi không?',en:'Do you need a bag?'},
+{s:'有的:yǒu+de 东西:dōng+xi 很:hěn 便宜:pián+yi ， 有的:yǒu+de 很:hěn 贵:guì 。',vi:'Có đồ rất rẻ, có đồ rất đắt.',en:'Some things are cheap, some are expensive.'},
+{s:'可以:kě+yǐ 用:yòng 现金:xiàn+jīn 或者:huò+zhě 手机:shǒu+jī 付款:fù+kuǎn 。',vi:'Có thể trả bằng tiền mặt hoặc điện thoại.',en:'You can pay with cash or by phone.'}],
+grammar:[
+{t:'或者 và 还是: hoặc và hay',te:'或者 vs 还是',pat:'现金或者手机 · 咖啡还是茶？',vi:'或者: "hoặc" trong câu kể. 还是: "hay" trong câu hỏi lựa chọn.',en:'或者: "or" in statements. 还是: "or" in choice questions.',ex:[
+{s:'周末:zhōu+mò 我:wǒ 看:kàn 书:shū 或者:huò+zhě 看:kàn 电影:diàn+yǐng 。',vi:'Cuối tuần tôi đọc sách hoặc xem phim.',en:'On weekends I read or watch movies.'},
+{s:'你:nǐ 明天:míng+tiān 来:lái 或者:huò+zhě 后天:hòu+tiān 来:lái 都:dōu 可以:kě+yǐ 。',vi:'Bạn đến mai hoặc ngày kia đều được.',en:'You can come tomorrow or the day after.'},
+{s:'你:nǐ 想:xiǎng 吃:chī 米饭:mǐ+fàn 还是:hái+shi 面条:miàn+tiáo ？',vi:'Bạn muốn ăn cơm hay mì?',en:'Do you want rice or noodles?'}]},
+{t:'有的… 有的…: có cái… có cái…',te:'Some… some…',pat:'有的…，有的…',vi:'Chia một nhóm thành vài phần khác nhau.',en:'Splits a group into different parts.',ex:[
+{s:'有的:yǒu+de 人:rén 喜欢:xǐ+huan 咖啡:kā+fēi ， 有的:yǒu+de 人:rén 喜欢:xǐ+huan 茶:chá 。',vi:'Có người thích cà phê, có người thích trà.',en:'Some people like coffee, some like tea.'},
+{s:'我们:wǒ+men 班:bān 的:de 同学:tóng+xué ， 有的:yǒu+de 是:shì 越南人:yuè+nán+rén ， 有的:yǒu+de 是:shì 韩国人:hán+guó+rén 。',vi:'Bạn cùng lớp tôi, có người là người Việt, có người là người Hàn.',en:'In my class, some are Vietnamese and some are Korean.'},
+{s:'这些:zhè+xiē 水果:shuǐ+guǒ 有的:yǒu+de 甜:tián ， 有的:yǒu+de 酸:suān 。',vi:'Mấy loại hoa quả này có loại ngọt, có loại chua.',en:'Some of these fruits are sweet, some are sour.'}]}],
+dialog:[
+{r:'A',s:'请问:qǐng+wèn ， 牛奶:niú+nǎi 在:zài 哪里:nǎ+lǐ ？',vi:'Xin hỏi, sữa ở đâu?',en:"Excuse me, where's the milk?"},
+{r:'B',s:'在:zài 第三:dì+sān 排:pái ， 饮料:yǐn+liào 旁边:páng+biān 。',vi:'Ở dãy thứ ba, cạnh đồ uống.',en:'Aisle three, next to the drinks.'},
+{r:'A',s:'谢谢:xiè+xie 。 今天:jīn+tiān 有:yǒu 什么:shén+me 打折:dǎ+zhé 的:de 吗:ma ？',vi:'Cảm ơn. Hôm nay có gì giảm giá không?',en:'Thanks. Is anything on sale today?'},
+{r:'B',s:'鸡蛋:jī+dàn 和:hé 苹果:píng+guǒ 打:dǎ 八:bā 折:zhé ， 酸奶:suān+nǎi 买:mǎi 一:yī 送:sòng 一:yī 。',vi:'Trứng và táo giảm 20%, sữa chua mua một tặng một.',en:'Eggs and apples are 20% off, and yogurt is buy one, get one free.'},
+{r:'A',s:'太:tài 好:hǎo 了:le ， 我:wǒ 买:mǎi 两:liǎng 盒:hé 酸奶:suān+nǎi 。',vi:'Tuyệt quá, tôi mua hai hộp sữa chua.',en:"Great, I'll get two tubs of yogurt."},
+{r:'B',s:'一共:yí+gòng 八十六:bā+shí+liù 块:kuài 。 你:nǐ 需要:xū+yào 袋子:dài+zi 吗:ma ？',vi:'Tổng cộng 86 tệ. Bạn có cần túi không?',en:"That's 86 yuan. Do you need a bag?"},
+{r:'A',s:'不用:bú+yòng ， 我:wǒ 自己:zì+jǐ 带:dài 了:le 。',vi:'Không cần, tôi tự mang rồi.',en:'No thanks, I brought my own.'},
+{r:'B',s:'用:yòng 现金:xiàn+jīn 还是:hái+shi 手机:shǒu+jī 付:fù ？',vi:'Trả tiền mặt hay điện thoại?',en:'Cash or phone?'},
+{r:'A',s:'手机:shǒu+jī 。',vi:'Điện thoại.',en:'Phone.'}]}
 ];
 
 /* ---------- long listening: passages + word glossary ---------- */
@@ -1191,8 +1339,62 @@ const READS=[
 {s:'鸡蛋:jī+dàn 炒:chǎo 好:hǎo 了:le 先:xiān 拿:ná 出来:chū+lái ， 然后:rán+hòu 炒:chǎo 西红柿:xī+hóng+shì 。',vi:'Trứng xào xong thì lấy ra trước, sau đó xào cà chua.',en:'When the eggs are done, take them out, then stir-fry the tomatoes.'},
 {s:'西红柿:xī+hóng+shì 出:chū 汤:tāng 以后:yǐ+hòu ， 把:bǎ 鸡蛋:jī+dàn 放:fàng 回去:huí+qù ， 加:jiā 一点:yì+diǎn 盐:yán 和:hé 糖:táng 。',vi:'Khi cà chua ra nước thì cho trứng vào lại, thêm chút muối và đường.',en:'Once the tomatoes release their juice, put the eggs back and add a little salt and sugar.'},
 {s:'第一:dì+yī 次:cì 做:zuò 的:de 时候:shí+hou ， 我:wǒ 放:fàng 了:le 太:tài 多:duō 盐:yán ， 咸:xián 得:de 不:bù 能:néng 吃:chī 。',vi:'Lần đầu nấu, tôi cho quá nhiều muối, mặn đến mức không ăn nổi.',en:'The first time, I added too much salt and it was too salty to eat.'},
-{s:'现在:xiàn+zài 我:wǒ 做:zuò 得:de 越来越:yuè+lái+yuè 好:hǎo 了:le ， 朋友们:péng+you+men 都:dōu 说:shuō 很:hěn 好吃:hǎo+chī 。',vi:'Giờ tôi nấu ngày càng ngon, bạn bè đều khen ngon.',en:"Now I'm getting better and better, and my friends all say it's delicious."}]}];
+{s:'现在:xiàn+zài 我:wǒ 做:zuò 得:de 越来越:yuè+lái+yuè 好:hǎo 了:le ， 朋友们:péng+you+men 都:dōu 说:shuō 很:hěn 好吃:hǎo+chī 。',vi:'Giờ tôi nấu ngày càng ngon, bạn bè đều khen ngon.',en:"Now I'm getting better and better, and my friends all say it's delicious."}]},
+{id:'r15',k:'dia',seal:'迟到',title:'Bạn đến muộn',en:'Running late',roles:{A:'Tiểu Ngô',B:'Tiểu Vương'},lines:[
+{r:'B',s:'喂:wéi ， 小吴:xiǎo+wú ， 你:nǐ 到:dào 哪里:nǎ+lǐ 了:le ？ 电影:diàn+yǐng 还有:hái+yǒu 十:shí 分钟:fēn+zhōng 就:jiù 开始:kāi+shǐ 了:le 。',vi:'Alô, Tiểu Ngô, bạn đến đâu rồi? Còn mười phút nữa phim bắt đầu.',en:'Hey, Xiao Wu, where are you? The movie starts in ten minutes.'},
+{r:'A',s:'真:zhēn 对不起:duì+bu+qǐ ！ 路上:lù+shang 堵车:dǔ+chē 堵:dǔ 得:de 很:hěn 厉害:lì+hai 。',vi:'Thật xin lỗi! Trên đường kẹt xe kinh khủng.',en:'So sorry! The traffic is terrible.'},
+{r:'B',s:'你:nǐ 现在:xiàn+zài 在:zài 哪里:nǎ+lǐ ？',vi:'Giờ bạn đang ở đâu?',en:'Where are you now?'},
+{r:'A',s:'我:wǒ 还:hái 在:zài 出租车:chū+zū+chē 上:shang ， 司机:sī+jī 说:shuō 大概:dà+gài 还要:hái+yào 二十:èr+shí 分钟:fēn+zhōng 。',vi:'Tôi vẫn đang trên taxi, tài xế nói chắc còn khoảng hai mươi phút.',en:"I'm still in the taxi. The driver says about twenty more minutes."},
+{r:'B',s:'啊:à ？ 那:nà 你:nǐ 赶不上:gǎn+bu+shàng 开头:kāi+tóu 了:le 。',vi:'Hả? Vậy bạn không kịp đầu phim rồi.',en:"What? Then you'll miss the beginning."},
+{r:'A',s:'要不:yào+bu 你:nǐ 先:xiān 进去:jìn+qù ， 把:bǎ 我:wǒ 的:de 票:piào 放:fàng 在:zài 门口:mén+kǒu ？',vi:'Hay bạn vào trước, để vé của tôi ở cửa?',en:'How about you go in first and leave my ticket at the entrance?'},
+{r:'B',s:'不行:bù+xíng ， 电子票:diàn+zǐ+piào 在:zài 我:wǒ 手机:shǒu+jī 上:shang 。 我:wǒ 发:fā 给:gěi 你:nǐ 吧:ba 。',vi:'Không được, vé điện tử nằm trong điện thoại tôi. Để tôi gửi cho bạn.',en:"That won't work, the e-ticket is on my phone. I'll send it to you."},
+{r:'A',s:'好:hǎo ， 谢谢:xiè+xie ！ 我:wǒ 一:yí 到:dào 就:jiù 进去:jìn+qù 找:zhǎo 你:nǐ 。',vi:'Được, cảm ơn! Tôi vừa đến là vào tìm bạn ngay.',en:"OK, thanks! I'll come and find you as soon as I get there."},
+{r:'B',s:'下次:xià+cì 早:zǎo 点:diǎn 出门:chū+mén 啊:a ！',vi:'Lần sau đi sớm chút nhé!',en:'Leave earlier next time!'},
+{r:'A',s:'知道:zhī+dào 了:le ， 晚上:wǎn+shang 我:wǒ 请:qǐng 你:nǐ 吃:chī 夜宵:yè+xiāo 赔罪:péi+zuì 。',vi:'Biết rồi, tối nay tôi mời bạn ăn khuya để chuộc lỗi.',en:"Got it. I'll buy you a late-night snack to make up for it."}]},
+{id:'r16',k:'mono',seal:'翻译',title:'Công việc của tôi',en:'My job',lines:[
+{s:'我:wǒ 在:zài 一:yì 家:jiā 电子:diàn+zǐ 公司:gōng+sī 做:zuò 翻译:fān+yì ， 已经:yǐ+jīng 两:liǎng 年:nián 多:duō 了:le 。',vi:'Tôi làm phiên dịch ở một công ty điện tử, đã hơn hai năm.',en:"I've worked as an interpreter at an electronics company for over two years."},
+{s:'我们:wǒ+men 公司:gōng+sī 的:de 老板:lǎo+bǎn 是:shì 中国人:zhōng+guó+rén ， 很多:hěn+duō 同事:tóng+shì 是:shì 越南人:yuè+nán+rén 。',vi:'Sếp công ty tôi là người Trung Quốc, nhiều đồng nghiệp là người Việt.',en:'Our boss is Chinese, and many of my colleagues are Vietnamese.'},
+{s:'我:wǒ 的:de 工作:gōng+zuò 是:shì 帮助:bāng+zhù 他们:tā+men 互相:hù+xiāng 沟通:gōu+tōng 。',vi:'Công việc của tôi là giúp họ giao tiếp với nhau.',en:'My job is to help them communicate with each other.'},
+{s:'开会:kāi+huì 的:de 时候:shí+hou ， 我:wǒ 要:yào 一边:yì+biān 听:tīng 一边:yì+biān 翻译:fān+yì ， 非常:fēi+cháng 紧张:jǐn+zhāng 。',vi:'Lúc họp, tôi phải vừa nghe vừa dịch, rất căng thẳng.',en:'In meetings I have to listen and translate at the same time, which is very stressful.'},
+{s:'有时候:yǒu+shí+hou 遇到:yù+dào 不:bú 会:huì 的:de 词:cí ， 我:wǒ 就:jiù 马上:mǎ+shàng 查:chá 手机:shǒu+jī 。',vi:'Có lúc gặp từ không biết, tôi tra điện thoại ngay.',en:"Sometimes when I hit a word I don't know, I look it up on my phone right away."},
+{s:'虽然:suī+rán 工作:gōng+zuò 很:hěn 累:lèi ， 但是:dàn+shì 我:wǒ 每天:měi+tiān 都:dōu 能:néng 学到:xué+dào 新:xīn 东西:dōng+xi 。',vi:'Tuy công việc mệt nhưng ngày nào tôi cũng học được điều mới.',en:'The work is tiring, but I learn something new every day.'},
+{s:'老板:lǎo+bǎn 对:duì 我:wǒ 很:hěn 好:hǎo ， 去年:qù+nián 还:hái 给:gěi 我:wǒ 加:jiā 了:le 工资:gōng+zī 。',vi:'Sếp đối xử với tôi rất tốt, năm ngoái còn tăng lương cho tôi.',en:'My boss treats me well and even gave me a raise last year.'},
+{s:'我:wǒ 的:de 目标:mù+biāo 是:shì 三:sān 年:nián 以后:yǐ+hòu 当:dāng 部门:bù+mén 经理:jīng+lǐ 。',vi:'Mục tiêu của tôi là ba năm nữa làm trưởng phòng.',en:'My goal is to become a department manager in three years.'}]},
+{id:'r17',k:'dia',seal:'丢了',title:'Mất ví',en:'A lost wallet',roles:{A:'Bạn',B:'Cảnh sát'},lines:[
+{r:'A',s:'警察:jǐng+chá 同志:tóng+zhì ， 我:wǒ 的:de 钱包:qián+bāo 丢:diū 了:le 。',vi:'Đồng chí công an, tôi bị mất ví.',en:"Officer, I've lost my wallet."},
+{r:'B',s:'别:bié 着急:zháo+jí ， 慢慢:màn+màn 说:shuō 。 在:zài 哪里:nǎ+lǐ 丢:diū 的:de ？',vi:'Đừng sốt ruột, cứ từ từ nói. Mất ở đâu?',en:"Don't worry, take your time. Where did you lose it?"},
+{r:'A',s:'可能:kě+néng 是:shì 在:zài 公共汽车:gōng+gòng+qì+chē 上:shang ， 我:wǒ 下车:xià+chē 以后:yǐ+hòu 才:cái 发现:fā+xiàn 。',vi:'Có lẽ là trên xe buýt, xuống xe rồi tôi mới phát hiện.',en:'Probably on the bus. I only noticed after I got off.'},
+{r:'B',s:'是:shì 几:jǐ 路:lù 车:chē ？ 什么:shén+me 时候:shí+hou ？',vi:'Xe tuyến mấy? Lúc nào?',en:'Which bus number? When?'},
+{r:'A',s:'十五:shí+wǔ 路:lù ， 大概:dà+gài 一:yí 个:ge 小时:xiǎo+shí 以前:yǐ+qián 。',vi:'Tuyến 15, khoảng một tiếng trước.',en:'Number 15, about an hour ago.'},
+{r:'B',s:'钱包:qián+bāo 里:li 有:yǒu 什么:shén+me 东西:dōng+xi ？',vi:'Trong ví có những gì?',en:'What was in the wallet?'},
+{r:'A',s:'有:yǒu 五百:wǔ+bǎi 多:duō 块:kuài 钱:qián 、 一:yì 张:zhāng 银行卡:yín+háng+kǎ ， 还有:hái+yǒu 我:wǒ 的:de 护照:hù+zhào 。',vi:'Có hơn 500 tệ, một thẻ ngân hàng và hộ chiếu của tôi.',en:'Just over 500 yuan, a bank card, and my passport.'},
+{r:'B',s:'护照:hù+zhào 也:yě 在:zài 里面:lǐ+miàn ？ 那:nà 你:nǐ 要:yào 先:xiān 给:gěi 银行:yín+háng 打:dǎ 电话:diàn+huà ， 把:bǎ 卡:kǎ 冻结:dòng+jié 了:le 。',vi:'Hộ chiếu cũng ở trong à? Vậy bạn phải gọi ngân hàng trước để khóa thẻ.',en:'Your passport too? Then call the bank first and freeze your card.'},
+{r:'A',s:'好:hǎo ， 我:wǒ 马上:mǎ+shàng 打:dǎ 。',vi:'Vâng, tôi gọi ngay.',en:"OK, I'll call right away."},
+{r:'B',s:'我们:wǒ+men 会:huì 联系:lián+xì 公交:gōng+jiāo 公司:gōng+sī ， 如果:rú+guǒ 找到:zhǎo+dào 了:le ， 就:jiù 给:gěi 你:nǐ 打:dǎ 电话:diàn+huà 。',vi:'Chúng tôi sẽ liên hệ công ty xe buýt, nếu tìm thấy sẽ gọi cho bạn.',en:"We'll contact the bus company. If we find it, we'll call you."},
+{r:'A',s:'太:tài 感谢:gǎn+xiè 了:le ！',vi:'Cảm ơn nhiều lắm!',en:'Thank you so much!'}]},
+{id:'r18',k:'mono',seal:'难忘',title:'Một chuyến đi khó quên',en:'An unforgettable trip',lines:[
+{s:'去年:qù+nián 夏天:xià+tiān ， 我:wǒ 的:de 中国:zhōng+guó 朋友:péng+you 小王:xiǎo+wáng 来:lái 越南:yuè+nán 玩:wán 。',vi:'Mùa hè năm ngoái, bạn Trung Quốc của tôi là Tiểu Vương sang Việt Nam chơi.',en:'Last summer, my Chinese friend Xiao Wang came to visit Vietnam.'},
+{s:'我:wǒ 带:dài 他:tā 去:qù 了:le 下龙湾:xià+lóng+wān ， 那里:nà+lǐ 的:de 风景:fēng+jǐng 像:xiàng 画:huà 一样:yí+yàng 。',vi:'Tôi dẫn anh ấy đi vịnh Hạ Long, phong cảnh ở đó đẹp như tranh.',en:'I took him to Ha Long Bay; the scenery there is like a painting.'},
+{s:'我们:wǒ+men 在:zài 船:chuán 上:shang 住:zhù 了:le 一:yí 个:ge 晚上:wǎn+shang ， 晚上:wǎn+shang 还:hái 看:kàn 了:le 星星:xīng+xing 。',vi:'Chúng tôi ngủ một đêm trên thuyền, buổi tối còn ngắm sao.',en:'We spent a night on a boat and watched the stars that evening.'},
+{s:'第二天:dì+èr+tiān 早上:zǎo+shang ， 我们:wǒ+men 一起:yì+qǐ 划:huá 船:chuán ， 进:jìn 了:le 一:yí 个:ge 很:hěn 大:dà 的:de 山洞:shān+dòng 。',vi:'Sáng hôm sau, chúng tôi cùng chèo thuyền vào một hang động rất lớn.',en:'The next morning we paddled a boat into a huge cave.'},
+{s:'没:méi 想到:xiǎng+dào ， 回来:huí+lái 的:de 时候:shí+hou 突然:tū+rán 下:xià 起:qǐ 了:le 大雨:dà+yǔ 。',vi:'Không ngờ lúc quay về bỗng mưa to.',en:'Then, unexpectedly, a heavy rain started on the way back.'},
+{s:'我们:wǒ+men 全身:quán+shēn 都:dōu 湿:shī 了:le ， 可是:kě+shì 两:liǎng 个:ge 人:rén 一直:yì+zhí 在:zài 笑:xiào 。',vi:'Cả người chúng tôi ướt sũng, nhưng hai đứa cứ cười mãi.',en:"We were soaked from head to toe, but we couldn't stop laughing."},
+{s:'小王:xiǎo+wáng 说:shuō ， 这:zhè 是:shì 他:tā 最:zuì 难忘:nán+wàng 的:de 一:yí 次:cì 旅行:lǚ+xíng 。',vi:'Tiểu Vương nói đây là chuyến đi khó quên nhất của anh ấy.',en:'Xiao Wang said it was his most unforgettable trip ever.'},
+{s:'他:tā 邀请:yāo+qǐng 我:wǒ 明年:míng+nián 去:qù 他:tā 的:de 老家:lǎo+jiā 桂林:guì+lín ， 我:wǒ 已经:yǐ+jīng 开始:kāi+shǐ 期待:qī+dài 了:le 。',vi:'Anh ấy mời tôi sang năm đến quê anh ấy ở Quế Lâm, tôi đã bắt đầu mong chờ rồi.',en:"He invited me to his hometown, Guilin, next year, and I'm already looking forward to it."}]},
+{id:'r19',k:'dia',seal:'开车',title:'Học lái xe',en:'Learning to drive',roles:{A:'Học viên',B:'Thầy dạy lái'},lines:[
+{r:'B',s:'上车:shàng+chē 吧:ba 。 先:xiān 系:jì 好:hǎo 安全带:ān+quán+dài 。',vi:'Lên xe đi. Thắt dây an toàn trước.',en:'Get in. Fasten your seat belt first.'},
+{r:'A',s:'系:jì 好:hǎo 了:le 。 教练:jiào+liàn ， 我:wǒ 有点:yǒu+diǎn 紧张:jǐn+zhāng 。',vi:'Thắt rồi ạ. Thầy ơi, em hơi run.',en:"Done. Coach, I'm a bit nervous."},
+{r:'B',s:'别:bié 紧张:jǐn+zhāng ， 慢慢:màn+màn 来:lái 。 先:xiān 看:kàn 一下:yí+xià 后视镜:hòu+shì+jìng 。',vi:'Đừng căng thẳng, từ từ thôi. Nhìn gương chiếu hậu trước.',en:'Relax, take it slow. Check the mirror first.'},
+{r:'A',s:'好:hǎo ， 后面:hòu+miàn 没有:méi+yǒu 车:chē 。',vi:'Vâng, phía sau không có xe.',en:'OK, no cars behind.'},
+{r:'B',s:'慢慢:màn+màn 踩:cǎi 油门:yóu+mén ， 对:duì ， 就:jiù 这样:zhè+yàng 。',vi:'Đạp ga từ từ, đúng rồi, cứ thế.',en:'Ease onto the gas. Yes, just like that.'},
+{r:'A',s:'前面:qián+miàn 是:shì 红灯:hóng+dēng ！',vi:'Phía trước đèn đỏ!',en:'Red light ahead!'},
+{r:'B',s:'别:bié 怕:pà ， 轻轻:qīng+qīng 踩:cǎi 刹车:shā+chē 。',vi:'Đừng sợ, đạp phanh nhẹ thôi.',en:"Don't panic. Brake gently."},
+{r:'A',s:'停:tíng 住:zhù 了:le ！ 我:wǒ 刚才:gāng+cái 是:shì 不:bu 是:shì 开:kāi 得:de 太:tài 快:kuài 了:le ？',vi:'Dừng được rồi! Vừa nãy em lái nhanh quá phải không ạ?',en:'Stopped! Was I going too fast just now?'},
+{r:'B',s:'有点:yǒu+diǎn 快:kuài 。 在:zài 市区:shì+qū 要:yào 开:kāi 慢:màn 一点:yì+diǎn 。',vi:'Hơi nhanh. Trong nội thành phải lái chậm một chút.',en:'A bit fast. Drive slower in the city.'},
+{r:'A',s:'知道:zhī+dào 了:le 。 我:wǒ 多:duō 练:liàn 几:jǐ 次:cì 就:jiù 会:huì 好:hǎo 的:de 。',vi:'Em biết rồi. Em luyện thêm vài lần sẽ ổn thôi.',en:"Got it. I'll get better with a bit more practice."},
+{r:'B',s:'对:duì ， 你:nǐ 学:xué 得:de 很:hěn 快:kuài ， 下:xià 个:ge 月:yuè 就:jiù 可以:kě+yǐ 考试:kǎo+shì 了:le 。',vi:'Đúng, em học nhanh lắm, tháng sau là thi được rồi.',en:'Right. You learn fast. You can take the test next month.'}]}];
 const GL=Object.fromEntries(`我=tôi|I, me;叫=tên là, gọi|to be called;阮明=Nguyễn Minh (tên)|Nguyen Minh (name);是=là|to be;越南人=người Việt Nam|Vietnamese person;现在=bây giờ, hiện nay|now;在=ở, tại; đang|at, in; to be at;上海=Thượng Hải|Shanghai;工作=làm việc; công việc|to work; job;每天=mỗi ngày|every day;早上=buổi sáng|morning;七=bảy|seven;点=giờ; một chút|o'clock; a little;起床=thức dậy|to get up;先=trước|first;喝=uống|to drink;一=một|one;杯=cốc, ly|cup (measure word);咖啡=cà phê|coffee;然后=sau đó|then;吃=ăn|to eat;早饭=bữa sáng|breakfast;家=nhà; (lượng từ cho cửa hàng, công ty)|home; (measure word for businesses);离=cách (khoảng cách)|away from;公司=công ty|company, office;不=không|not;太=quá, lắm|too, very;远=xa|far;坐=ngồi; đi (xe, tàu)|to sit; to take (transport);地铁=tàu điện ngầm|subway;二十=hai mươi|twenty;分钟=phút|minute;就=thì, là (ngay); đã|then; right away; already;到=đến|to arrive;了=rồi (đã xong / thay đổi)|(completed action / change);九=chín|nine;开始=bắt đầu|to begin;中午=buổi trưa|noon;和=và, với|and, with;同事=đồng nghiệp|colleague;一起=cùng nhau|together;午饭=bữa trưa|lunch;下午=buổi chiều|afternoon;常常=thường xuyên|often;开会=họp|to have a meeting;有时候=có lúc, đôi khi|sometimes;很=rất|very;忙=bận|busy;要=phải; muốn; cần|must; to want; to need;加班=tăng ca|to work overtime;下班=tan làm|to get off work;以后=sau khi, sau này|after, later;一般=thường, thông thường|usually;去=đi|to go;健身房=phòng gym|gym;运动=tập thể dục, vận động|to exercise;个=cái (lượng từ chung)|(general measure word);小时=giờ, tiếng đồng hồ|hour;晚上=buổi tối|evening;一边=vừa… (vừa…)|while;做饭=nấu cơm|to cook;听=nghe|to listen;中文=tiếng Trung|Chinese;歌=bài hát|song;虽然=tuy, mặc dù|although;都=đều; tất cả|all; both;累=mệt|tired;但是=nhưng|but;喜欢=thích|to like;这里=ở đây|here;的=của (trợ từ nối)|(possessive / descriptive particle);生活=cuộc sống|life;去年=năm ngoái|last year;秋天=mùa thu|autumn;妈妈=mẹ|mom;北京=Bắc Kinh|Beijing;旅游=du lịch|to travel, tourism;我们=chúng tôi, chúng ta|we, us;飞机=máy bay|airplane;从=từ|from;河内=Hà Nội|Hanoi;只=chỉ|only;用=dùng; mất (thời gian)|to use; to take (time);三=ba|three;多=nhiều; hơn|many; more than;第一天=ngày đầu tiên|the first day;天安门=Thiên An Môn|Tiananmen;故宫=Cố Cung (Tử Cấm Thành)|the Forbidden City;比=so với, hơn|than (comparison);想=nghĩ; muốn|to think; to want;大=lớn, to|big;多了=hơn nhiều|much more;走=đi bộ; đi|to walk; to go;整整=trọn, cả|whole, full;天=ngày; trời|day; sky;第二天=ngày thứ hai|the second day;爬=leo|to climb;长城=Vạn Lý Trường Thành|the Great Wall;风景=phong cảnh|scenery;特别=đặc biệt, rất|especially, very;美=đẹp|beautiful;烤鸭=vịt quay|roast duck;说=nói|to say, to speak;这=này, đây|this;她=cô ấy, bà ấy|she, her;过=đã từng|(past experience);最=nhất|most;好吃=ngon|delicious;菜=món ăn|dish;北京人=người Bắc Kinh|Beijingers;热情=nhiệt tình|warm, friendly;汉语=tiếng Hán, tiếng Trung|Chinese language;问路=hỏi đường|to ask for directions;他们=họ|they;懂=hiểu|to understand;次=lần|time (occurrence);旅行=chuyến đi, du lịch|trip, to travel;让=khiến, làm cho|to make, to let;越来越=ngày càng|more and more;学=học|to study;大明=Đại Minh (tên)|Daming (name);这个=cái này|this;周末=cuối tuần|weekend;你=bạn|you;有=có|to have;什么=gì|what;打算=dự định|plan; to plan;还=còn, vẫn|still, also;没=chưa, không|not (yet);好=tốt; xong|good; done;呢=thì sao? (trợ từ hỏi)|(question particle: what about…?);爬山=leo núi|to hike, climb mountains;听说=nghe nói|I hear that;最近=gần đây, dạo này|recently;山上=trên núi|on the mountain;红叶=lá đỏ|red leaves;漂亮=đẹp|pretty;好啊=hay đấy, được đấy|great, sure;不过=nhưng mà|but, however;天气预报=dự báo thời tiết|weather forecast;星期六=thứ Bảy|Saturday;可能=có thể, có lẽ|maybe, may;下雨=mưa|to rain;那=vậy thì; kia|then; that;星期天=Chủ nhật|Sunday;吧=nhé, đi (gợi ý)|(suggestion particle);行=được|OK;几=mấy|how many, which;出发=xuất phát|to set off;得=(trợ từ bổ ngữ)|(complement particle);早=sớm|early;人=người|person, people;比较=tương đối, khá|relatively;少=ít|few;开车=lái xe|to drive;接=đón|to pick up;带=mang; dẫn|to bring; to take (someone);吗=không? (trợ từ hỏi)|(yes/no question particle);水=nước|water;吃的=đồ ăn|food, snacks;没问题=không vấn đề|no problem;见=gặp|to see, meet;小兰=Tiểu Lan (tên)|Xiaolan (name);真=thật, thật sự|really;啊=à, nhỉ (cảm thán)|(exclamation particle);好久不见=lâu lắm không gặp|long time no see;王芳=Vương Phương (tên)|Wang Fang (name);一点=một chút|a little;变=thay đổi|to change;哪里=đâu có (khiêm tốn)|oh, not at all;以前=trước đây|before;胖=béo|fat, chubby;做=làm|to do;银行=ngân hàng|bank;上班=đi làm|to go to work;已经=đã|already;年=năm|year;刚=vừa mới|just;换=đổi|to change, exchange;不错=không tệ, tốt|pretty good;一定=chắc chắn|surely, must;经常=thường xuyên|often;出差=đi công tác|to go on a business trip;对=đúng|right, correct;上=trước (tháng trước); trên|last; on;月=tháng|month;越南=Việt Nam|Vietnam;那里=ở đó|there;河粉=phở|pho, rice noodles;哈哈=haha|haha;下次=lần sau|next time;来=đến|to come;一言为定=quyết vậy nhé|it's a deal;加=thêm; kết bạn|to add;微信=WeChat|WeChat;扫=quét|to scan`.split(/;(?! )/).map(e=>{const[k,v]=e.split('=');const[vi,en]=v.split('|');return[k,{vi,en}]}));
+{const GL2=`喂=alô|hello (on the phone);小吴=Tiểu Ngô (tên)|Xiao Wu (name);还有=còn; còn có|still have; and also;对不起=xin lỗi|sorry;路上=trên đường|on the way;堵车=kẹt xe|traffic jam;堵=tắc, kẹt|to be jammed;厉害=dữ dội, ghê gớm|terrible, intense;出租车=taxi|taxi;司机=tài xế|driver;大概=khoảng, đại khái|about, probably;还要=còn cần, còn phải|still need;赶不上=không kịp|can't make it in time;开头=đoạn đầu|the beginning;进去=đi vào|to go in;票=vé|ticket;门口=cửa ra vào|entrance;不行=không được|no way, won't work;电子票=vé điện tử|e-ticket;发=gửi|to send;找=tìm|to look for;出门=ra khỏi nhà|to go out;知道=biết|to know;夜宵=bữa ăn khuya|late-night snack;赔罪=xin lỗi, chuộc lỗi|to make amends;电子=điện tử|electronics;翻译=phiên dịch|to translate; interpreter;老板=ông chủ, sếp|boss;帮助=giúp đỡ|to help;互相=lẫn nhau|each other;沟通=giao tiếp|to communicate;非常=rất|very;紧张=căng thẳng, hồi hộp|nervous, stressful;遇到=gặp phải|to come across;词=từ|word;马上=ngay lập tức|right away;查=tra cứu|to look up;工资=tiền lương|salary;目标=mục tiêu|goal;部门=bộ phận, phòng ban|department;经理=quản lý, giám đốc|manager;警察=cảnh sát|police;同志=đồng chí|comrade, officer;钱包=ví tiền|wallet;丢=mất, đánh rơi|to lose;别=đừng|don't;着急=sốt ruột, vội|to worry, to be in a hurry;慢慢=từ từ|slowly;公共汽车=xe buýt|bus;下车=xuống xe|to get off;才=mới (muộn)|only then;发现=phát hiện|to discover;路=tuyến (xe); đường|route; road;五百=năm trăm|five hundred;银行卡=thẻ ngân hàng|bank card;护照=hộ chiếu|passport;里面=bên trong|inside;卡=thẻ|card;冻结=khóa, đóng băng|to freeze;公交=xe buýt công cộng|public transit;找到=tìm thấy|to find;感谢=cảm ơn|to thank;小王=Tiểu Vương (tên)|Xiao Wang (name);玩=chơi|to have fun, visit;下龙湾=vịnh Hạ Long|Ha Long Bay;像=giống như|like;画=bức tranh|painting;一样=giống nhau|the same;船=thuyền|boat;住=ở, ngủ lại|to stay;星星=ngôi sao|star;划=chèo|to row, paddle;进=vào|to enter;山洞=hang động|cave;想到=nghĩ đến, ngờ|to expect;回来=quay về|to come back;突然=đột nhiên|suddenly;起=(bắt đầu)|to start;大雨=mưa to|heavy rain;全身=toàn thân|whole body;湿=ướt|wet;可是=nhưng|but;难忘=khó quên|unforgettable;邀请=mời|to invite;老家=quê nhà|hometown;桂林=Quế Lâm|Guilin;期待=mong chờ|to look forward to;上车=lên xe|to get in;系=thắt|to fasten;安全带=dây an toàn|seat belt;教练=huấn luyện viên, thầy dạy|coach, instructor;后视镜=gương chiếu hậu|rear-view mirror;后面=phía sau|behind;踩=đạp|to step on;油门=chân ga|accelerator;前面=phía trước|ahead;红灯=đèn đỏ|red light;怕=sợ|to be afraid;轻轻=nhẹ nhàng|gently;刹车=phanh|brake;停=dừng|to stop;刚才=vừa nãy|just now;开=lái|to drive;市区=nội thành|city center;慢=chậm|slow;练=luyện tập|to practice`;Object.assign(GL,Object.fromEntries(GL2.split(/;(?! )/).map(e=>{const[k,v]=e.split('=');const[vi,en]=v.split('|');return[k,{vi,en}]})))}
 {const GL2=`平时=ngày thường|usually, on weekdays;不用=không cần|no need to;定=đặt (giờ)|to set;闹钟=đồng hồ báo thức|alarm clock;睡=ngủ|to sleep;打扫=dọn dẹp|to clean;房间=phòng|room;再=rồi mới; lại, thêm|then; again;洗=giặt, rửa|to wash;衣服=quần áo|clothes;咖啡馆=quán cà phê|café;公园=công viên|park;散步=đi dạo|to take a walk;或者=hoặc|or;电影=phim|movie;在家=ở nhà|at home;休息=nghỉ ngơi|to rest;书=sách|book;学学=học một chút|to study a bit;给=cho; gửi|for; to give;父母=bố mẹ|parents;视频=video|video;告诉=kể, nói cho biết|to tell;周=tuần|week;舒服=dễ chịu, thoải mái|comfortable, relaxing;小梅=Tiểu Mai (tên)|Xiaomei (name);重庆=Trùng Khánh|Chongqing;火锅=lẩu|hot pot;没有=chưa; không có|not yet; not have;辣=cay|spicy;鸳鸯锅=nồi lẩu hai ngăn (uyên ương)|split hot pot;牛肉=thịt bò|beef;羊肉=thịt cừu|lamb;豆腐=đậu phụ|tofu;一些=một ít|some;青菜=rau xanh|greens;换成=đổi thành|to change to;虾=tôm|shrimp;啤酒=bia|beer;还是=hay là; vẫn|or; still;饮料=đồ uống|drinks;冰=lạnh, đá|iced, ice;今天=hôm nay|today;请客=mời (trả tiền)|to treat;搬家=chuyển nhà|to move house;近=gần|near;走路=đi bộ|to walk;十=mười|ten;挤=chen chúc|to squeeze, crowded;房子=nhà, căn hộ|house, apartment;卧室=phòng ngủ|bedroom;客厅=phòng khách|living room;厨房=nhà bếp|kitchen;阳台=ban công|balcony;看到=nhìn thấy|to see;河=sông|river;放=đặt, để; cho vào|to put;盆=chậu|pot (measure word);花=hoa|flower;把=(lượng từ: cái ghế); đem, đưa (cấu trúc 把)|(measure word for chairs); (把 construction);椅子=ghế|chair;茶=trà|tea;房租=tiền thuê nhà|rent;值得=đáng|worth it;朋友们=các bạn|friends;吃饭=ăn cơm|to eat a meal;生日=sinh nhật|birthday;送=tặng|to give (a gift);种=trồng|to grow, plant;锅=nồi, chảo|pot, wok;怎么样=thế nào|how about;写=viết|to write;张=tấm, tờ (lượng từ)|(measure word for flat things);卡片=tấm thiệp|card;谢=tàn (hoa)|to wilt;要不=hay là|how about;按摩椅=ghế massage|massage chair;家务=việc nhà|housework;主意=ý kiến, ý tưởng|idea;就是=chỉ là|it's just that;哥哥=anh trai|older brother;买=mua|to buy;他=anh ấy|he, him;学会=học được|to learn (to do);有名=nổi tiếng|famous;家常菜=món ăn gia đình|home-style dish;西红柿=cà chua|tomato;炒=xào|to stir-fry;鸡蛋=trứng gà|egg;几乎=hầu như|almost;每=mỗi|every;中国人=người Trung Quốc|Chinese people;切=cắt, thái|to cut;成=thành|into;块=miếng; tệ|piece; yuan;碗=bát|bowl;里=trong|inside;油=dầu|oil;拿=cầm, lấy|to take;出来=ra (ngoài)|out;出=ra|to come out;汤=nước canh, nước|soup, juice;盐=muối|salt;糖=đường|sugar;咸=mặn|salty`;Object.assign(GL,Object.fromEntries(GL2.split(/;(?! )/).map(e=>{const[k,v]=e.split('=');const[vi,en]=v.split('|');return[k,{vi,en}]})))}
 {const GL2=`家乡=quê hương|hometown;中部=miền Trung|central region;海边=bờ biển|seaside;小=nhỏ|small;城市=thành phố|city;安静=yên tĩnh|quiet;夏天=mùa hè|summer;热=nóng|hot;很多=rất nhiều|a lot of;游泳=bơi|to swim;台风=bão|typhoon;海鲜=hải sản|seafood;又=vừa… (vừa…); lại|both… and…; again;新鲜=tươi|fresh;便宜=rẻ|cheap;鱼汤=canh cá|fish soup;十八=mười tám|eighteen;岁=tuổi|years old;离开=rời khỏi|to leave;大学=đại học|university;能=có thể|can;回去=quay về|to go back;所以=nên, vì vậy|so, therefore;你好=xin chào|hello;新=mới|new;手机=điện thoại di động|mobile phone;您=ngài, anh/chị (lịch sự)|you (polite);什么样=loại nào, thế nào|what kind;主要=chủ yếu|mainly;用来=dùng để|to be used for;拍照=chụp ảnh|to take photos;相机=máy ảnh, camera|camera;看看=xem thử|to have a look;款=mẫu, kiểu|model, style;清楚=rõ ràng, nét|clear;电池=pin|battery;也=cũng|also;多少=bao nhiêu|how much, how many;钱=tiền|money;四千=bốn nghìn|four thousand;九百=chín trăm|nine hundred;九十九=chín mươi chín|ninety-nine;有点=hơi, có chút|a bit;贵=đắt|expensive;有没有=có… không?|is there… ?;三千=ba nghìn|three thousand;可以=có thể, được|can, may;试试=thử xem|to give it a try;当然=tất nhiên|of course;随便=tùy ý, thoải mái|as you like;试=thử|to try;付=trả (tiền)|to pay;半=nửa, rưỡi|half;朋友=bạn bè|friend;问=hỏi|to ask;为什么=tại sao|why;第一=thứ nhất|first;中国=Trung Quốc|China;客户=khách hàng|client;如果=nếu|if;会=biết (làm); sẽ|can (learned skill); will;直接=trực tiếp|directly;跟=với|with;聊天=trò chuyện|to chat;第二=thứ hai|second;看=xem, nhìn|to watch, to look;电视剧=phim truyền hình|TV drama;希望=hy vọng, mong|to hope;字幕=phụ đề|subtitles;声调=thanh điệu|tones;难=khó|difficult;越=càng|the more;有意思=thú vị|interesting;坚持=kiên trì|to keep at it;练习=luyện tập|to practice;十五=mười lăm|fifteen;明年=năm sau|next year;参加=tham gia|to take part in;考试=kỳ thi|exam;请=mời; xin vui lòng|please; to invite;简单=đơn giản, ngắn gọn|simple, briefly;介绍=giới thiệu|to introduce;一下=một chút|briefly, a little;自己=bản thân|oneself;您好=xin chào (lịch sự)|hello (polite);陈文=Trần Văn (tên)|Chen Wen (name);今年=năm nay|this year;二十五=hai mươi lăm|twenty-five;市场营销=marketing|marketing;贸易=thương mại|trade;两=hai|two;负责=phụ trách|to be in charge of;联系=liên hệ|to contact;因为=vì|because;发展=phát triển|to develop;快=nhanh; sắp|fast; soon;学到=học được|to learn (and gain);更=hơn nữa|even more;东西=đồ vật, thứ|thing, stuff;长=dài|long;时间=thời gian|time;谢谢=cảm ơn|thank you;继续=tiếp tục|to continue;努力=cố gắng|to work hard;下=sau, tới (tuần sau); xuống|next; down;星期=tuần|week;通知=thông báo|to notify;结果=kết quả|result;好的=vâng, được|OK;小林=Tiểu Lâm (tên)|Xiaolin (name);高中=cấp ba|high school;同学=bạn học|classmate;个子=dáng người, chiều cao|height, build;高=cao|tall;头发=tóc|hair;笑=cười|to smile, laugh;起来=(khi bắt đầu làm gì)|(when doing…);好看=đẹp, hay|good-looking;性格=tính cách|personality;开朗=vui vẻ, cởi mở|cheerful, outgoing;谁=ai|who;聊=nói chuyện|to chat;时候=lúc, khi|time, when;不同=khác nhau|different;打=gọi (điện); đánh|to make (a call); to hit;电话=điện thoại|phone call;生病=ốm, bị bệnh|to get sick;六=sáu|six;车=xe|vehicle;广州=Quảng Châu|Guangzhou;当=làm (nghề)|to work as;老师=giáo viên|teacher;常=thường|often;见面=gặp mặt|to meet;感情=tình cảm|bond, feelings;一直=luôn luôn, suốt|always, all along;觉得=cảm thấy|to feel, think;这样=như thế này|like this;幸福=hạnh phúc|happiness`;Object.assign(GL,Object.fromEntries(GL2.split(/;(?! )/).map(e=>{const[k,v]=e.split('=');const[vi,en]=v.split('|');return[k,{vi,en}]})))}
 
