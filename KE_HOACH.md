@@ -1,6 +1,6 @@
 # App học tiếng Trung giao tiếp: kế hoạch tính năng
 
-Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.7** đã có trong `index.html`
+Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.8** đã có trong `index.html`
 
 ## 1. Mục tiêu
 
@@ -33,6 +33,7 @@ Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.7** đã 
 | 17 | Bài chủ đề mở rộng (HSK 2–3) | 24 bài: gọi điện thoại, ngân hàng, thuê nhà, công ty, quán cà phê, mua hàng online, tàu hỏa, cắt tóc, xem phim, đến nhà bạn, thể thao, Tết, gọi đồ ăn, lớp học tiếng Trung, bưu điện, sửa đồ, tham quan, hẹn hò, siêu thị, hiệu thuốc, tàu điện ngầm, đám cưới, karaoke, làm SIM. Mỗi bài 8–10 câu, 2–3 mẫu ngữ pháp, hội thoại, quiz | Có (24 bài) |
 | 18 | Nghe đoạn dài | 24 bài (12 bài một người nói, 12 bài hội thoại hai người). Nghe cả đoạn (hai giọng khác nhau), chỉnh tốc độ, bấm từng từ xem nghĩa Việt/Anh, dịch từng câu hoặc cả đoạn | Có (24 bài) |
 | 19 | Nguồn giọng đọc | Tự động / giọng máy / giọng qua mạng (khi máy không phát được tiếng) | Có |
+| 20 | Giáo trình chuẩn HSK 1–3 | Theo mục lục bộ Giáo trình chuẩn HSK (tài liệu trong `Tai lieu`): HSK 1 15 bài, HSK 2 15 bài, HSK 3 20 bài. Mỗi bài có 3 phần: Từ vựng (từ mới của bài, có âm thanh, chấm phát âm, vào ôn tập), Ngữ pháp (các điểm ngữ pháp của bài, ví dụ mới), Bài nghe (hội thoại hoặc đoạn văn mới viết theo chủ đề và từ của bài, bấm từ xem nghĩa, dịch từng câu / cả đoạn). Không có quiz. Bài nghe được viết lại, không chép nguyên văn sách | Có (50 bài) |
 
 ## 3. Cấu trúc nội dung mỗi bài
 
