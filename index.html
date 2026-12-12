@@ -114,6 +114,22 @@ label.ab{cursor:pointer}
 .g .ph{border-style:dashed;margin:10px 0 0}
 .tip{font-size:14px;color:var(--mute)}
 .chat{display:flex;flex-direction:column;gap:10px}
+.para{display:flex;flex-direction:column;gap:10px}
+.rl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.chat .rl{max-width:92%}
+.rl.cur{outline:2px solid var(--red)}
+.rl .ra{display:flex;gap:6px;margin-top:6px}
+.rl .ra .ab{min-height:34px;padding:4px 10px}
+.gw{cursor:pointer;border-radius:6px;padding:0 2px}
+.gw:active,.gw:hover{background:color-mix(in srgb,var(--red) 14%,transparent)}
+.tvi{margin:6px 0 0;font-size:15px}.ten{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.rfull .tvi,.rfull .ten{line-height:1.6}
+.gls{position:fixed;inset:0;z-index:20;background:#0005;display:flex;align-items:flex-end;justify-content:center}
+.gin{background:var(--card);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:18px 18px 26px;box-shadow:0 -6px 24px #0003}
+.gtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ghz{font-size:36px;font-weight:600}.gpy{font-size:20px}
+.gtop .ab{margin-left:auto}
+.gvi{font-size:18px;margin:10px 0 0;font-weight:600}.gen{font-size:15px;margin:4px 0 0;color:var(--mute)}
 .bub{max-width:88%;border-radius:16px;padding:10px 12px;background:var(--soft)}
 .bub.me{align-self:flex-end;background:color-mix(in srgb,var(--red) 12%,var(--card));border:1px solid color-mix(in srgb,var(--red) 35%,transparent)}
 .bub .who{font-size:12px;color:var(--mute);font-weight:700}
@@ -598,8 +614,195 @@ dialog:[
 {r:'B',s:'好的:hǎo+de 。 这:zhè 是:shì 您:nín 的:de 登机牌:dēng+jī+pái 。',vi:'Vâng. Đây là thẻ lên máy bay của quý khách.',en:"Sure. Here's your boarding pass."},
 {r:'A',s:'几:jǐ 号:hào 登机口:dēng+jī+kǒu ？',vi:'Cửa số mấy?',en:'Which gate?'},
 {r:'B',s:'二十八:èr+shí+bā 号:hào 。 十:shí 点:diǎn 开始:kāi+shǐ 登机:dēng+jī 。',vi:'Cửa số 28. 10 giờ bắt đầu lên máy bay.',en:'Gate 28. Boarding starts at 10.'},
-{r:'A',s:'谢谢:xiè+xie ！',vi:'Cảm ơn!',en:'Thanks!'}]}
+{r:'A',s:'谢谢:xiè+xie ！',vi:'Cảm ơn!',en:'Thanks!'}]},
+
+/* ---- HSK 3 ---- */
+{id:'dh',lv:3,seal:'电话',title:'Gọi điện thoại',en:'Phone calls',roles:{A:'Bạn',B:'Tiểu Vương'},
+phrases:[
+{s:'喂:wéi ， 请问:qǐng+wèn 李明:lǐ+míng 在:zài 吗:ma ？',vi:'Alô, xin hỏi Lý Minh có đó không?',en:'Hello, is Li Ming there?'},
+{s:'我:wǒ 就是:jiù+shì ， 您:nín 是:shì 哪位:nǎ+wèi ？',vi:'Tôi đây, ai đấy ạ?',en:'Speaking. Who is this?'},
+{s:'他:tā 现在:xiàn+zài 不:bú 在:zài ， 你:nǐ 要:yào 留言:liú+yán 吗:ma ？',vi:'Anh ấy hiện không có ở đây, bạn có muốn để lại lời nhắn không?',en:"He's not in. Would you like to leave a message?"},
+{s:'请:qǐng 他:tā 给:gěi 我:wǒ 回:huí 个:ge 电话:diàn+huà 。',vi:'Nhờ anh ấy gọi lại cho tôi.',en:'Please ask him to call me back.'},
+{s:'你:nǐ 的:de 手机:shǒu+jī 号码:hào+mǎ 是:shì 多少:duō+shao ？',vi:'Số điện thoại của bạn là bao nhiêu?',en:"What's your phone number?"},
+{s:'对不起:duì+bu+qǐ ， 我:wǒ 打:dǎ 错:cuò 了:le 。',vi:'Xin lỗi, tôi gọi nhầm số.',en:'Sorry, wrong number.'},
+{s:'我:wǒ 听:tīng 不:bu 清楚:qīng+chu ， 你:nǐ 能:néng 大声:dà+shēng 一点:yì+diǎn 吗:ma ？',vi:'Tôi nghe không rõ, bạn nói to hơn chút được không?',en:"I can't hear clearly. Could you speak a bit louder?"},
+{s:'我:wǒ 的:de 手机:shǒu+jī 快:kuài 没:méi 电:diàn 了:le 。',vi:'Điện thoại tôi sắp hết pin.',en:'My phone is almost out of battery.'},
+{s:'我:wǒ 刚才:gāng+cái 给:gěi 你:nǐ 打:dǎ 电话:diàn+huà ， 你:nǐ 没:méi 接:jiē 。',vi:'Vừa nãy tôi gọi cho bạn mà bạn không nghe máy.',en:"I called you just now, but you didn't pick up."},
+{s:'我:wǒ 一:yí 到:dào 家:jiā 就:jiù 给:gěi 你:nǐ 发:fā 微信:wēi+xìn 。',vi:'Về đến nhà là tôi nhắn WeChat cho bạn ngay.',en:"I'll WeChat you as soon as I get home."}],
+grammar:[
+{t:'Bổ ngữ kết quả: động từ + 错/完/到/清楚',te:'Result complements',pat:'打错 · 听清楚 · 找到',vi:'Sau động từ thêm một từ chỉ kết quả: 打错 (gọi nhầm), 听清楚 (nghe rõ), 找到 (tìm thấy), 做完 (làm xong). Phủ định dùng 没: 没找到.',en:'Add a result word after the verb: 打错 dialed wrong, 听清楚 heard clearly, 找到 found, 做完 finished. Negate with 没.',ex:[
+{s:'我:wǒ 找到:zhǎo+dào 我:wǒ 的:de 手机:shǒu+jī 了:le 。',vi:'Tôi tìm thấy điện thoại rồi.',en:'I found my phone.'},
+{s:'你:nǐ 说:shuō 的:de 话:huà 我:wǒ 没:méi 听:tīng 清楚:qīng+chu 。',vi:'Tôi không nghe rõ bạn nói gì.',en:"I didn't catch what you said."},
+{s:'作业:zuò+yè 我:wǒ 已经:yǐ+jīng 做:zuò 完:wán 了:le 。',vi:'Bài tập tôi đã làm xong rồi.',en:"I've already finished my homework."}]},
+{t:'一… 就…: vừa… là…',te:'一… 就…: as soon as',pat:'一到家就打电话',vi:'Việc thứ hai xảy ra ngay sau việc thứ nhất. 一 đứng sau chủ ngữ, 就 đứng trước động từ thứ hai.',en:'The second action happens right after the first. 一 goes after the subject, 就 before the second verb.',ex:[
+{s:'他:tā 一:yí 下班:xià+bān 就:jiù 回家:huí+jiā 。',vi:'Anh ấy vừa tan làm là về nhà.',en:'He goes home as soon as he gets off work.'},
+{s:'我:wǒ 一:yì 听:tīng 就:jiù 明白:míng+bai 了:le 。',vi:'Tôi nghe một cái là hiểu ngay.',en:'I understood as soon as I heard it.'},
+{s:'天:tiān 一:yí 亮:liàng 我们:wǒ+men 就:jiù 出发:chū+fā 。',vi:'Trời vừa sáng là chúng tôi xuất phát.',en:"We'll set off as soon as it's light."}]},
+{t:'刚 / 刚才: vừa mới, lúc nãy',te:'刚 / 刚才: just, a moment ago',pat:'刚到 · 刚才',vi:'刚 đứng trước động từ: vừa mới. 刚才 là từ chỉ thời gian "lúc nãy", có thể đứng đầu câu.',en:'刚 goes before the verb: just. 刚才 is a time word, "a moment ago", and can start the sentence.',ex:[
+{s:'我:wǒ 刚:gāng 到:dào 公司:gōng+sī 。',vi:'Tôi vừa đến công ty.',en:'I just got to the office.'},
+{s:'刚才:gāng+cái 谁:shéi 给:gěi 我:wǒ 打:dǎ 电话:diàn+huà 了:le ？',vi:'Lúc nãy ai gọi cho tôi vậy?',en:'Who called me just now?'},
+{s:'他:tā 刚:gāng 走:zǒu 。',vi:'Anh ấy vừa đi.',en:'He just left.'}]}],
+dialog:[
+{r:'B',s:'喂:wéi ， 你好:nǐ+hǎo ！',vi:'Alô, xin chào!',en:'Hello!'},
+{r:'A',s:'喂:wéi ， 请问:qǐng+wèn 李明:lǐ+míng 在:zài 吗:ma ？',vi:'Alô, xin hỏi Lý Minh có đó không?',en:'Hello, is Li Ming there?'},
+{r:'B',s:'他:tā 刚:gāng 出去:chū+qù 了:le ， 你:nǐ 是:shì 哪位:nǎ+wèi ？',vi:'Anh ấy vừa ra ngoài, ai đấy ạ?',en:"He just stepped out. Who's calling?"},
+{r:'A',s:'我:wǒ 是:shì 他:tā 的:de 朋友:péng+you 小阮:xiǎo+ruǎn 。',vi:'Tôi là bạn anh ấy, Tiểu Nguyễn.',en:"I'm his friend, Xiao Nguyen."},
+{r:'B',s:'你:nǐ 要:yào 留言:liú+yán 吗:ma ？',vi:'Bạn có muốn để lại lời nhắn không?',en:'Would you like to leave a message?'},
+{r:'A',s:'请:qǐng 他:tā 一:yì 回来:huí+lái 就:jiù 给:gěi 我:wǒ 回:huí 个:ge 电话:diàn+huà 。',vi:'Nhờ anh ấy về là gọi lại cho tôi ngay.',en:'Please have him call me back as soon as he returns.'},
+{r:'B',s:'好的:hǎo+de ， 你:nǐ 的:de 号码:hào+mǎ 是:shì 多少:duō+shao ？',vi:'Vâng, số của bạn là bao nhiêu?',en:"Sure. What's your number?"},
+{r:'A',s:'一三九:yāo+sān+jiǔ 八八六六:bā+bā+liù+liù 二零五零:èr+líng+wǔ+líng 。',vi:'Số 139 8866 2050.',en:'139 8866 2050.'},
+{r:'B',s:'好:hǎo ， 我:wǒ 记:jì 下来:xià+lái 了:le 。',vi:'Được, tôi ghi lại rồi.',en:"OK, I've written it down."}]},
+
+{id:'nh',lv:3,seal:'银行',title:'Ở ngân hàng',en:'At the bank',roles:{A:'Bạn',B:'Nhân viên'},
+phrases:[
+{s:'我:wǒ 想:xiǎng 开:kāi 一:yí 个:ge 银行:yín+háng 账户:zhàng+hù 。',vi:'Tôi muốn mở một tài khoản ngân hàng.',en:"I'd like to open a bank account."},
+{s:'我:wǒ 要:yào 换钱:huàn+qián ， 把:bǎ 美元:měi+yuán 换成:huàn+chéng 人民币:rén+mín+bì 。',vi:'Tôi muốn đổi tiền, đổi đô la Mỹ sang nhân dân tệ.',en:'I want to exchange US dollars into RMB.'},
+{s:'今天:jīn+tiān 的:de 汇率:huì+lǜ 是:shì 多少:duō+shao ？',vi:'Tỷ giá hôm nay là bao nhiêu?',en:"What's today's exchange rate?"},
+{s:'请:qǐng 先:xiān 填:tián 一下:yí+xià 这:zhè 张:zhāng 表:biǎo 。',vi:'Vui lòng điền tờ đơn này trước.',en:'Please fill in this form first.'},
+{s:'请:qǐng 输入:shū+rù 密码:mì+mǎ 。',vi:'Vui lòng nhập mật khẩu.',en:'Please enter your PIN.'},
+{s:'我:wǒ 想:xiǎng 取:qǔ 五千:wǔ+qiān 块:kuài 钱:qián 。',vi:'Tôi muốn rút năm nghìn tệ.',en:"I'd like to withdraw 5,000 yuan."},
+{s:'我:wǒ 的:de 银行卡:yín+háng+kǎ 被:bèi 取款机:qǔ+kuǎn+jī 吞:tūn 了:le 。',vi:'Thẻ ngân hàng của tôi bị máy ATM nuốt mất.',en:'The ATM swallowed my bank card.'},
+{s:'附近:fù+jìn 有:yǒu 取款机:qǔ+kuǎn+jī 吗:ma ？',vi:'Gần đây có máy ATM không?',en:'Is there an ATM nearby?'},
+{s:'除了:chú+le 护照:hù+zhào 以外:yǐ+wài ， 还:hái 要:yào 带:dài 什么:shén+me ？',vi:'Ngoài hộ chiếu ra, còn cần mang gì nữa?',en:'Besides my passport, what else do I need to bring?'},
+{s:'我:wǒ 想:xiǎng 把:bǎ 钱:qián 转:zhuǎn 到:dào 这个:zhè+ge 账户:zhàng+hù 。',vi:'Tôi muốn chuyển tiền vào tài khoản này.',en:"I'd like to transfer money to this account."}],
+grammar:[
+{t:'把 + vật + động từ + kết quả',te:'The 把 construction',pat:'把美元换成人民币',vi:'Đưa vật bị tác động lên trước động từ bằng 把. Sau động từ phải có thêm phần kết quả hoặc nơi chốn. Dùng khi nói xử lý cái gì, đưa nó đi đâu.',en:'Move the object before the verb with 把. The verb must be followed by a result or a destination.',ex:[
+{s:'请:qǐng 把:bǎ 护照:hù+zhào 给:gěi 我:wǒ 。',vi:'Vui lòng đưa hộ chiếu cho tôi.',en:'Please give me your passport.'},
+{s:'我:wǒ 把:bǎ 钱:qián 放:fàng 在:zài 包:bāo 里:li 了:le 。',vi:'Tôi để tiền trong túi rồi.',en:'I put the money in my bag.'},
+{s:'他:tā 把:bǎ 手机:shǒu+jī 忘:wàng 在:zài 家里:jiā+li 了:le 。',vi:'Anh ấy để quên điện thoại ở nhà.',en:'He left his phone at home.'}]},
+{t:'被: bị (câu bị động)',te:'Passive with 被',pat:'A 被 B + động từ + 了',vi:'Câu bị động, thường dùng cho việc không may: chủ ngữ là người hoặc vật chịu tác động, sau đó là 被 + người gây ra + động từ.',en:'Passive, often for unfortunate events: subject + 被 + doer + verb.',ex:[
+{s:'我:wǒ 的:de 钱包:qián+bāo 被:bèi 偷:tōu 了:le 。',vi:'Ví của tôi bị trộm rồi.',en:'My wallet was stolen.'},
+{s:'蛋糕:dàn+gāo 被:bèi 弟弟:dì+di 吃:chī 了:le 。',vi:'Bánh bị em trai ăn mất rồi.',en:'The cake was eaten by my little brother.'},
+{s:'我:wǒ 的:de 卡:kǎ 被:bèi 银行:yín+háng 冻结:dòng+jié 了:le 。',vi:'Thẻ của tôi bị ngân hàng khóa.',en:'My card was frozen by the bank.'}]},
+{t:'除了… 以外，还 / 都…',te:'Besides… / except…',pat:'除了…以外，还…',vi:'Đi với 还 hoặc 也: ngoài… ra còn (cộng thêm). Đi với 都: ngoài… ra thì đều (loại trừ). 以外 có thể bỏ.',en:'With 还/也: besides… also. With 都: except…, all. 以外 can be dropped.',ex:[
+{s:'除了:chú+le 现金:xiàn+jīn 以外:yǐ+wài ， 还:hái 可以:kě+yǐ 刷卡:shuā+kǎ 。',vi:'Ngoài tiền mặt ra còn có thể quẹt thẻ.',en:'Besides cash, you can also pay by card.'},
+{s:'除了:chú+le 他:tā 以外:yǐ+wài ， 我们:wǒ+men 都:dōu 去:qù 了:le 。',vi:'Ngoài anh ấy ra, chúng tôi đều đi rồi.',en:'Except for him, we all went.'},
+{s:'除了:chú+le 汉语:hàn+yǔ ， 我:wǒ 还:hái 学:xué 英语:yīng+yǔ 。',vi:'Ngoài tiếng Trung, tôi còn học tiếng Anh.',en:'Besides Chinese, I also study English.'}]}],
+dialog:[
+{r:'B',s:'您好:nín+hǎo ， 您:nín 要:yào 办:bàn 什么:shén+me 业务:yè+wù ？',vi:'Xin chào, quý khách cần làm dịch vụ gì?',en:'Hello, what can I do for you?'},
+{r:'A',s:'我:wǒ 想:xiǎng 把:bǎ 一千:yì+qiān 美元:měi+yuán 换成:huàn+chéng 人民币:rén+mín+bì 。',vi:'Tôi muốn đổi một nghìn đô sang nhân dân tệ.',en:"I'd like to change 1,000 dollars into RMB."},
+{r:'B',s:'好的:hǎo+de ， 请:qǐng 出示:chū+shì 您:nín 的:de 护照:hù+zhào 。',vi:'Vâng, vui lòng xuất trình hộ chiếu.',en:'Sure, please show your passport.'},
+{r:'A',s:'给:gěi 您:nín 。 今天:jīn+tiān 的:de 汇率:huì+lǜ 是:shì 多少:duō+shao ？',vi:'Đây ạ. Tỷ giá hôm nay bao nhiêu?',en:"Here you are. What's today's rate?"},
+{r:'B',s:'一:yì 美元:měi+yuán 换:huàn 七:qī 块:kuài 一:yī 。',vi:'Một đô đổi được 7,1 tệ.',en:'One dollar gets 7.1 yuan.'},
+{r:'A',s:'好:hǎo 。 除了:chú+le 换钱:huàn+qián ， 我:wǒ 还:hái 想:xiǎng 开:kāi 一:yí 个:ge 账户:zhàng+hù 。',vi:'Được. Ngoài đổi tiền, tôi còn muốn mở một tài khoản.',en:"OK. Besides changing money, I'd also like to open an account."},
+{r:'B',s:'没问题:méi+wèn+tí 。 请:qǐng 先:xiān 填:tián 一下:yí+xià 这:zhè 张:zhāng 表:biǎo 。',vi:'Không vấn đề. Vui lòng điền tờ đơn này trước.',en:'No problem. Please fill in this form first.'},
+{r:'A',s:'填:tián 好:hǎo 了:le 。',vi:'Điền xong rồi.',en:"I've filled it in."},
+{r:'B',s:'请:qǐng 输入:shū+rù 密码:mì+mǎ ， 再:zài 签:qiān 个:ge 字:zì 。',vi:'Vui lòng nhập mật khẩu rồi ký tên.',en:'Please set a PIN and sign here.'}]},
+
+{id:'tn',lv:3,seal:'租房',title:'Thuê nhà',en:'Renting a flat',roles:{A:'Bạn',B:'Chủ nhà'},
+phrases:[
+{s:'我:wǒ 想:xiǎng 租:zū 一:yí 套:tào 两:liǎng 室:shì 一:yì 厅:tīng 的:de 房子:fáng+zi 。',vi:'Tôi muốn thuê một căn hai phòng ngủ, một phòng khách.',en:"I'd like to rent a two-bedroom flat with a living room."},
+{s:'房租:fáng+zū 一:yí 个:ge 月:yuè 多少:duō+shao 钱:qián ？',vi:'Tiền thuê một tháng bao nhiêu?',en:'How much is the rent per month?'},
+{s:'房租:fáng+zū 包括:bāo+kuò 水电费:shuǐ+diàn+fèi 吗:ma ？',vi:'Tiền thuê có bao gồm điện nước không?',en:'Does the rent include water and electricity?'},
+{s:'押金:yā+jīn 要:yào 付:fù 几:jǐ 个:ge 月:yuè ？',vi:'Tiền cọc phải trả mấy tháng?',en:"How many months' deposit do I pay?"},
+{s:'我:wǒ 可以:kě+yǐ 先:xiān 看看:kàn+kan 房子:fáng+zi 吗:ma ？',vi:'Tôi có thể xem nhà trước không?',en:'Can I see the place first?'},
+{s:'这个:zhè+ge 房子:fáng+zi 比:bǐ 那个:nà+ge 大:dà ， 但是:dàn+shì 贵:guì 一点:yì+diǎn 。',vi:'Căn này rộng hơn căn kia nhưng đắt hơn một chút.',en:"This one is bigger than that one, but it's a bit pricier."},
+{s:'离:lí 地铁站:dì+tiě+zhàn 远:yuǎn 不:bu 远:yuǎn ？',vi:'Có xa ga tàu điện ngầm không?',en:'Is it far from the subway station?'},
+{s:'虽然:suī+rán 有点:yǒu+diǎn 旧:jiù ， 但是:dàn+shì 很:hěn 安静:ān+jìng 。',vi:'Tuy hơi cũ nhưng rất yên tĩnh.',en:"It's a bit old, but very quiet."},
+{s:'厨房:chú+fáng 里:li 的:de 热水器:rè+shuǐ+qì 坏:huài 了:le 。',vi:'Bình nóng lạnh trong bếp bị hỏng rồi.',en:'The water heater in the kitchen is broken.'},
+{s:'我:wǒ 打算:dǎ+suàn 下:xià 个:ge 月:yuè 搬:bān 进来:jìn+lái 。',vi:'Tôi định tháng sau chuyển vào.',en:'I plan to move in next month.'}],
+grammar:[
+{t:'A 比 B + tính từ (+ mức độ)',te:'Comparison with 比',pat:'这个比那个大一点',vi:'So sánh hơn: A 比 B + tính từ. Muốn nói hơn bao nhiêu thì thêm sau tính từ: 一点 (một chút), 多了 (nhiều). Không dùng 很 trong câu có 比.',en:'A 比 B + adjective. Add 一点 or 多了 after it for degree. Don\'t use 很 with 比.',ex:[
+{s:'今天:jīn+tiān 比:bǐ 昨天:zuó+tiān 冷:lěng 。',vi:'Hôm nay lạnh hơn hôm qua.',en:'Today is colder than yesterday.'},
+{s:'他:tā 比:bǐ 我:wǒ 高:gāo 一点:yì+diǎn 。',vi:'Anh ấy cao hơn tôi một chút.',en:"He's a bit taller than me."},
+{s:'地铁:dì+tiě 比:bǐ 出租车:chū+zū+chē 快:kuài 多了:duō+le 。',vi:'Tàu điện ngầm nhanh hơn taxi nhiều.',en:'The subway is much faster than a taxi.'}]},
+{t:'虽然… 但是…: tuy… nhưng…',te:'Although… (but)…',pat:'虽然…，但是…',vi:'Tuy… nhưng… Khác tiếng Anh, tiếng Trung dùng cả hai vế.',en:'Although… Unlike English, Chinese uses both words.',ex:[
+{s:'虽然:suī+rán 很:hěn 贵:guì ， 但是:dàn+shì 质量:zhì+liàng 很:hěn 好:hǎo 。',vi:'Tuy đắt nhưng chất lượng rất tốt.',en:"Although it's expensive, the quality is very good."},
+{s:'虽然:suī+rán 下雨:xià+yǔ 了:le ， 但是:dàn+shì 我们:wǒ+men 还是:hái+shi 去:qù 了:le 。',vi:'Tuy trời mưa nhưng chúng tôi vẫn đi.',en:'Although it rained, we still went.'},
+{s:'他:tā 虽然:suī+rán 是:shì 外国人:wài+guó+rén ， 但是:dàn+shì 汉语:hàn+yǔ 说:shuō 得:de 很:hěn 好:hǎo 。',vi:'Tuy là người nước ngoài nhưng anh ấy nói tiếng Trung rất giỏi.',en:"Although he's a foreigner, he speaks Chinese very well."}]},
+{t:'越来越 + tính từ: ngày càng…',te:'越来越: more and more',pat:'越来越贵',vi:'Diễn tả sự thay đổi tăng dần theo thời gian. Thường có 了 ở cuối câu.',en:'A gradual change over time. Often ends with 了.',ex:[
+{s:'房租:fáng+zū 越来越:yuè+lái+yuè 贵:guì 了:le 。',vi:'Tiền thuê nhà ngày càng đắt.',en:'Rent is getting more and more expensive.'},
+{s:'天气:tiān+qì 越来越:yuè+lái+yuè 热:rè 。',vi:'Thời tiết ngày càng nóng.',en:"It's getting hotter and hotter."},
+{s:'你:nǐ 的:de 汉语:hàn+yǔ 越来越:yuè+lái+yuè 好:hǎo 了:le ！',vi:'Tiếng Trung của bạn ngày càng giỏi!',en:'Your Chinese is getting better and better!'}]}],
+dialog:[
+{r:'A',s:'您好:nín+hǎo ， 我:wǒ 在:zài 网上:wǎng+shàng 看到:kàn+dào 您:nín 的:de 房子:fáng+zi 要:yào 出租:chū+zū 。',vi:'Chào anh/chị, tôi thấy trên mạng nhà anh/chị cho thuê.',en:'Hello, I saw online that your flat is for rent.'},
+{r:'B',s:'对:duì ， 两:liǎng 室:shì 一:yì 厅:tīng ， 离:lí 地铁站:dì+tiě+zhàn 很:hěn 近:jìn 。',vi:'Đúng, hai phòng ngủ một phòng khách, rất gần ga tàu điện.',en:'Yes. Two bedrooms and a living room, very close to the subway.'},
+{r:'A',s:'房租:fáng+zū 一:yí 个:ge 月:yuè 多少:duō+shao 钱:qián ？',vi:'Tiền thuê một tháng bao nhiêu?',en:'How much is it per month?'},
+{r:'B',s:'四千:sì+qiān 五:wǔ ， 押:yā 一:yī 付:fù 三:sān 。',vi:'Bốn nghìn rưỡi, cọc một tháng, trả trước ba tháng.',en:"4,500. One month's deposit, three months paid up front."},
+{r:'A',s:'包括:bāo+kuò 水电费:shuǐ+diàn+fèi 吗:ma ？',vi:'Có gồm tiền điện nước không?',en:'Does that include utilities?'},
+{r:'B',s:'不:bù 包括:bāo+kuò 。 虽然:suī+rán 房子:fáng+zi 有点:yǒu+diǎn 旧:jiù ， 但是:dàn+shì 很:hěn 安静:ān+jìng 。',vi:'Không gồm. Nhà tuy hơi cũ nhưng rất yên tĩnh.',en:"No. The flat's a bit old, but it's very quiet."},
+{r:'A',s:'我:wǒ 可以:kě+yǐ 先:xiān 看看:kàn+kan 吗:ma ？',vi:'Tôi xem trước được không?',en:'Can I take a look first?'},
+{r:'B',s:'当然:dāng+rán 可以:kě+yǐ ， 明天:míng+tiān 下午:xià+wǔ 来:lái 吧:ba 。',vi:'Tất nhiên rồi, chiều mai đến nhé.',en:'Of course. Come tomorrow afternoon.'}]},
+
+{id:'cs',lv:3,seal:'公司',title:'Ở công ty',en:'At the office',roles:{A:'Bạn',B:'Quản lý'},
+phrases:[
+{s:'今天:jīn+tiān 下午:xià+wǔ 两:liǎng 点:diǎn 开会:kāi+huì 。',vi:'Chiều nay hai giờ họp.',en:"There's a meeting at two this afternoon."},
+{s:'这:zhè 份:fèn 报告:bào+gào 明天:míng+tiān 之前:zhī+qián 要:yào 完成:wán+chéng 。',vi:'Báo cáo này phải xong trước ngày mai.',en:'This report must be done before tomorrow.'},
+{s:'我:wǒ 先:xiān 发:fā 邮件:yóu+jiàn ， 然后:rán+hòu 给:gěi 客户:kè+hù 打:dǎ 电话:diàn+huà 。',vi:'Tôi gửi email trước, sau đó gọi cho khách hàng.',en:"I'll send the email first, then call the client."},
+{s:'我:wǒ 今天:jīn+tiān 要:yào 加班:jiā+bān 。',vi:'Hôm nay tôi phải tăng ca.',en:'I have to work overtime today.'},
+{s:'打印机:dǎ+yìn+jī 又:yòu 坏:huài 了:le 。',vi:'Máy in lại hỏng rồi.',en:'The printer is broken again.'},
+{s:'我:wǒ 明天:míng+tiān 想:xiǎng 请:qǐng 一:yì 天:tiān 假:jià 。',vi:'Ngày mai tôi muốn xin nghỉ một ngày.',en:"I'd like to take a day off tomorrow."},
+{s:'这个:zhè+ge 问题:wèn+tí 我:wǒ 需要:xū+yào 跟:gēn 经理:jīng+lǐ 商量:shāng+liang 一下:yí+xià 。',vi:'Việc này tôi cần bàn với quản lý một chút.',en:'I need to discuss this with the manager.'},
+{s:'他:tā 九:jiǔ 点:diǎn 才:cái 到:dào 公司:gōng+sī 。',vi:'Chín giờ anh ấy mới đến công ty.',en:"He didn't get to the office until nine."},
+{s:'你:nǐ 能:néng 帮:bāng 我:wǒ 看:kàn 一下:yí+xià 这个:zhè+ge 文件:wén+jiàn 吗:ma ？',vi:'Bạn xem giúp tôi tài liệu này được không?',en:'Could you look over this file for me?'},
+{s:'辛苦:xīn+kǔ 了:le ， 早:zǎo 点:diǎn 回家:huí+jiā 休息:xiū+xi 吧:ba 。',vi:'Vất vả rồi, về nhà nghỉ sớm đi.',en:'Thanks for your hard work. Go home and rest early.'}],
+grammar:[
+{t:'先… 然后 / 再…: trước… sau đó…',te:'First… then…',pat:'先…，然后…',vi:'Nói thứ tự việc làm: 先 (trước), sau đó dùng 然后 hoặc 再.',en:'Sequence: 先 first, then 然后 or 再.',ex:[
+{s:'我们:wǒ+men 先:xiān 吃饭:chī+fàn ， 然后:rán+hòu 开会:kāi+huì 。',vi:'Chúng ta ăn cơm trước rồi họp.',en:"Let's eat first, then have the meeting."},
+{s:'你:nǐ 先:xiān 休息:xiū+xi ， 再:zài 工作:gōng+zuò 。',vi:'Bạn nghỉ đã rồi hãy làm.',en:'Rest first, then work.'},
+{s:'先:xiān 坐:zuò 地铁:dì+tiě ， 然后:rán+hòu 换:huàn 公交车:gōng+jiāo+chē 。',vi:'Đi tàu điện trước, sau đó đổi sang xe buýt.',en:'Take the subway first, then change to a bus.'}]},
+{t:'一边… 一边…: vừa… vừa…',te:'Doing two things at once',pat:'一边听一边写',vi:'Làm hai việc cùng một lúc. Mỗi 一边 đứng trước một động từ.',en:'Two actions at the same time. Each 一边 goes before a verb.',ex:[
+{s:'他:tā 一边:yì+biān 吃饭:chī+fàn 一边:yì+biān 看:kàn 手机:shǒu+jī 。',vi:'Anh ấy vừa ăn cơm vừa xem điện thoại.',en:"He's eating while looking at his phone."},
+{s:'我:wǒ 喜欢:xǐ+huan 一边:yì+biān 听:tīng 音乐:yīn+yuè 一边:yì+biān 工作:gōng+zuò 。',vi:'Tôi thích vừa nghe nhạc vừa làm việc.',en:'I like listening to music while I work.'},
+{s:'我们:wǒ+men 一边:yì+biān 走:zǒu 一边:yì+biān 聊:liáo 吧:ba 。',vi:'Mình vừa đi vừa nói chuyện nhé.',en:"Let's talk as we walk."}]},
+{t:'才 và 就: muộn và sớm',te:'才 (late) vs 就 (early)',pat:'九点才到 · 七点就到了',vi:'Đứng trước động từ: 才 = mới (muộn hơn mong đợi), 就 = đã (sớm hơn mong đợi). Câu có 就 thường có 了 ở cuối.',en:'Before the verb: 才 = not until (later than expected), 就 = already (earlier than expected), usually with 了.',ex:[
+{s:'他:tā 十:shí 点:diǎn 才:cái 起床:qǐ+chuáng 。',vi:'Mười giờ anh ấy mới dậy.',en:"He didn't get up until ten."},
+{s:'我:wǒ 七:qī 点:diǎn 就:jiù 到:dào 了:le 。',vi:'Bảy giờ tôi đã đến rồi.',en:'I was already here at seven.'},
+{s:'会议:huì+yì 五:wǔ 点:diǎn 才:cái 结束:jié+shù 。',vi:'Cuộc họp năm giờ mới kết thúc.',en:"The meeting didn't end until five."}]}],
+dialog:[
+{r:'B',s:'小阮:xiǎo+ruǎn ， 那:nà 份:fèn 报告:bào+gào 写:xiě 完:wán 了:le 吗:ma ？',vi:'Tiểu Nguyễn, bản báo cáo đó viết xong chưa?',en:'Xiao Nguyen, have you finished that report?'},
+{r:'A',s:'还:hái 没有:méi+yǒu ， 我:wǒ 下午:xià+wǔ 才:cái 能:néng 写:xiě 完:wán 。',vi:'Chưa ạ, chiều tôi mới viết xong được.',en:"Not yet. I won't finish until this afternoon."},
+{r:'B',s:'客户:kè+hù 明天:míng+tiān 上午:shàng+wǔ 就:jiù 要:yào 。',vi:'Sáng mai khách hàng đã cần rồi.',en:'The client needs it tomorrow morning.'},
+{r:'A',s:'好的:hǎo+de 。 我:wǒ 先:xiān 写:xiě 报告:bào+gào ， 然后:rán+hòu 发:fā 邮件:yóu+jiàn 给:gěi 客户:kè+hù 。',vi:'Vâng. Tôi viết báo cáo trước, rồi gửi email cho khách hàng.',en:"OK. I'll write the report first, then email it to the client."},
+{r:'B',s:'今天:jīn+tiān 要:yào 加班:jiā+bān 吗:ma ？',vi:'Hôm nay có phải tăng ca không?',en:'Will you need to work overtime today?'},
+{r:'A',s:'可能:kě+néng 要:yào 加班:jiā+bān 一:yí 个:ge 小时:xiǎo+shí 。',vi:'Có lẽ phải tăng ca một tiếng.',en:'Probably about an hour.'},
+{r:'B',s:'辛苦:xīn+kǔ 了:le 。 有:yǒu 问题:wèn+tí 随时:suí+shí 跟:gēn 我:wǒ 说:shuō 。',vi:'Vất vả rồi. Có vấn đề gì cứ nói với tôi bất cứ lúc nào.',en:'Thanks for your hard work. Tell me anytime if there is a problem.'},
+{r:'A',s:'好的:hǎo+de ， 谢谢:xiè+xie 经理:jīng+lǐ ！',vi:'Vâng, cảm ơn quản lý!',en:'OK, thank you!'}]}
 ];
+
+/* ---------- long listening: passages + word glossary ---------- */
+const READS=[
+{id:'r1',k:'mono',seal:'一天',title:'Một ngày của tôi',en:'My day',lines:[
+{s:'我:wǒ 叫:jiào 阮明:ruǎn+míng ， 是:shì 越南人:yuè+nán+rén ， 现在:xiàn+zài 在:zài 上海:shàng+hǎi 工作:gōng+zuò 。',vi:'Tôi tên là Nguyễn Minh, người Việt Nam, hiện đang làm việc ở Thượng Hải.',en:"My name is Nguyen Minh. I'm Vietnamese and I now work in Shanghai."},
+{s:'我:wǒ 每天:měi+tiān 早上:zǎo+shang 七:qī 点:diǎn 起床:qǐ+chuáng ， 先:xiān 喝:hē 一:yì 杯:bēi 咖啡:kā+fēi ， 然后:rán+hòu 吃:chī 早饭:zǎo+fàn 。',vi:'Mỗi sáng tôi dậy lúc bảy giờ, uống một cốc cà phê trước rồi ăn sáng.',en:'Every morning I get up at seven, have a cup of coffee first, then eat breakfast.'},
+{s:'我:wǒ 家:jiā 离:lí 公司:gōng+sī 不:bú 太:tài 远:yuǎn ， 坐:zuò 地铁:dì+tiě 二十:èr+shí 分钟:fēn+zhōng 就:jiù 到:dào 了:le 。',vi:'Nhà tôi không xa công ty lắm, đi tàu điện hai mươi phút là đến.',en:"My home isn't far from the office; it's only twenty minutes by subway."},
+{s:'我:wǒ 九:jiǔ 点:diǎn 开始:kāi+shǐ 工作:gōng+zuò ， 中午:zhōng+wǔ 和:hé 同事:tóng+shì 一起:yì+qǐ 吃:chī 午饭:wǔ+fàn 。',vi:'Tôi bắt đầu làm việc lúc chín giờ, buổi trưa ăn cơm cùng đồng nghiệp.',en:'I start work at nine and have lunch with my colleagues at noon.'},
+{s:'下午:xià+wǔ 我:wǒ 常常:cháng+cháng 开会:kāi+huì ， 有时候:yǒu+shí+hou 很:hěn 忙:máng ， 要:yào 加班:jiā+bān 。',vi:'Buổi chiều tôi hay họp, có lúc rất bận, phải tăng ca.',en:"In the afternoon I often have meetings. Sometimes I'm very busy and have to work late."},
+{s:'下班:xià+bān 以后:yǐ+hòu ， 我:wǒ 一般:yì+bān 去:qù 健身房:jiàn+shēn+fáng 运动:yùn+dòng 一:yí 个:ge 小时:xiǎo+shí 。',vi:'Sau khi tan làm, tôi thường đến phòng gym tập một tiếng.',en:'After work, I usually go to the gym for an hour.'},
+{s:'晚上:wǎn+shang 我:wǒ 一边:yì+biān 做饭:zuò+fàn 一边:yì+biān 听:tīng 中文:zhōng+wén 歌:gē 。',vi:'Buổi tối tôi vừa nấu cơm vừa nghe nhạc tiếng Trung.',en:'In the evening I cook while listening to Chinese songs.'},
+{s:'虽然:suī+rán 每天:měi+tiān 都:dōu 很:hěn 累:lèi ， 但是:dàn+shì 我:wǒ 很:hěn 喜欢:xǐ+huan 在:zài 这里:zhè+lǐ 的:de 生活:shēng+huó 。',vi:'Tuy ngày nào cũng mệt nhưng tôi rất thích cuộc sống ở đây.',en:'Although every day is tiring, I really like my life here.'}]},
+{id:'r2',k:'mono',seal:'北京',title:'Chuyến đi Bắc Kinh',en:'My trip to Beijing',lines:[
+{s:'去年:qù+nián 秋天:qiū+tiān ， 我:wǒ 和:hé 妈妈:mā+ma 一起:yì+qǐ 去:qù 北京:běi+jīng 旅游:lǚ+yóu 了:le 。',vi:'Mùa thu năm ngoái, tôi cùng mẹ đi du lịch Bắc Kinh.',en:'Last autumn, my mom and I took a trip to Beijing.'},
+{s:'我们:wǒ+men 坐:zuò 飞机:fēi+jī 从:cóng 河内:hé+nèi 到:dào 北京:běi+jīng ， 只:zhǐ 用:yòng 了:le 三:sān 个:ge 多:duō 小时:xiǎo+shí 。',vi:'Chúng tôi bay từ Hà Nội đến Bắc Kinh, chỉ mất hơn ba tiếng.',en:'We flew from Hanoi to Beijing; it took just over three hours.'},
+{s:'第一天:dì+yī+tiān ， 我们:wǒ+men 去:qù 了:le 天安门:tiān+ān+mén 和:hé 故宫:gù+gōng 。',vi:'Ngày đầu tiên, chúng tôi đi Thiên An Môn và Cố Cung.',en:'On the first day, we went to Tiananmen and the Forbidden City.'},
+{s:'故宫:gù+gōng 比:bǐ 我:wǒ 想:xiǎng 的:de 大:dà 多了:duō+le ， 我们:wǒ+men 走:zǒu 了:le 整整:zhěng+zhěng 一:yì 天:tiān 。',vi:'Cố Cung lớn hơn tôi tưởng nhiều, chúng tôi đi bộ trọn một ngày.',en:'The Forbidden City was much bigger than I expected; we walked for a whole day.'},
+{s:'第二天:dì+èr+tiān 我们:wǒ+men 去:qù 爬:pá 长城:cháng+chéng ， 虽然:suī+rán 很:hěn 累:lèi ， 但是:dàn+shì 风景:fēng+jǐng 特别:tè+bié 美:měi 。',vi:'Ngày thứ hai chúng tôi đi leo Vạn Lý Trường Thành, tuy rất mệt nhưng phong cảnh đẹp vô cùng.',en:'On the second day we climbed the Great Wall. It was tiring, but the view was stunning.'},
+{s:'晚上:wǎn+shang 我们:wǒ+men 吃:chī 了:le 北京:běi+jīng 烤鸭:kǎo+yā ， 妈妈:mā+ma 说:shuō 这:zhè 是:shì 她:tā 吃:chī 过:guo 的:de 最:zuì 好吃:hǎo+chī 的:de 菜:cài 。',vi:'Buổi tối chúng tôi ăn vịt quay Bắc Kinh, mẹ bảo đây là món ngon nhất mẹ từng ăn.',en:"In the evening we had Peking duck. Mom said it was the best dish she'd ever eaten."},
+{s:'北京人:běi+jīng+rén 很:hěn 热情:rè+qíng ， 我:wǒ 用:yòng 汉语:hàn+yǔ 问路:wèn+lù ， 他们:tā+men 都:dōu 听:tīng 懂:dǒng 了:le 。',vi:'Người Bắc Kinh rất nhiệt tình, tôi hỏi đường bằng tiếng Trung và họ đều hiểu.',en:'People in Beijing were very friendly. I asked for directions in Chinese and they all understood.'},
+{s:'这:zhè 次:cì 旅行:lǚ+xíng 让:ràng 我:wǒ 越来越:yuè+lái+yuè 喜欢:xǐ+huan 学:xué 汉语:hàn+yǔ 了:le 。',vi:'Chuyến đi này khiến tôi ngày càng thích học tiếng Trung.',en:'This trip made me enjoy learning Chinese more and more.'}]},
+{id:'r3',k:'dia',seal:'周末',title:'Cuối tuần đi đâu?',en:'Weekend plans',roles:{A:'Tiểu Lệ',B:'Đại Minh'},lines:[
+{r:'A',s:'大明:dà+míng ， 这个:zhè+ge 周末:zhōu+mò 你:nǐ 有:yǒu 什么:shén+me 打算:dǎ+suàn ？',vi:'Đại Minh, cuối tuần này bạn có dự định gì không?',en:'Daming, do you have any plans this weekend?'},
+{r:'B',s:'还:hái 没:méi 想:xiǎng 好:hǎo 。 你:nǐ 呢:ne ？',vi:'Chưa nghĩ ra. Còn bạn?',en:"I haven't decided yet. What about you?"},
+{r:'A',s:'我:wǒ 想:xiǎng 去:qù 爬山:pá+shān ， 听说:tīng+shuō 最近:zuì+jìn 山上:shān+shàng 的:de 红叶:hóng+yè 特别:tè+bié 漂亮:piào+liang 。',vi:'Tôi muốn đi leo núi, nghe nói dạo này lá đỏ trên núi đẹp lắm.',en:'I want to go hiking. I hear the red leaves on the mountain are gorgeous right now.'},
+{r:'B',s:'好啊:hǎo+a ！ 不过:bú+guò 天气预报:tiān+qì+yù+bào 说:shuō 星期六:xīng+qī+liù 可能:kě+néng 下雨:xià+yǔ 。',vi:'Hay đấy! Nhưng dự báo thời tiết nói thứ Bảy có thể mưa.',en:'Great! But the forecast says it might rain on Saturday.'},
+{r:'A',s:'那:nà 我们:wǒ+men 星期天:xīng+qī+tiān 去:qù 吧:ba 。',vi:'Vậy mình đi Chủ nhật nhé.',en:"Then let's go on Sunday."},
+{r:'B',s:'行:xíng 。 我们:wǒ+men 几:jǐ 点:diǎn 出发:chū+fā ？',vi:'Được. Mấy giờ mình xuất phát?',en:'OK. What time shall we leave?'},
+{r:'A',s:'早上:zǎo+shang 七:qī 点:diǎn 吧:ba ， 去:qù 得:de 早:zǎo ， 人:rén 比较:bǐ+jiào 少:shǎo 。',vi:'Bảy giờ sáng nhé, đi sớm thì ít người hơn.',en:"Seven in the morning. If we go early, there'll be fewer people."},
+{r:'B',s:'好:hǎo ， 我:wǒ 开车:kāi+chē 去:qù 接:jiē 你:nǐ 。 要:yào 带:dài 什么:shén+me 吗:ma ？',vi:'Được, tôi lái xe đến đón bạn. Có cần mang gì không?',en:"OK, I'll drive over and pick you up. Should I bring anything?"},
+{r:'A',s:'带:dài 点:diǎn 水:shuǐ 和:hé 吃的:chī+de 就:jiù 行:xíng 了:le 。',vi:'Mang ít nước và đồ ăn là được.',en:'Just bring some water and snacks.'},
+{r:'B',s:'没问题:méi+wèn+tí ， 星期天:xīng+qī+tiān 见:jiàn ！',vi:'Không vấn đề, hẹn Chủ nhật nhé!',en:'No problem. See you Sunday!'}]},
+{id:'r4',k:'dia',seal:'重逢',title:'Gặp lại bạn cũ',en:'Meeting an old friend',roles:{A:'Tiểu Lan',B:'Vương Phương'},lines:[
+{r:'B',s:'小兰:xiǎo+lán ？ 真:zhēn 是:shì 你:nǐ 啊:a ！ 好久不见:hǎo+jiǔ+bú+jiàn ！',vi:'Tiểu Lan? Đúng là bạn rồi! Lâu quá không gặp!',en:'Xiaolan? It really is you! Long time no see!'},
+{r:'A',s:'王芳:wáng+fāng ！ 好久不见:hǎo+jiǔ+bú+jiàn ， 你:nǐ 一点:yì+diǎn 都:dōu 没:méi 变:biàn ！',vi:'Vương Phương! Lâu quá không gặp, bạn chẳng thay đổi chút nào!',en:"Wang Fang! Long time no see. You haven't changed a bit!"},
+{r:'B',s:'哪里:nǎ+li ， 我:wǒ 比:bǐ 以前:yǐ+qián 胖:pàng 多了:duō+le 。 你:nǐ 现在:xiàn+zài 做:zuò 什么:shén+me 工作:gōng+zuò ？',vi:'Đâu có, tôi béo hơn trước nhiều rồi. Giờ bạn làm công việc gì?',en:"Oh no, I've put on a lot of weight. What do you do now?"},
+{r:'A',s:'我:wǒ 在:zài 一:yì 家:jiā 银行:yín+háng 上班:shàng+bān ， 已经:yǐ+jīng 三:sān 年:nián 了:le 。 你:nǐ 呢:ne ？',vi:'Tôi làm ở một ngân hàng, được ba năm rồi. Còn bạn?',en:"I work at a bank. It's been three years now. And you?"},
+{r:'B',s:'我:wǒ 刚:gāng 换:huàn 了:le 工作:gōng+zuò ， 现在:xiàn+zài 在:zài 一:yì 家:jiā 旅游:lǚ+yóu 公司:gōng+sī 。',vi:'Tôi vừa đổi việc, giờ làm ở một công ty du lịch.',en:"I just changed jobs. I'm at a travel company now."},
+{r:'A',s:'真:zhēn 不错:bú+cuò ！ 那:nà 你:nǐ 一定:yí+dìng 经常:jīng+cháng 出差:chū+chāi 吧:ba ？',vi:'Hay quá! Vậy chắc bạn hay đi công tác lắm nhỉ?',en:'How nice! You must travel for work a lot, then?'},
+{r:'B',s:'对:duì ， 上:shàng 个:ge 月:yuè 刚:gāng 去:qù 了:le 越南:yuè+nán ， 我:wǒ 特别:tè+bié 喜欢:xǐ+huan 那里:nà+lǐ 的:de 河粉:hé+fěn 。',vi:'Đúng vậy, tháng trước vừa đi Việt Nam, tôi rất thích phở ở đó.',en:'Yes. I was just in Vietnam last month. I loved the pho there.'},
+{r:'A',s:'哈哈:hā+ha ， 下次:xià+cì 你:nǐ 来:lái ， 我:wǒ 带:dài 你:nǐ 去:qù 吃:chī 最:zuì 好吃:hǎo+chī 的:de 。',vi:'Haha, lần sau bạn đến, tôi dẫn bạn đi ăn chỗ ngon nhất.',en:"Haha, next time you come, I'll take you to the best place."},
+{r:'B',s:'一言为定:yì+yán+wéi+dìng ！ 我们:wǒ+men 加:jiā 个:ge 微信:wēi+xìn 吧:ba 。',vi:'Quyết vậy nhé! Mình kết bạn WeChat đi.',en:"It's a deal! Let's add each other on WeChat."},
+{r:'A',s:'好:hǎo ， 我:wǒ 扫:sǎo 你:nǐ 。',vi:'Được, để tôi quét mã của bạn.',en:"OK, I'll scan your code."}]}];
+const GL=Object.fromEntries(`我=tôi|I, me;叫=tên là, gọi|to be called;阮明=Nguyễn Minh (tên)|Nguyen Minh (name);是=là|to be;越南人=người Việt Nam|Vietnamese person;现在=bây giờ, hiện nay|now;在=ở, tại; đang|at, in; to be at;上海=Thượng Hải|Shanghai;工作=làm việc; công việc|to work; job;每天=mỗi ngày|every day;早上=buổi sáng|morning;七=bảy|seven;点=giờ; một chút|o'clock; a little;起床=thức dậy|to get up;先=trước|first;喝=uống|to drink;一=một|one;杯=cốc, ly|cup (measure word);咖啡=cà phê|coffee;然后=sau đó|then;吃=ăn|to eat;早饭=bữa sáng|breakfast;家=nhà; (lượng từ cho cửa hàng, công ty)|home; (measure word for businesses);离=cách (khoảng cách)|away from;公司=công ty|company, office;不=không|not;太=quá, lắm|too, very;远=xa|far;坐=ngồi; đi (xe, tàu)|to sit; to take (transport);地铁=tàu điện ngầm|subway;二十=hai mươi|twenty;分钟=phút|minute;就=thì, là (ngay); đã|then; right away; already;到=đến|to arrive;了=rồi (đã xong / thay đổi)|(completed action / change);九=chín|nine;开始=bắt đầu|to begin;中午=buổi trưa|noon;和=và, với|and, with;同事=đồng nghiệp|colleague;一起=cùng nhau|together;午饭=bữa trưa|lunch;下午=buổi chiều|afternoon;常常=thường xuyên|often;开会=họp|to have a meeting;有时候=có lúc, đôi khi|sometimes;很=rất|very;忙=bận|busy;要=phải; muốn; cần|must; to want; to need;加班=tăng ca|to work overtime;下班=tan làm|to get off work;以后=sau khi, sau này|after, later;一般=thường, thông thường|usually;去=đi|to go;健身房=phòng gym|gym;运动=tập thể dục, vận động|to exercise;个=cái (lượng từ chung)|(general measure word);小时=giờ, tiếng đồng hồ|hour;晚上=buổi tối|evening;一边=vừa… (vừa…)|while;做饭=nấu cơm|to cook;听=nghe|to listen;中文=tiếng Trung|Chinese;歌=bài hát|song;虽然=tuy, mặc dù|although;都=đều; tất cả|all; both;累=mệt|tired;但是=nhưng|but;喜欢=thích|to like;这里=ở đây|here;的=của (trợ từ nối)|(possessive / descriptive particle);生活=cuộc sống|life;去年=năm ngoái|last year;秋天=mùa thu|autumn;妈妈=mẹ|mom;北京=Bắc Kinh|Beijing;旅游=du lịch|to travel, tourism;我们=chúng tôi, chúng ta|we, us;飞机=máy bay|airplane;从=từ|from;河内=Hà Nội|Hanoi;只=chỉ|only;用=dùng; mất (thời gian)|to use; to take (time);三=ba|three;多=nhiều; hơn|many; more than;第一天=ngày đầu tiên|the first day;天安门=Thiên An Môn|Tiananmen;故宫=Cố Cung (Tử Cấm Thành)|the Forbidden City;比=so với, hơn|than (comparison);想=nghĩ; muốn|to think; to want;大=lớn, to|big;多了=hơn nhiều|much more;走=đi bộ; đi|to walk; to go;整整=trọn, cả|whole, full;天=ngày; trời|day; sky;第二天=ngày thứ hai|the second day;爬=leo|to climb;长城=Vạn Lý Trường Thành|the Great Wall;风景=phong cảnh|scenery;特别=đặc biệt, rất|especially, very;美=đẹp|beautiful;烤鸭=vịt quay|roast duck;说=nói|to say, to speak;这=này, đây|this;她=cô ấy, bà ấy|she, her;过=đã từng|(past experience);最=nhất|most;好吃=ngon|delicious;菜=món ăn|dish;北京人=người Bắc Kinh|Beijingers;热情=nhiệt tình|warm, friendly;汉语=tiếng Hán, tiếng Trung|Chinese language;问路=hỏi đường|to ask for directions;他们=họ|they;懂=hiểu|to understand;次=lần|time (occurrence);旅行=chuyến đi, du lịch|trip, to travel;让=khiến, làm cho|to make, to let;越来越=ngày càng|more and more;学=học|to study;大明=Đại Minh (tên)|Daming (name);这个=cái này|this;周末=cuối tuần|weekend;你=bạn|you;有=có|to have;什么=gì|what;打算=dự định|plan; to plan;还=còn, vẫn|still, also;没=chưa, không|not (yet);好=tốt; xong|good; done;呢=thì sao? (trợ từ hỏi)|(question particle: what about…?);爬山=leo núi|to hike, climb mountains;听说=nghe nói|I hear that;最近=gần đây, dạo này|recently;山上=trên núi|on the mountain;红叶=lá đỏ|red leaves;漂亮=đẹp|pretty;好啊=hay đấy, được đấy|great, sure;不过=nhưng mà|but, however;天气预报=dự báo thời tiết|weather forecast;星期六=thứ Bảy|Saturday;可能=có thể, có lẽ|maybe, may;下雨=mưa|to rain;那=vậy thì; kia|then; that;星期天=Chủ nhật|Sunday;吧=nhé, đi (gợi ý)|(suggestion particle);行=được|OK;几=mấy|how many, which;出发=xuất phát|to set off;得=(trợ từ bổ ngữ)|(complement particle);早=sớm|early;人=người|person, people;比较=tương đối, khá|relatively;少=ít|few;开车=lái xe|to drive;接=đón|to pick up;带=mang; dẫn|to bring; to take (someone);吗=không? (trợ từ hỏi)|(yes/no question particle);水=nước|water;吃的=đồ ăn|food, snacks;没问题=không vấn đề|no problem;见=gặp|to see, meet;小兰=Tiểu Lan (tên)|Xiaolan (name);真=thật, thật sự|really;啊=à, nhỉ (cảm thán)|(exclamation particle);好久不见=lâu lắm không gặp|long time no see;王芳=Vương Phương (tên)|Wang Fang (name);一点=một chút|a little;变=thay đổi|to change;哪里=đâu có (khiêm tốn)|oh, not at all;以前=trước đây|before;胖=béo|fat, chubby;做=làm|to do;银行=ngân hàng|bank;上班=đi làm|to go to work;已经=đã|already;年=năm|year;刚=vừa mới|just;换=đổi|to change, exchange;不错=không tệ, tốt|pretty good;一定=chắc chắn|surely, must;经常=thường xuyên|often;出差=đi công tác|to go on a business trip;对=đúng|right, correct;上=trước (tháng trước); trên|last; on;月=tháng|month;越南=Việt Nam|Vietnam;那里=ở đó|there;河粉=phở|pho, rice noodles;哈哈=haha|haha;下次=lần sau|next time;来=đến|to come;一言为定=quyết vậy nhé|it's a deal;加=thêm; kết bạn|to add;微信=WeChat|WeChat;扫=quét|to scan`.split(/;(?! )/).map(e=>{const[k,v]=e.split('=');const[vi,en]=v.split('|');return[k,{vi,en}]}));
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -631,6 +834,39 @@ LESSONS.forEach(L=>{
  [...L.phrases,...L.grammar.flatMap(g=>g.ex),...L.dialog].forEach(x=>{x.L=L;x.w=parse(x.s);x.h=x.w.map(w=>w.h).join('');P[x.id]=x});
 });
 
+/* ---------- long listening passages ---------- */
+READS.forEach(T=>T.lines.forEach((x,i)=>{x.id=T.id+'-'+i;x.w=parse(x.s);x.h=x.w.map(w=>w.h).join('')}));
+let RD=null;
+const pyH=w=>w.p.map(s=>`<i class="t${tone(s)}">${esc(s)}</i>`).join('');
+function wordsG(x,li){return x.w.map((w,wi)=>w.p.length?`<span class="w gw" data-a="gl" data-l="${li}" data-k="${wi}"><span class="py">${pyH(w)}</span><span class="hz">${esc(w.h)}</span></span>`:`<span class="w"><span class="py">&nbsp;</span><span class="hz">${esc(w.h)}</span></span>`).join('')}
+function vRead(){
+ const T=READS.find(r=>r.id===view.id);if(!RD||RD.id!==T.id)RD={id:T.id,all:false,open:{}};
+ if(!S.set.rrate)S.set.rrate=1;
+ const dia=T.k==='dia',who=r=>T.roles[r];
+ const tr=(x,i)=>(RD.all||RD.open[i])?`<p class="tvi">${esc(x.vi)}</p><p class="ten">${esc(x.en)}</p>`:'';
+ const ln=(x,i)=>`<div class="rl${dia?' bub'+(x.r==='B'?' me':''):''}" id="rl-${i}">${dia?`<span class="who">${esc(who(x.r))}</span>`:''}<div class="line">${wordsG(x,i)}</div>${tr(x,i)}<div class="ra"><button class="ab" data-a="rline" data-i="${i}" aria-label="Nghe câu này">${I.play}<span>Nghe</span></button><button class="ab" data-a="rtr" data-i="${i}">${RD.open[i]||RD.all?'Ẩn dịch':'Dịch'}</button></div></div>`;
+ const full=RD.all?`<section class="g rfull"><h4>Bản dịch cả đoạn</h4><p class="tvi">${T.lines.map(x=>(dia?`<b>${esc(who(x.r))}:</b> `:'')+esc(x.vi)).join(dia?'<br>':' ')}</p><p class="ten">${T.lines.map(x=>(dia?`<b>${esc(who(x.r))}:</b> `:'')+esc(x.en)).join(dia?'<br>':' ')}</p></section>`:'';
+ return `<section class="g"><h4>${esc(T.title)}</h4><div class="tip">${esc(T.en)} · ${dia?`Hội thoại: ${esc(who('A'))} và ${esc(who('B'))}`:'Một người nói'} · ${T.lines.length} câu</div><p class="tip" style="margin:8px 0 0">Nghe cả đoạn trước, cố đoán ý. Bấm vào một từ để xem nghĩa, bấm “Dịch” để xem nghĩa từng câu.</p></section>
+ <div class="tools"><button class="btn sm" data-a="rall" id="rallb">${I.play}Nghe cả đoạn</button><button class="btn sm gh" data-a="rtrall">${RD.all?'Ẩn bản dịch':'Dịch cả đoạn'}</button></div>
+ <div class="tools">${[['py','Pinyin'],['hz','Chữ Hán']].map(([k,l])=>`<button class="tg ${S.set[k]?'on':''}" data-a="tog" data-k="${k}">${l}</button>`).join('')}<span class="sp"></span>${[.5,.75,1,1.25].map(r=>`<button class="tg ${S.set.rrate===r?'on':''}" data-a="rrate" data-r="${r}">${r}×</button>`).join('')}</div>
+ ${full}<div class="${dia?'chat':'para'}">${T.lines.map(ln).join('')}</div>`;
+}
+function rPlayLine(T,i){const x=T.lines[i],el=document.getElementById('rl-'+i);document.querySelectorAll('.rl.cur').forEach(e=>e.classList.remove('cur'));el&&el.classList.add('cur');return speak(x.h,'zh-CN',S.set.rrate||1,x.r==='B'?.8:1.05).then(()=>{el&&el.classList.remove('cur')})}
+async function rPlayAll(T){
+ const b=document.getElementById('rallb');if(b&&b.dataset.on){stopAudio();return}
+ const tok=++run;if(b){b.dataset.on=1;b.innerHTML='■ Dừng'}
+ for(let i=0;i<T.lines.length;i++){if(tok!==run)break;const el=document.getElementById('rl-'+i);el&&el.scrollIntoView({block:'center',behavior:'smooth'});await rPlayLine(T,i);if(tok!==run)break;await sleep(T.k==='dia'?500:350)}
+ document.querySelectorAll('.rl.cur').forEach(e=>e.classList.remove('cur'));
+ const b2=document.getElementById('rallb');if(b2){delete b2.dataset.on;b2.innerHTML=I.play+'Nghe cả đoạn'}
+ if(tok===run)act();
+}
+function glShow(T,li,wi){
+ const w=T.lines[li].w[wi],g=GL[w.h]||{vi:'(chưa có nghĩa)',en:''};
+ let sh=document.getElementById('gls');if(!sh){sh=document.createElement('div');sh.id='gls';sh.className='gls';document.body.appendChild(sh);sh.addEventListener('click',e=>{if(e.target===sh)sh.remove();const pb=e.target.closest('[data-gp]');if(pb)speak(pb.dataset.gp,'zh-CN',.8)})}
+ sh.innerHTML=`<div class="gin"><div class="gtop"><span class="ghz zh">${esc(w.h)}</span><span class="gpy">${pyH(w)}</span><button class="ab" data-gp="${esc(w.h)}" aria-label="Nghe từ">${I.play}<span>Nghe</span></button></div><p class="gvi">${esc(g.vi)}</p><p class="gen">${esc(g.en)}</p><p class="tip" style="margin:6px 0 0">Bấm ra ngoài để đóng</p></div>`;
+ speak(w.h,'zh-CN',.8);
+}
+
 /* ---------- state (local, synced to Claude account when available) ---------- */
 const KEY='zh-giaotiep-v1';
 const DEF={set:{py:1,hz:1,vi:1,en:1,rate:1,goal:15,rmode:'l'},cards:{},star:{},days:{},upd:0};
@@ -655,12 +891,12 @@ function netSpeak(text,lang,rate){return new Promise(res=>{try{netA&&netA.pause(
  netA=a;a.playbackRate=Math.max(.5,Math.min(2,rate||1));try{a.preservesPitch=true}catch(e){}
  const t=setTimeout(res,4000+text.length*700/(rate||1));const d=()=>{clearTimeout(t);res()};a.onended=d;a.onerror=d;
  try{const pr=a.play();pr&&pr.catch&&pr.catch(d)}catch(e){d()}})}
-function speak(text,lang='zh-CN',rate=1){
+function speak(text,lang='zh-CN',rate=1,pitch=1){
  const src=S.set.src||'auto';
  if(src==='net'||(src==='auto'&&netMode&&!tts))return netSpeak(text,lang,rate);
- return speakNative(text,lang,rate);
+ return speakNative(text,lang,rate,pitch);
 }
-function speakNative(text,lang='zh-CN',rate=1){
+function speakNative(text,lang='zh-CN',rate=1,pitch=1){
  return new Promise(res=>{
   let t,fin=false;const done=()=>{fin=true;clearTimeout(t);res()};
   t=setTimeout(res,3000+text.length*600/rate);
@@ -670,7 +906,7 @@ function speakNative(text,lang='zh-CN',rate=1){
   if(native){
    if(!zhV)lv();
    const go=(retry)=>{try{
-    const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=zh?zhV:(lang.startsWith('vi')?viV:null);if(v)u.voice=v;u.rate=rate;
+    const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=zh?zhV:(lang.startsWith('vi')?viV:null);if(v)u.voice=v;u.rate=rate;u.pitch=pitch;
     let started=false;u.onstart=()=>{started=true};u.onend=done;u.onerror=e=>{if(!started&&e&&e.error!=='interrupted'&&e.error!=='canceled'&&(S.set.src||'auto')==='auto'&&!tts){netMode=true;clearTimeout(t);fin=true;netSpeak(text,lang,rate).then(res)}else if(retry&&!started&&e&&e.error!=='interrupted'&&e.error!=='canceled'){synth.cancel();setTimeout(()=>go(false),250)}else done()};
     try{synth.resume()}catch(e){}synth.speak(u);
     if(retry)setTimeout(()=>{if(!started&&!fin&&!synth.speaking){try{synth.cancel()}catch(e){}if((S.set.src||'auto')==='auto'&&!tts){netMode=true;clearTimeout(t);netSpeak(text,lang,rate).then(done)}else go(false)}},1500);
@@ -799,22 +1035,25 @@ function card(x,tg){const hk=S.cards[x.id]&&isHard(S.cards[x.id]);return `<artic
 function toggles(){return `<div class="tools">${[['py','Pinyin'],['hz','Chữ Hán'],['vi','Tiếng Việt'],['en','English']].map(([k,l])=>`<button class="tg ${S.set[k]?'on':''}" data-a="tog" data-k="${k}">${l}</button>`).join('')}<span class="sp"></span>${[1,.75,.5].map(r=>`<button class="tg ${S.set.rate===r?'on':''}" data-a="rate" data-r="${r}">${r}×</button>`).join('')}</div>`}
 function head(){
  const g=S.days[today()]||0,G=S.set.goal,st=streak();
- const back=view.n==='lesson'?`<button class="back" data-a="home" aria-label="Quay lại">${I.back}</button>`:'';
- const t={home:'Nói tiếng Trung',review:'Ôn tập',saved:'Sổ tay câu',settings:'Cài đặt'}[view.n]||(LESSONS.find(l=>l.id===view.id)||{}).title;
+ const back=(view.n==='lesson'||view.n==='rd')?`<button class="back" data-a="home" aria-label="Quay lại">${I.back}</button>`:'';
+ const t={home:'Nói tiếng Trung',review:'Ôn tập',saved:'Sổ tay câu',settings:'Cài đặt'}[view.n]||(view.n==='rd'?(READS.find(r=>r.id===view.id)||{}).title:(LESSONS.find(l=>l.id===view.id)||{}).title);
  hd.innerHTML=`${back}<h1>${esc(t)}</h1><span class="chip-top" title="Chuỗi ngày học">${I.flame}${st}</span><span class="chip-top" title="Mục tiêu hôm nay">${Math.min(g,G)}/${G}</span>`;
  const n=due().length,b=$('#bdg');b.hidden=!n;b.textContent=n;
- document.querySelectorAll('#nv button').forEach(x=>x.classList.toggle('on',x.dataset.nav===(view.n==='lesson'?'home':view.n)));
+ document.querySelectorAll('#nv button').forEach(x=>x.classList.toggle('on',x.dataset.nav===((view.n==='lesson'||view.n==='rd')?'home':view.n)));
 }
-function render(){bodyCls();head();const f={home:vHome,lesson:vLesson,review:vReview,saved:vSaved,settings:vSettings}[view.n];mn.innerHTML=`<div class="wrap">${f()}</div>`}
+function render(){bodyCls();head();const f={home:vHome,lesson:vLesson,review:vReview,saved:vSaved,settings:vSettings,rd:vRead}[view.n];mn.innerHTML=`<div class="wrap">${f()}</div>`}
 function go(v){stopAudio();Object.keys(view).forEach(k=>delete view[k]);Object.assign(view,v);render();mn.scrollTop=0}
 
+function lcard(L){const k=L.phrases.filter(x=>S.cards[x.id]).length;return `<button class="lcard" data-a="open" data-id="${L.id}"><span class="seal zh">${esc(L.seal)}</span><span><h4>${esc(L.title)}</h4><span class="s">${esc(L.en)} · ${L.phrases.length} câu · ${L.grammar.length} mẫu ngữ pháp · hội thoại</span><span class="bar"><i style="width:${k/L.phrases.length*100}%"></i></span><span class="s">${k}/${L.phrases.length} câu đã học</span></span></button>`}
 function vHome(){
  const g=S.days[today()]||0,G=S.set.goal,pc=Math.min(1,g/G),C=2*Math.PI*46,n=due().length,st=streak();
  const msg=g>=G?'Đã đạt mục tiêu hôm nay. Giỏi lắm!':g?`Còn ${G-g} lượt nữa là đạt mục tiêu hôm nay.`:'Mỗi ngày 5–10 phút: nghe, nhại, nói.';
  return `</div><section class="hero"><div class="in"><div class="ring"><svg viewBox="0 0 108 108"><circle cx="54" cy="54" r="46" fill="none" stroke="#ffffff33" stroke-width="10"/><circle cx="54" cy="54" r="46" fill="none" stroke="#f2b632" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}"/></svg><b>${Math.min(g,G)}<small>/ ${G} lượt</small></b></div><div><h2>${st?`Chuỗi ${st} ngày`:'Bắt đầu hôm nay'}</h2><p>${msg}</p>${n?`<button class="btn lt" data-a="rstart" data-g="due">Ôn ${n} câu đến hạn</button>`:`<button class="btn lt" data-a="open" data-id="${(LESSONS.find(L=>L.phrases.some(x=>!S.cards[x.id]))||LESSONS[0]).id}">Học tiếp</button>`}</div></div></section><div class="wrap">
  ${(()=>{const G=groups();return G.all.length?`<div class="weak" style="margin-top:0"><button class="h" data-a="rgo" data-g="hard"><b>${G.hard.length}</b>Câu khó</button><button class="f" data-a="rgo" data-g="forgot"><b>${G.forgot.length}</b>Đã quên</button></div>`:''})()}
- <h3 class="sec">Bài học</h3><div class="lessons">${LESSONS.map(L=>{const k=L.phrases.filter(x=>S.cards[x.id]).length;return `<button class="lcard" data-a="open" data-id="${L.id}"><span class="seal zh">${esc(L.seal)}</span><span><h4>${esc(L.title)}</h4><span class="s">${esc(L.en)} · ${L.phrases.length} câu · ${L.grammar.length} mẫu ngữ pháp · hội thoại</span><span class="bar"><i style="width:${k/L.phrases.length*100}%"></i></span><span class="s">${k}/${L.phrases.length} câu đã học</span></span></button>`}).join('')}</div>
- <p class="note">Bản thử với 12 bài theo chủ đề. Âm thanh dùng giọng đọc tiếng Trung có sẵn trên điện thoại. Tiến độ được lưu trên máy này${dbRef?' và trong tài khoản Claude của bạn':''}.</p>`;
+ <h3 class="sec">Bài học</h3><div class="lessons">${LESSONS.filter(L=>!L.lv).map(lcard).join('')}</div>
+ <h3 class="sec">HSK 3</h3><div class="lessons">${LESSONS.filter(L=>L.lv===3).map(lcard).join('')}</div>
+ <h3 class="sec">Nghe đoạn dài</h3><div class="lessons">${READS.map(T=>`<button class="lcard" data-a="ropen" data-id="${T.id}"><span class="seal zh">${esc(T.seal)}</span><span><h4>${esc(T.title)}</h4><span class="s">${esc(T.en)} · ${T.k==='dia'?'Hội thoại 2 người':'Một người nói'} · ${T.lines.length} câu</span><span class="s">Bấm từng từ để xem nghĩa, dịch cả đoạn</span></span></button>`).join('')}</div>
+ <p class="note">Gồm ${LESSONS.length} bài theo chủ đề và ${READS.length} bài nghe đoạn dài. Âm thanh dùng giọng đọc tiếng Trung có sẵn trên điện thoại. Tiến độ được lưu trên máy này${dbRef?' và trong tài khoản Claude của bạn':''}.</p>`;
 }
 
 function vLesson(){
@@ -970,6 +1209,13 @@ mn.addEventListener('click',e=>{
  case 'listen':listenMode(L);break;
  case 'playall':(async()=>{const tok=++run;for(const x of L.phrases){if(tok!==run)return;const el=document.getElementById('c-'+x.id);el&&el.scrollIntoView({block:'center',behavior:'smooth'});await playId(x.id);await sleep(700)}act(2)})();break;
  case 'home':go({n:'home'});break;
+ case 'ropen':RD=null;go({n:'rd',id});break;
+ case 'rall':rPlayAll(READS.find(r=>r.id===view.id));break;
+ case 'rline':{stopAudio();const T=READS.find(r=>r.id===view.id);run++;rPlayLine(T,+b.dataset.i);const bb=document.getElementById('rallb');if(bb){delete bb.dataset.on;bb.innerHTML=I.play+'Nghe cả đoạn'}break}
+ case 'rtr':{const i=+b.dataset.i;RD.open[i]=!RD.open[i];const y=mn.scrollTop;render();mn.scrollTop=y;break}
+ case 'rtrall':{RD.all=!RD.all;RD.open={};const y=mn.scrollTop;render();mn.scrollTop=y;break}
+ case 'rrate':{S.set.rrate=+b.dataset.r;save();const y=mn.scrollTop;render();mn.scrollTop=y;break}
+ case 'gl':glShow(READS.find(r=>r.id===view.id),+b.dataset.l,+b.dataset.k);break;
  case 'role':stopAudio();D.role=b.dataset.r||null;D.i=0;D.rev=false;if(D.role)dlgAdvance();else render();break;
  case 'hide':D.hide=!D.hide;render();break;
  case 'rev':D.rev=true;render();break;

@@ -1,6 +1,6 @@
 # App học tiếng Trung giao tiếp: kế hoạch tính năng
 
-Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.5** đã có trong `index.html`
+Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.6** đã có trong `index.html`
 
 ## 1. Mục tiêu
 
@@ -30,7 +30,9 @@ Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.5** đã 
 | 14 | Trợ lý AI luyện nói tự do | Đã thử rồi bỏ theo yêu cầu (cần tài khoản Claude hoặc API key) | Bỏ |
 | 15 | Âm thanh thu sẵn của người bản xứ | Thay TTS bằng file ghi âm | Chưa |
 | 16 | Nhắc học hằng ngày, offline hoàn toàn | Cần cài như app (PWA) | Chưa |
-| 17 | Thêm bài HSK 3 | Điện thoại, ngân hàng, thuê nhà, công sở… | Chưa |
+| 17 | Bài HSK 3 | Gọi điện thoại, ngân hàng, thuê nhà, ở công ty. Ngữ pháp: bổ ngữ kết quả, 一…就, 刚/刚才, 把, 被, 除了…以外, 比, 虽然…但是, 越来越, 先…然后, 一边…一边, 才/就 | Có (4 bài) |
+| 18 | Nghe đoạn dài | 2 bài một người nói (Một ngày của tôi, Chuyến đi Bắc Kinh), 2 bài hội thoại hai người (Cuối tuần đi đâu, Gặp lại bạn cũ). Nghe cả đoạn (giọng khác nhau cho 2 người), chỉnh tốc độ, bấm từng từ xem nghĩa Việt/Anh, dịch từng câu hoặc cả đoạn | Có (4 bài) |
+| 19 | Nguồn giọng đọc | Tự động / giọng máy / giọng qua mạng (khi máy không phát được tiếng) | Có |
 
 ## 3. Cấu trúc nội dung mỗi bài
 
@@ -51,6 +53,5 @@ Dữ liệu câu viết theo dạng `汉字:pin+yin`, mỗi từ cách nhau mộ
 ## 5. Việc tiếp theo đề xuất
 
 1. Dùng thử 3 bài trên điện thoại, ghi lại chỗ khó dùng.
-2. Thêm bài HSK 3.
+2. Thêm bài nghe đoạn dài và bài HSK 3.
 3. Chuyển sang PWA cài được (biểu tượng màn hình chính, offline, nhắc học).
-4. Thêm trợ lý AI luyện nói.
