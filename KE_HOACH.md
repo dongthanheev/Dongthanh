@@ -1,6 +1,6 @@
 # App học tiếng Trung giao tiếp: kế hoạch tính năng
 
-Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.8** đã có trong `index.html`
+Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.9** đã có trong `index.html`
 
 ## 1. Mục tiêu
 
@@ -29,7 +29,8 @@ Ngày lập: 2026-12-09 · Trạng thái: **bản thử (prototype) v0.8** đã 
 | 13 | Chế độ chỉ nghe | Mỗi câu: tiếng Trung → tiếng Anh → tiếng Trung, chỉnh tốc độ 0.5–2×; phát hết bài 2 lượt rồi dừng | Có |
 | 14 | Trợ lý AI luyện nói tự do | Đã thử rồi bỏ theo yêu cầu (cần tài khoản Claude hoặc API key) | Bỏ |
 | 15 | Âm thanh thu sẵn của người bản xứ | Thay TTS bằng file ghi âm | Chưa |
-| 16 | Nhắc học hằng ngày, offline hoàn toàn | Cần cài như app (PWA) | Chưa |
+| 16 | Cài như app (PWA), mở khi không có mạng | manifest + biểu tượng + service worker (`sw.js`): cài lên màn hình chính, giao diện mở được khi mất mạng (giọng đọc qua mạng thì vẫn cần mạng). Nhắc học hằng ngày: chưa làm | Có (trừ nhắc học) |
+| 21 | Chỉ nghe chạy nền | Chế độ chỉ nghe phát bằng một trình phát âm thanh thật (giọng qua mạng, khoảng lặng là file âm thanh im lặng) nên vẫn chạy khi tắt màn hình hoặc mở app khác. Nút trên thanh thông báo / màn hình khóa: phát, tạm dừng, câu trước, câu sau, dừng. Nếu giọng mạng không phát được thì tự chuyển về giọng máy (chỉ chạy khi mở màn hình) | Có |
 | 17 | Bài chủ đề mở rộng (HSK 2–3) | 24 bài: gọi điện thoại, ngân hàng, thuê nhà, công ty, quán cà phê, mua hàng online, tàu hỏa, cắt tóc, xem phim, đến nhà bạn, thể thao, Tết, gọi đồ ăn, lớp học tiếng Trung, bưu điện, sửa đồ, tham quan, hẹn hò, siêu thị, hiệu thuốc, tàu điện ngầm, đám cưới, karaoke, làm SIM. Mỗi bài 8–10 câu, 2–3 mẫu ngữ pháp, hội thoại, quiz | Có (24 bài) |
 | 18 | Nghe đoạn dài | 24 bài (12 bài một người nói, 12 bài hội thoại hai người). Nghe cả đoạn (hai giọng khác nhau), chỉnh tốc độ, bấm từng từ xem nghĩa Việt/Anh, dịch từng câu hoặc cả đoạn | Có (24 bài) |
 | 19 | Nguồn giọng đọc | Tự động / giọng máy / giọng qua mạng (khi máy không phát được tiếng) | Có |

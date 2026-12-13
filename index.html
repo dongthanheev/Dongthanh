@@ -6,6 +6,10 @@
 <title>Nói tiếng Trung</title>
 <meta name="claude:search" content="A mobile app for beginners learning spoken Mandarin Chinese through everyday phrases with Vietnamese and English subtitles. Learners listen to each phrase at normal or slow speed, shadow and check pronunciation, study grammar patterns, role-play dialogues, take listening quizzes and review with spaced repetition. Red and white phrasebook look with tone-coloured pinyin, similar to a phrasebook or Duolingo-style app.">
 <meta name="theme-color" content="#c8261f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -177,6 +181,12 @@ label.ab{cursor:pointer}
 .lmsp div{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .lm .tg{background:#ffffff22;color:#fff;border-color:#ffffff55}
 .lm .tg.on{background:#fff;color:var(--red);border-color:#fff}
+.lmctl{display:flex;gap:18px;align-items:center;justify-content:center;margin:6px 0}
+.lmc{width:54px;height:54px;border-radius:50%;border:1px solid #ffffff66;background:#ffffff22;color:#fff;font-size:20px;display:grid;place-items:center;cursor:pointer}
+.lmc.big{width:72px;height:72px;background:#fff;color:var(--red);font-size:24px}
+.lmc svg{width:30px;height:30px}
+.lmhint{font-size:13px;opacity:.85;max-width:420px;margin:0}
+.lmhint:empty{display:none}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(min-width:700px){.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}.lessons .lcard:last-child:nth-child(odd){grid-column:1/-1}}
@@ -3688,17 +3698,84 @@ function vSettings(){
  return `<div class="set">${sw('py','Pinyin','Phiên âm tô màu theo thanh điệu')}${sw('hz','Chữ Hán','Chỉ để tham khảo, không cần viết')}${sw('vi','Phụ đề tiếng Việt','')}${sw('en','Phụ đề tiếng Anh','')}</div>
  <div class="set"><div><span><b>Tốc độ đọc</b></span><span>${[1,.75,.5].map(r=>`<button class="tg ${S.set.rate===r?'on':''}" data-a="rate" data-r="${r}">${r}×</button>`).join(' ')}</span></div><div><span><b>Mục tiêu mỗi ngày</b><br><span class="tip">Số lượt nghe, nói, quiz, ôn tập</span></span><span>${[10,15,25].map(g=>`<button class="tg ${S.set.goal===g?'on':''}" data-a="goal" data-g="${g}">${g}</button>`).join(' ')}</span></div></div>
  <div class="set"><div><span><b>Giọng tiếng Trung</b><br><span class="tip">${zhV?esc(zhV.name):tts?'Giọng đọc của Claude':'Không thấy giọng tiếng Trung trên máy. Hãy cài giọng đọc “Chinese (China)” trong cài đặt Chuyển văn bản thành giọng nói của điện thoại.'}</span></span><button class="btn sm gh" data-a="test">${I.play}Thử</button></div><div><span><b>Nguồn giọng đọc</b><br><span class="tip">Tự động: dùng giọng của máy, lỗi thì chuyển sang giọng qua mạng. Chọn “Mạng” nếu máy không phát tiếng.${synth?` · Máy có ${synth.getVoices().length} giọng`:' · Trình duyệt không có giọng đọc'}${netMode?' · đang dùng giọng mạng':''}</span></span><span>${[['auto','Tự động'],['dev','Máy'],['net','Mạng']].map(([k,l])=>`<button class="tg ${(S.set.src||'auto')===k?'on':''}" data-a="src" data-k="${k}">${l}</button>`).join(' ')}</span></div><div><span><b>Nhận giọng nói</b><br><span class="tip">${dict?'Sẵn sàng. App tự nhận giọng bằng tiếng Trung (普通话).':'Chưa khả dụng ở đây. Dùng nút Nhại để luyện nói theo.'}</span></span></div></div>
+ <div class="set"><div><span><b>Cài app lên màn hình chính</b><br><span class="tip">${standalone()?'Bạn đang mở bản đã cài. Giao diện vẫn mở được khi không có mạng (âm thanh giọng mạng thì cần mạng).':instEv?'Bấm Cài để thêm biểu tượng app ra màn hình chính, mở như một app riêng.':'Trong Chrome trên điện thoại: bấm nút ⋮ (góc trên bên phải) → “Thêm vào màn hình chính” hoặc “Cài đặt ứng dụng”.'}</span></span>${instEv&&!standalone()?'<button class="btn sm" data-a="install">Cài</button>':''}</div><div><span><b>Nghe khi tắt màn hình</b><br><span class="tip">Trong một bài, bấm “Chế độ chỉ nghe”. App phát bằng giọng qua mạng nên vẫn chạy khi bạn tắt màn hình hoặc chuyển sang Facebook, Zalo… Dừng, tạm dừng, chuyển câu ngay trên thanh thông báo hoặc màn hình khóa. Cần có mạng. Nếu máy đang bật Tiết kiệm pin, hãy cho phép Chrome (hoặc app đã cài) chạy nền.</span></span></div></div>
  <div class="set"><div><span><b>Xóa tiến độ</b><br><span class="tip">Xóa lịch ôn, sổ tay và chuỗi ngày học</span></span><button class="btn sm gh" data-a="reset">${resetArm?'Bấm lần nữa để xóa':'Xóa'}</button></div></div>`;
 }
 
-/* listen-only mode */
-async function listenMode(L){
- const tok=++run,ov=document.createElement('div');ov.className='lm';document.body.appendChild(ov);
- const close=()=>{stopAudio();ov.remove()};
+/* ---------- PWA: install + offline shell ---------- */
+let instEv=null;
+const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(view.n==='settings')render()});
+addEventListener('appinstalled',()=>{instEv=null});
+(()=>{let top=true;try{top=window.top===window.self}catch(e){top=false}
+ if(top&&'serviceWorker' in navigator&&window.isSecureContext&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))})();
+
+/* listen-only mode: background player (one real <audio> element + Media Session),
+   so it keeps playing with the screen off or while using another app.
+   Falls back to the speech-synthesis loop (foreground only) if the online voice can't play. */
+const BG={a:null,q:[],i:0,L:null,ov:null,ok:false,err:0,wd:0,pre:null,cur:-1,done:false};
+const SIL={};
+function silence(ms){ms=Math.max(100,Math.round(ms/100)*100);if(SIL[ms])return SIL[ms];
+ const n=Math.round(8000*ms/1000),b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>{for(let i=0;i<s.length;i++)b[o+i]=s.charCodeAt(i)};
+ w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
+ let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return SIL[ms]='data:audio/wav;base64,'+btoa(s)}
+const ttsUrl=(t,lang)=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+(lang.startsWith('zh')?'zh-CN':lang.slice(0,2))+'&q='+encodeURIComponent(t.slice(0,190));
+const LROUNDS=2;
+function bgQueue(L){const q=[],N=L.phrases.length;for(let r=0;r<LROUNDS;r++)L.phrases.forEach((x,p)=>{const n=r*N+p;
+ q.push({k:'zh',x,n,start:1},{k:'gap',x,n,ms:()=>900},{k:'en',x,n},{k:'gap',x,n,ms:()=>600},{k:'zh',x,n},{k:'gap',x,n,ms:()=>n<N*LROUNDS-1?1500+[...x.h].length*350/S.set.lrate:300})});return q}
+function bgMeta(it){const L=BG.L,ms=navigator.mediaSession;if(!ms||!it||BG.cur===it.n)return;BG.cur=it.n;
+ try{const base=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');ms.metadata=new MediaMetadata({title:it.x.h,artist:it.x.vi,album:'Nói tiếng Trung · '+L.title,artwork:[{src:base+'icons/icon-192.png',sizes:'192x192',type:'image/png'},{src:base+'icons/icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
+function bgUI(){const ov=BG.ov;if(!ov)return;const L=BG.L,N=L.phrases.length,it=BG.q[Math.min(BG.i,BG.q.length-1)];
+ const pl=ov.querySelector('#lmp');if(pl)pl.innerHTML=BG.a&&!BG.a.paused?'❚❚':I.play;
+ if(BG.done){ov.querySelector('#lmc').textContent=`Chế độ chỉ nghe · ${L.title}`;ov.querySelector('#lmb').innerHTML=`<p class="vi" style="font-size:22px">Đã nghe xong ${LROUNDS} lượt ${N} câu.</p>`;['.lmsp','.lmctl','.lmhint'].forEach(s=>{const e=ov.querySelector(s);e&&e.remove()});const x2=ov.querySelector('#lmx');x2.textContent='Đóng';return}
+ if(!it||ov.dataset.n==String(it.n))return;ov.dataset.n=it.n;const x=it.x;
+ ov.querySelector('#lmc').textContent=`Chế độ chỉ nghe · ${L.title} · lượt ${Math.floor(it.n/N)+1}/${LROUNDS} · câu ${it.n%N+1}/${N}`;
+ ov.querySelector('#lmb').innerHTML=`<div class="line" style="justify-content:center">${words(x)}</div><p class="vi" style="font-size:20px">${esc(x.en)}</p><p class="en">${esc(x.vi)}</p>`}
+function bgPlay(){const it=BG.q[BG.i];if(!it){bgFinish();return}const a=BG.a;clearTimeout(BG.wd);
+ if(it.start){learn(it.x.id);if(it.n&&it.n%3===0)act()}
+ bgMeta(it);bgUI();
+ if(it.k==='gap'){a.src=silence(it.ms());a.playbackRate=1}
+ else{a.src=ttsUrl(it.k==='zh'?it.x.h:it.x.en,it.k==='zh'?'zh-CN':'en-US');a.playbackRate=it.k==='zh'?S.set.lrate:1;
+  const nx=BG.q.slice(BG.i+1).find(t=>t.k!=='gap');if(nx){try{BG.pre=new Audio();BG.pre.preload='auto';BG.pre.src=ttsUrl(nx.k==='zh'?nx.x.h:nx.x.en,nx.k==='zh'?'zh-CN':'en-US')}catch(e){}}}
+ try{a.preservesPitch=true}catch(e){}
+ const p=a.play();p&&p.catch&&p.catch(e=>{if(e&&e.name==='AbortError')return;bgErr()});
+ const t0=BG.i;BG.wd=setTimeout(()=>{if(BG.i===t0&&BG.a&&!BG.a.paused&&BG.a.currentTime<.05)bgErr()},12000);
+ try{navigator.mediaSession&&(navigator.mediaSession.playbackState='playing')}catch(e){}}
+function bgErr(){const it=BG.q[BG.i];if(!BG.ov)return;
+ if(!BG.ok&&it&&it.k!=='gap'){const L=BG.L;bgStop();listenSpeech(L,'Không phát được giọng qua mạng nên chưa nghe nền được. App dùng giọng của máy, cần để màn hình mở.');return}
+ if(++BG.err>=3){BG.a.pause();bgUI();const h=BG.ov.querySelector('.lmhint');if(h)h.textContent='Mất kết nối mạng. Bấm nút phát để thử lại.';BG.err=0;return}
+ BG.i++;bgPlay()}
+function bgEnded(){clearTimeout(BG.wd);const it=BG.q[BG.i];if(it&&it.k!=='gap'){BG.ok=true;BG.err=0}BG.i++;if(BG.i>=BG.q.length)bgFinish();else bgPlay()}
+function bgFinish(){BG.done=true;clearTimeout(BG.wd);try{BG.a.pause()}catch(e){}try{navigator.mediaSession.playbackState='none'}catch(e){}bgUI()}
+function bgJump(d){const st=BG.q.map((t,j)=>t.start?j:-1).filter(j=>j>=0);let c=st.filter(j=>j<=BG.i).pop()||0;
+ let k=st.indexOf(c)+d;if(d<0&&BG.i-c>2)k=st.indexOf(c);k=Math.max(0,Math.min(st.length-1,k));BG.i=st[k];BG.done=false;bgPlay()}
+function bgToggle(){const a=BG.a;if(!a)return;if(BG.done){BG.i=0;BG.done=false;BG.ov&&delete BG.ov.dataset.n;bgPlay();return}
+ if(a.paused){if(!a.src||a.ended)bgPlay();else{a.play().catch(()=>bgPlay())}try{navigator.mediaSession.playbackState='playing'}catch(e){}}
+ else{a.pause();try{navigator.mediaSession.playbackState='paused'}catch(e){}}bgUI()}
+function bgStop(keepOv){clearTimeout(BG.wd);if(BG.a){BG.a.onended=BG.a.onerror=null;try{BG.a.pause()}catch(e){}BG.a.removeAttribute('src');try{BG.a.load()}catch(e){}}
+ const ms=navigator.mediaSession;if(ms){try{ms.playbackState='none';ms.metadata=null}catch(e){}['play','pause','stop','previoustrack','nexttrack'].forEach(k=>{try{ms.setActionHandler(k,null)}catch(e){}})}
+ if(!keepOv&&BG.ov)BG.ov.remove();BG.ov=null;BG.cur=-1}
+function lmShell(L,bg){const ov=document.createElement('div');ov.className='lm';document.body.appendChild(ov);
  const R0=[.5,.75,1,1.25,1.5,1.75,2];if(!R0.includes(S.set.lrate))S.set.lrate=.75;
- ov.innerHTML=`<div class="cnt" id="lmc"></div><div id="lmb"></div><div class="lmsp"><span>Tốc độ tiếng Trung</span><div>${R0.map(r=>`<button class="tg lmr" data-r="${r}">${r}×</button>`).join('')}</div></div><button class="btn lt" id="lmx">Dừng</button>`;
+ ov.innerHTML=`<div class="cnt" id="lmc"></div><div id="lmb"></div>${bg?`<div class="lmctl"><button class="lmc" id="lmprev" aria-label="Câu trước">⏮</button><button class="lmc big" id="lmp" aria-label="Phát / tạm dừng">❚❚</button><button class="lmc" id="lmnext" aria-label="Câu sau">⏭</button></div>`:''}<div class="lmsp"><span>Tốc độ tiếng Trung</span><div>${R0.map(r=>`<button class="tg lmr" data-r="${r}">${r}×</button>`).join('')}</div></div><p class="lmhint">${bg?'Đang phát nền: bạn có thể tắt màn hình hoặc mở app khác, âm thanh vẫn chạy. Dừng hoặc chuyển câu ngay trên thanh thông báo.':''}</p><button class="btn lt" id="lmx">Dừng</button>`;
  const marks=()=>ov.querySelectorAll('.lmr').forEach(b=>b.classList.toggle('on',+b.dataset.r===S.set.lrate));marks();
- ov.querySelectorAll('.lmr').forEach(b=>b.onclick=()=>{S.set.lrate=+b.dataset.r;save();marks()});
+ ov.querySelectorAll('.lmr').forEach(b=>b.onclick=()=>{S.set.lrate=+b.dataset.r;save();marks();const it=BG.q[BG.i];if(bg&&BG.a&&it&&it.k==='zh')BG.a.playbackRate=S.set.lrate});
+ return ov}
+function listenMode(L){
+ bgStop();stopAudio();
+ if(!BG.a){BG.a=document.createElement('audio');BG.a.preload='auto';BG.a.setAttribute('playsinline','');document.body.appendChild(BG.a)}
+ Object.assign(BG,{q:bgQueue(L),i:0,L,ok:false,err:0,done:false,cur:-1});
+ const ov=BG.ov=lmShell(L,true);
+ ov.querySelector('#lmx').onclick=()=>bgStop();
+ ov.querySelector('#lmp').onclick=bgToggle;ov.querySelector('#lmprev').onclick=()=>bgJump(-1);ov.querySelector('#lmnext').onclick=()=>bgJump(1);
+ BG.a.onended=bgEnded;BG.a.onerror=()=>bgErr();BG.a.onpause=BG.a.onplay=()=>bgUI();
+ const ms=navigator.mediaSession;if(ms){const h={play:bgToggle,pause:bgToggle,stop:()=>bgStop(),previoustrack:()=>bgJump(-1),nexttrack:()=>bgJump(1)};
+  Object.entries(h).forEach(([k,f])=>{try{ms.setActionHandler(k,()=>{if(k==='play'&&!BG.a.paused)return;if(k==='pause'&&BG.a.paused)return;f()})}catch(e){}})}
+ bgPlay();
+}
+async function listenSpeech(L,note){
+ const tok=++run,ov=lmShell(L,false);if(note)ov.querySelector('.lmhint').textContent=note;
+ const close=()=>{stopAudio();ov.remove()};
  ov.querySelector('#lmx').onclick=close;
  let k=0;
  const N=L.phrases.length,ROUNDS=2;
@@ -3772,6 +3849,7 @@ mn.addEventListener('click',e=>{
  case 'reveal':{R.show=true;render();const id=R.q[R.i],tk=++run;(async()=>{await playId(id);if(tk!==run||!R.show||R.q[R.i]!==id)return;await sleep(300);P[id]&&P[id].en&&speak(P[id].en,'en-US',1)})();break}
  case 'grade':{const g=+b.dataset.g,cid=R.q[R.i];grade(S.cards[cid],g);if(g===0)R.q.push(cid);R.i++;R.n++;R.show=false;act();render();if(S.set.rmode==='l'&&R.q[R.i])playId(R.q[R.i]);break}
  case 'test':speak('你好！欢迎学习中文。','zh-CN',S.set.rate);break;
+ case 'install':if(instEv){instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;render()})}break;
  case 'reset':if(!resetArm){resetArm=true;render();setTimeout(()=>{resetArm=false;view.n==='settings'&&render()},4000)}else{resetArm=false;const set=S.set;S=JSON.parse(JSON.stringify(DEF));S.set=set;save();render()}break;
  }
 });
