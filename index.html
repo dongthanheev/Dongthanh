@@ -3718,7 +3718,9 @@ const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matche
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(view.n==='settings')render()});
 addEventListener('appinstalled',()=>{instEv=null});
 (()=>{let top=true;try{top=window.top===window.self}catch(e){top=false}
- if(top&&'serviceWorker' in navigator&&window.isSecureContext&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))})();
+ if(top&&'serviceWorker' in navigator&&window.isSecureContext&&/^https?:/.test(location.protocol))addEventListener('load',()=>{const had=!!navigator.serviceWorker.controller;let rl=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl||BG.ov)return;rl=true;location.reload()});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})})})();
 
 /* listen-only mode: background player (one real <audio> element + Media Session),
    so it keeps playing with the screen off or while using another app.
