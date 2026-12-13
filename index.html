@@ -3720,6 +3720,14 @@ function silence(ms){ms=Math.max(100,Math.round(ms/100)*100);if(SIL[ms])return S
  const n=Math.round(8000*ms/1000),b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>{for(let i=0;i<s.length;i++)b[o+i]=s.charCodeAt(i)};
  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
  let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return SIL[ms]='data:audio/wav;base64,'+btoa(s)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)BG.hid=Date.now()});
+let carUrl=null;
+function carrier(){if(carUrl)return carUrl;const sr=8000,n=sr*30,b=new Uint8Array(44+n*2),v=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.round((Math.random()-.5)*10),true);
+ carUrl=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));return carUrl}
+function carStart(){if(!BG.k){BG.k=new Audio();BG.k.loop=true;BG.k.preload='auto';BG.k.setAttribute('playsinline','')}BG.k.src=carrier();const p=BG.k.play();p&&p.catch&&p.catch(()=>{})}
+function carStop(){const k=BG.k;if(k){try{k.pause();k.removeAttribute('src');k.load()}catch(e){}}}
 const ttsUrl=(t,lang)=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+(lang.startsWith('zh')?'zh-CN':lang.slice(0,2))+'&q='+encodeURIComponent(t.slice(0,190));
 const LROUNDS=2;
 function bgQueue(L){const q=[],N=L.phrases.length;for(let r=0;r<LROUNDS;r++)L.phrases.forEach((x,p)=>{const n=r*N+p;
@@ -3752,14 +3760,14 @@ function bgFinish(){BG.done=true;clearTimeout(BG.wd);try{BG.a.pause()}catch(e){}
 function bgJump(d){const st=BG.q.map((t,j)=>t.start?j:-1).filter(j=>j>=0);let c=st.filter(j=>j<=BG.i).pop()||0;
  let k=st.indexOf(c)+d;if(d<0&&BG.i-c>2)k=st.indexOf(c);k=Math.max(0,Math.min(st.length-1,k));BG.i=st[k];BG.done=false;bgPlay()}
 function bgToggle(){const a=BG.a;if(!a)return;if(BG.done){BG.i=0;BG.done=false;BG.ov&&delete BG.ov.dataset.n;bgPlay();return}
- if(a.paused){if(!a.src||a.ended)bgPlay();else{a.play().catch(()=>bgPlay())}try{navigator.mediaSession.playbackState='playing'}catch(e){}}
- else{a.pause();try{navigator.mediaSession.playbackState='paused'}catch(e){}}bgUI()}
-function bgStop(keepOv){clearTimeout(BG.wd);if(BG.a)BG.a.loop=false;if(BG.a){BG.a.onended=BG.a.onerror=null;try{BG.a.pause()}catch(e){}BG.a.removeAttribute('src');try{BG.a.load()}catch(e){}}
+ if(a.paused){BG.want=true;if(BG.k&&BG.k.paused){const p=BG.k.play();p&&p.catch&&p.catch(()=>{})}if(!a.src||a.ended)bgPlay();else{a.play().catch(()=>bgPlay())}try{navigator.mediaSession.playbackState='playing'}catch(e){}}
+ else{BG.want=false;a.pause();if(BG.k)BG.k.pause();try{navigator.mediaSession.playbackState='paused'}catch(e){}}bgUI()}
+function bgStop(keepOv){clearTimeout(BG.wd);BG.want=false;carStop();if(BG.a)BG.a.loop=false;if(BG.a){BG.a.onended=BG.a.onerror=null;try{BG.a.pause()}catch(e){}BG.a.removeAttribute('src');try{BG.a.load()}catch(e){}}
  const ms=navigator.mediaSession;if(ms){try{ms.playbackState='none';ms.metadata=null}catch(e){}['play','pause','stop','previoustrack','nexttrack'].forEach(k=>{try{ms.setActionHandler(k,null)}catch(e){}})}
  if(!keepOv&&BG.ov)BG.ov.remove();BG.ov=null;BG.cur=-1}
 function lmShell(L,bg){const ov=document.createElement('div');ov.className='lm';document.body.appendChild(ov);
  const R0=[.5,.75,1,1.25,1.5,1.75,2];if(!R0.includes(S.set.lrate))S.set.lrate=.75;
- ov.innerHTML=`<div class="cnt" id="lmc"></div><div id="lmb"></div>${bg?`<div class="lmctl"><button class="lmc" id="lmprev" aria-label="Câu trước">⏮</button><button class="lmc big" id="lmp" aria-label="Phát / tạm dừng">❚❚</button><button class="lmc" id="lmnext" aria-label="Câu sau">⏭</button></div>`:''}<div class="lmsp"><span>Tốc độ tiếng Trung</span><div>${R0.map(r=>`<button class="tg lmr" data-r="${r}">${r}×</button>`).join('')}</div></div><p class="lmhint">${bg?'Đang phát nền: bạn có thể tắt màn hình hoặc mở app khác, âm thanh vẫn chạy. Dừng hoặc chuyển câu ngay trên thanh thông báo.':''}</p><button class="btn lt" id="lmx">Dừng</button>`;
+ ov.innerHTML=`<div class="cnt" id="lmc"></div><div id="lmb"></div>${bg?`<div class="lmctl"><button class="lmc" id="lmprev" aria-label="Câu trước">⏮</button><button class="lmc big" id="lmp" aria-label="Phát / tạm dừng">❚❚</button><button class="lmc" id="lmnext" aria-label="Câu sau">⏭</button></div>`:''}<div class="lmsp"><span>Tốc độ tiếng Trung</span><div>${R0.map(r=>`<button class="tg lmr" data-r="${r}">${r}×</button>`).join('')}</div></div><p class="lmhint">${bg?'Đang phát nền: bạn có thể tắt màn hình hoặc mở app khác, âm thanh vẫn chạy. Nếu app đã dừng khi bạn thoát ra, hãy bấm vào thông báo âm thanh trên thanh trạng thái để phát tiếp.':''}</p><button class="btn lt" id="lmx">Dừng</button>`;
  const marks=()=>ov.querySelectorAll('.lmr').forEach(b=>b.classList.toggle('on',+b.dataset.r===S.set.lrate));marks();
  ov.querySelectorAll('.lmr').forEach(b=>b.onclick=()=>{S.set.lrate=+b.dataset.r;save();marks();const it=BG.q[BG.i];if(bg&&BG.a&&it&&it.k==='zh')BG.a.playbackRate=S.set.lrate});
  return ov}
@@ -3770,14 +3778,16 @@ function listenMode(L){
  const ov=BG.ov=lmShell(L,true);
  ov.querySelector('#lmx').onclick=()=>bgStop();
  ov.querySelector('#lmp').onclick=bgToggle;ov.querySelector('#lmprev').onclick=()=>bgJump(-1);ov.querySelector('#lmnext').onclick=()=>bgJump(1);
- BG.a.onended=bgEnded;BG.a.onerror=()=>bgErr();BG.a.onpause=BG.a.onplay=()=>bgUI();
+ BG.want=true;carStart();
+ BG.a.onended=bgEnded;BG.a.onerror=()=>bgErr();BG.a.onplay=()=>bgUI();
+ BG.a.onpause=()=>{bgUI();if(BG.want&&document.hidden&&!BG.a.ended&&Date.now()-(BG.hid||0)<2500){setTimeout(()=>{if(BG.want&&BG.a.paused){const p=BG.a.play();p&&p.catch&&p.catch(()=>{});if(BG.k&&BG.k.paused){const q=BG.k.play();q&&q.catch&&q.catch(()=>{})}}},300)}};
  const ms=navigator.mediaSession;if(ms){const h={play:bgToggle,pause:bgToggle,stop:()=>bgStop(),previoustrack:()=>bgJump(-1),nexttrack:()=>bgJump(1)};
   Object.entries(h).forEach(([k,f])=>{try{ms.setActionHandler(k,()=>{if(k==='play'&&!BG.a.paused)return;if(k==='pause'&&BG.a.paused)return;f()})}catch(e){}})}
  bgPlay();
 }
-function kaStart(L,close){const a=BG.a;if(!a)return;try{a.onended=a.onerror=a.onpause=a.onplay=null;a.src=silence(1000);a.loop=true;a.playbackRate=1;const p=a.play();p&&p.catch&&p.catch(()=>{})}catch(e){}
+function kaStart(L,close){const a=BG.a;if(!a)return;try{a.onended=a.onerror=a.onpause=a.onplay=null;a.pause();BG.want=true;carStart()}catch(e){}
  const ms=navigator.mediaSession;if(ms){try{ms.metadata=new MediaMetadata({title:'Chế độ chỉ nghe',artist:L.title,album:'Nói tiếng Trung'});ms.playbackState='playing';['pause','stop'].forEach(k=>ms.setActionHandler(k,close))}catch(e){}}}
-function kaStop(){const a=BG.a;if(a){try{a.loop=false;a.pause();a.removeAttribute('src');a.load()}catch(e){}}const ms=navigator.mediaSession;if(ms){try{ms.playbackState='none';ms.metadata=null;['pause','stop'].forEach(k=>ms.setActionHandler(k,null))}catch(e){}}}
+function kaStop(){BG.want=false;carStop();const ms=navigator.mediaSession;if(ms){try{ms.playbackState='none';ms.metadata=null;['pause','stop'].forEach(k=>ms.setActionHandler(k,null))}catch(e){}}}
 async function listenSpeech(L,note){
  const tok=++run,ov=lmShell(L,false);if(note)ov.querySelector('.lmhint').textContent=note;
  const close=()=>{stopAudio();kaStop();ov.remove()};kaStart(L,close);
