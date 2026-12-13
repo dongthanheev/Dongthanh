@@ -6,6 +6,7 @@
 <title>Nói tiếng Trung</title>
 <meta name="claude:search" content="A mobile app for beginners learning spoken Mandarin Chinese through everyday phrases with Vietnamese and English subtitles. Learners listen to each phrase at normal or slow speed, shadow and check pronunciation, study grammar patterns, role-play dialogues, take listening quizzes and review with spaced repetition. Red and white phrasebook look with tone-coloured pinyin, similar to a phrasebook or Duolingo-style app.">
 <meta name="theme-color" content="#c8261f">
+<meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -3738,11 +3739,12 @@ function bgPlay(){const it=BG.q[BG.i];if(!it){bgFinish();return}const a=BG.a;cle
  else{a.src=ttsUrl(it.k==='zh'?it.x.h:it.x.en,it.k==='zh'?'zh-CN':'en-US');a.playbackRate=it.k==='zh'?S.set.lrate:1;
   const nx=BG.q.slice(BG.i+1).find(t=>t.k!=='gap');if(nx){try{BG.pre=new Audio();BG.pre.preload='auto';BG.pre.src=ttsUrl(nx.k==='zh'?nx.x.h:nx.x.en,nx.k==='zh'?'zh-CN':'en-US')}catch(e){}}}
  try{a.preservesPitch=true}catch(e){}
- const p=a.play();p&&p.catch&&p.catch(e=>{if(e&&e.name==='AbortError')return;bgErr()});
+ const p=a.play();p&&p.catch&&p.catch(e=>{if(e&&e.name==='AbortError')return;bgErr('không bật được âm thanh: '+(e&&e.name||'?'))});
  const t0=BG.i;BG.wd=setTimeout(()=>{if(BG.i===t0&&BG.a&&!BG.a.paused&&BG.a.currentTime<.05)bgErr()},12000);
  try{navigator.mediaSession&&(navigator.mediaSession.playbackState='playing')}catch(e){}}
-function bgErr(){const it=BG.q[BG.i];if(!BG.ov)return;
- if(!BG.ok&&it&&it.k!=='gap'){const L=BG.L;bgStop();listenSpeech(L,'Không phát được giọng qua mạng nên chưa nghe nền được. App dùng giọng của máy, cần để màn hình mở.');return}
+function bgErr(why){const it=BG.q[BG.i];if(!BG.ov)return;
+ if(!why&&BG.a&&BG.a.error)why='lỗi tải âm thanh, mã '+BG.a.error.code;BG.why=why||BG.why;
+ if(!BG.ok&&it&&it.k!=='gap'){const L=BG.L;bgStop();listenSpeech(L,'Không phát được giọng qua mạng'+(BG.why?' ('+BG.why+')':'')+'. App dùng giọng của máy và giữ phát nền bằng âm thanh im lặng. Nếu tắt màn hình mà tiếng dừng, hãy để màn hình sáng.');return}
  if(++BG.err>=3){BG.a.pause();bgUI();const h=BG.ov.querySelector('.lmhint');if(h)h.textContent='Mất kết nối mạng. Bấm nút phát để thử lại.';BG.err=0;return}
  BG.i++;bgPlay()}
 function bgEnded(){clearTimeout(BG.wd);const it=BG.q[BG.i];if(it&&it.k!=='gap'){BG.ok=true;BG.err=0}BG.i++;if(BG.i>=BG.q.length)bgFinish();else bgPlay()}
@@ -3752,7 +3754,7 @@ function bgJump(d){const st=BG.q.map((t,j)=>t.start?j:-1).filter(j=>j>=0);let c=
 function bgToggle(){const a=BG.a;if(!a)return;if(BG.done){BG.i=0;BG.done=false;BG.ov&&delete BG.ov.dataset.n;bgPlay();return}
  if(a.paused){if(!a.src||a.ended)bgPlay();else{a.play().catch(()=>bgPlay())}try{navigator.mediaSession.playbackState='playing'}catch(e){}}
  else{a.pause();try{navigator.mediaSession.playbackState='paused'}catch(e){}}bgUI()}
-function bgStop(keepOv){clearTimeout(BG.wd);if(BG.a){BG.a.onended=BG.a.onerror=null;try{BG.a.pause()}catch(e){}BG.a.removeAttribute('src');try{BG.a.load()}catch(e){}}
+function bgStop(keepOv){clearTimeout(BG.wd);if(BG.a)BG.a.loop=false;if(BG.a){BG.a.onended=BG.a.onerror=null;try{BG.a.pause()}catch(e){}BG.a.removeAttribute('src');try{BG.a.load()}catch(e){}}
  const ms=navigator.mediaSession;if(ms){try{ms.playbackState='none';ms.metadata=null}catch(e){}['play','pause','stop','previoustrack','nexttrack'].forEach(k=>{try{ms.setActionHandler(k,null)}catch(e){}})}
  if(!keepOv&&BG.ov)BG.ov.remove();BG.ov=null;BG.cur=-1}
 function lmShell(L,bg){const ov=document.createElement('div');ov.className='lm';document.body.appendChild(ov);
@@ -3773,9 +3775,12 @@ function listenMode(L){
   Object.entries(h).forEach(([k,f])=>{try{ms.setActionHandler(k,()=>{if(k==='play'&&!BG.a.paused)return;if(k==='pause'&&BG.a.paused)return;f()})}catch(e){}})}
  bgPlay();
 }
+function kaStart(L,close){const a=BG.a;if(!a)return;try{a.onended=a.onerror=a.onpause=a.onplay=null;a.src=silence(1000);a.loop=true;a.playbackRate=1;const p=a.play();p&&p.catch&&p.catch(()=>{})}catch(e){}
+ const ms=navigator.mediaSession;if(ms){try{ms.metadata=new MediaMetadata({title:'Chế độ chỉ nghe',artist:L.title,album:'Nói tiếng Trung'});ms.playbackState='playing';['pause','stop'].forEach(k=>ms.setActionHandler(k,close))}catch(e){}}}
+function kaStop(){const a=BG.a;if(a){try{a.loop=false;a.pause();a.removeAttribute('src');a.load()}catch(e){}}const ms=navigator.mediaSession;if(ms){try{ms.playbackState='none';ms.metadata=null;['pause','stop'].forEach(k=>ms.setActionHandler(k,null))}catch(e){}}}
 async function listenSpeech(L,note){
  const tok=++run,ov=lmShell(L,false);if(note)ov.querySelector('.lmhint').textContent=note;
- const close=()=>{stopAudio();ov.remove()};
+ const close=()=>{stopAudio();kaStop();ov.remove()};kaStart(L,close);
  ov.querySelector('#lmx').onclick=close;
  let k=0;
  const N=L.phrases.length,ROUNDS=2;
@@ -3789,6 +3794,7 @@ async function listenSpeech(L,note){
   await speak(x.h,'zh-CN',S.set.lrate);if(tok!==run)break;
   k++;if(k%3===0)act();if(k<N*ROUNDS)await sleep(1500+[...x.h].length*350/S.set.lrate);
  }
+ if(tok===run)kaStop();
  if(tok===run&&k>=N*ROUNDS){ov.querySelector('#lmc').textContent=`Chế độ chỉ nghe · ${L.title}`;ov.querySelector('#lmb').innerHTML=`<p class="vi" style="font-size:22px">Đã nghe xong ${ROUNDS} lượt ${N} câu.</p>`;const sp=ov.querySelector('.lmsp');if(sp)sp.remove();const x2=ov.querySelector('#lmx');x2.textContent='Đóng';x2.onclick=()=>ov.remove();return}
  ov.remove();
 }
