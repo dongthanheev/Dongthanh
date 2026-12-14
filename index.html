@@ -3688,7 +3688,7 @@ function miss(id,forgot){learn(id);const c=S.cards[id];if(forgot){c.lp=(c.lp||0)
 function startReview(g){RG=g;R={q:shuffle(groups()[g].slice()),i:0,show:false,n:0,g};if(view.n!=='review')go({n:'review'});else{render();mn.scrollTop=0}if(S.set.rmode==='l'&&R.q[0])playId(R.q[0])}
 function vReview(){
  if(!R){const G=groups(),ids=G[RG];
-  return `<div class="seg">${Object.keys(GN).map(k=>`<button class="${RG===k?'on':''}" data-a="rg" data-g="${k}">${GN[k]} (${G[k].length})</button>`).join('')}</div><p class="tip">${GD[RG]}</p>${ids.length?`<div class="row" style="margin:0 0 14px"><button class="btn" data-a="rstart" data-g="${RG}">${I.rep}Ôn ngay ${ids.length} câu</button></div>${toggles()}${ids.map(id=>card(P[id],tagOf(id))).join('')}`:`<div class="empty"><b>${{due:'Không có câu nào đến hạn',hard:'Chưa có câu khó',forgot:'Không có câu nào bị quên',all:'Chưa có câu nào'}[RG]}</b>${G.all.length?'Bấm "Tất cả" để ôn trước hạn bất cứ lúc nào.':'Mở một bài học và nghe các câu, chúng sẽ tự vào đây.'}</div>`}`;
+  return `<div class="seg">${Object.keys(GN).map(k=>`<button class="${RG===k?'on':''}" data-a="rg" data-g="${k}">${GN[k]} (${G[k].length})</button>`).join('')}</div><p class="tip">${GD[RG]}</p>${ids.length?`<div class="row" style="margin:0 0 14px"><button class="btn" data-a="rstart" data-g="${RG}">${I.rep}Ôn ngay ${ids.length} câu</button><button class="btn gh" data-a="rlisten" data-g="${RG}">${I.head}Chỉ nghe ${ids.length} câu</button></div>${toggles()}${ids.map(id=>card(P[id],tagOf(id))).join('')}`:`<div class="empty"><b>${{due:'Không có câu nào đến hạn',hard:'Chưa có câu khó',forgot:'Không có câu nào bị quên',all:'Chưa có câu nào'}[RG]}</b>${G.all.length?'Bấm "Tất cả" để ôn trước hạn bất cứ lúc nào.':'Mở một bài học và nghe các câu, chúng sẽ tự vào đây.'}</div>`}`;
  }
  const mode=S.set.rmode,mt=`<div class="tools"><button class="tg" data-a="rback">‹ Danh sách</button><span class="sp"></span><span class="tip">Đang ôn: ${GN[R.g]}</span></div><div class="seg"><button class="${mode==='l'?'on':''}" data-a="rmode" data-m="l">Nghe → hiểu</button><button class="${mode==='s'?'on':''}" data-a="rmode" data-m="s">Việt → nói</button></div>`;
  if(R.i>=R.q.length){
@@ -3864,6 +3864,7 @@ mn.addEventListener('click',e=>{
  case 'qpick':{const q=Q.qs[Q.i],k=+b.dataset.k,ok=q.opts[k]===q.x;Q.done={k,ok};if(ok)Q.ok++;learn(q.x.id);if(!ok)miss(q.x.id,true);act();render();break}
  case 'mark':{learn(id);const c=S.cards[id];if(isHard(c)){c.hd=0;c.lp=0;c.last=2}else{c.hd=Math.max(2,(c.hd||0)+1);c.last=1}save();const y=mn.scrollTop;render();mn.scrollTop=y;break}
  case 'rg':RG=b.dataset.g;render();mn.scrollTop=0;break;
+ case 'rlisten':{const ids=groups()[b.dataset.g]||[];if(ids.length)listenMode({id:'rv-'+b.dataset.g,title:'Ôn tập · '+GN[b.dataset.g],phrases:ids.map(i=>P[i])});break}
  case 'rstart':stopAudio();startReview(b.dataset.g);break;
  case 'rgo':RG=b.dataset.g;R=null;go({n:'review'});break;
  case 'rback':stopAudio();R=null;render();mn.scrollTop=0;break;
