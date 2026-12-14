@@ -4,7 +4,7 @@
    Pre-recorded clips (audio/*.ogg, content-named, never change) are cache-first in 'ntt-aud'.
    Online-voice clips (translate_tts) are served from the 'ntt-tts' cache when the page pre-downloaded them. */
 const TT='ntt-tts',AU='ntt-aud';
-const C='ntt-v11';
+const C='ntt-v12';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==TT&&k!==AU).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
