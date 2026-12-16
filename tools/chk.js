@@ -1,0 +1,10 @@
+const fs=require("fs");const dir=process.argv[2];
+const idx=fs.readFileSync("/home/user/dongthanh/index.html","utf8");
+const m=idx.match(/const GL=Object\.fromEntries\(`([\s\S]*?)`/);const GL={};m[1].split(/;(?! )/).forEach(e=>{GL[e.split('=')[0]]=1});
+(idx.match(/GL2=`([\s\S]*?)`/g)||[]).forEach(b=>b.slice(5,-1).split(/;(?! )/).forEach(e=>{GL[e.split('=')[0]]=1}));
+if(fs.existsSync(dir+"/gl.txt"))fs.readFileSync(dir+"/gl.txt","utf8").trim().split(/;(?! )/).forEach(e=>{const[k,v]=e.split('=');if(!v||!v.includes('|'))console.log('BADGL',e);GL[k]=1});
+const L=eval("["+fs.readFileSync(dir+"/les.js","utf8")+"]");const R=eval("["+fs.readFileSync(dir+"/reads.js","utf8")+"]");
+const ids=new Set();const bad=[];const chk=s=>s.split(" ").filter(Boolean).forEach(t=>{const k=t.indexOf(":");if(k<0){if(!/^[，。？！、：；]$/.test(t))bad.push('NOPY '+t);return}const h=t.slice(0,k),p=t.slice(k+1).split("+");if([...h].length!==p.length)bad.push(t)});
+L.forEach(l=>{if(idx.includes("{id:'"+l.id+"'"))bad.push('DUPID '+l.id);l.phrases.forEach(x=>chk(x.s));l.grammar.forEach(g=>g.ex.forEach(x=>chk(x.s)));l.dialog.forEach(x=>{chk(x.s);if(!l.roles[x.r])bad.push('ROLE')})});
+const miss=new Set();R.forEach(r=>{if(idx.includes("{id:'"+r.id+"'"))bad.push('DUPID '+r.id);r.lines.forEach(x=>{chk(x.s);if(r.k==='dia'&&!r.roles[x.r])bad.push('ROLE '+r.id);x.s.split(" ").forEach(t=>{const k=t.indexOf(":");if(k>0&&!GL[t.slice(0,k)])miss.add(t)})})});
+console.log(L.length,'lessons',R.length,'reads');console.log('bad',bad);console.log('missing',[...miss].join(' '));

@@ -1,0 +1,137 @@
+@h201a|mono|Kế hoạch du lịch|A travel plan|旅游
+我 觉得 九月 去 北京 旅游 最 好 。 ‖ Tôi thấy tháng Chín đi du lịch Bắc Kinh là tốt nhất. ‖ I think September is the best time to travel to Beijing.
+天气 不 冷 也 不 热 ， 很 舒服 。 ‖ Trời không lạnh cũng không nóng, rất dễ chịu. ‖ The weather is neither cold nor hot, and very comfortable.
+我 想 和 朋友 一起 去 ， 因为 一个人 玩 没 意思 。 ‖ Tôi muốn đi cùng bạn, vì đi một mình chẳng thú vị. ‖ I want to go with friends, because traveling alone is no fun.
+我们 还 要 去 看 新 的 运动 场 。 ‖ Chúng tôi còn muốn đi xem sân vận động mới. ‖ We also want to see the new sports stadium.
+@h201b|dia|Rủ đi đá bóng|Inviting a friend to play football|足球|A=Minh;B=Hùng
+A: 你 觉得 明天 天气 怎么样 ？ ‖ Bạn thấy ngày mai thời tiết thế nào? ‖ What do you think the weather will be like tomorrow?
+B: 很 好 ， 我们 一起 去 踢足球 ， 好 吗 ？ ‖ Rất tốt, chúng ta cùng đi đá bóng nhé? ‖ Very good. Shall we go play football together?
+A: 好 啊 ， 我 最 喜欢 运动 。 ‖ Được chứ, tôi thích vận động nhất. ‖ Sure, I like sports the most.
+B: 为什么 你 也 喜欢 ？ 因为 它 很 有 意思 ！ ‖ Tại sao bạn cũng thích? Vì nó rất thú vị! ‖ Why do you like it too? Because it is fun!
+@h202a|mono|Buổi sáng của tôi|My morning|早起
+我 每天 早上 六 点 起床 。 ‖ Mỗi ngày tôi dậy lúc sáu giờ sáng. ‖ I get up at six every morning.
+起床 以后 ， 我 先 去 跑步 ， 然后 吃 早饭 。 ‖ Dậy xong, tôi chạy bộ trước, rồi ăn sáng. ‖ After getting up, I run first and then have breakfast.
+我 身体 很 好 ， 不 生病 ， 也 不 吃 药 。 ‖ Sức khỏe tôi rất tốt, không bị bệnh, cũng không uống thuốc. ‖ I am healthy, I do not get sick or take medicine.
+@h202b|dia|Sức khỏe của ông|Grandpa's health|身体|A=Cháu;B=Ông
+A: 爷爷 ， 您 出院 了 ， 要 多 休息 。 ‖ Ông ơi, ông xuất viện rồi, phải nghỉ ngơi nhiều. ‖ Grandpa, you are out of the hospital, so you must rest more.
+B: 我 知道 ， 可是 我 想 每天 走路 。 ‖ Ông biết, nhưng ông muốn mỗi ngày đi bộ. ‖ I know, but I want to walk every day.
+A: 好 ， 可是 不要 走 太 久 。 ‖ Được ạ, nhưng đừng đi quá lâu. ‖ Okay, but do not walk for too long.
+B: 好 ， 我 听 你 的 。 ‖ Được, ông nghe cháu. ‖ Fine, I will listen to you.
+@h203a|mono|Tìm đúng cái của mình|Finding my own|找东西
+左边 那 个 红色 的 是 我 的 。 ‖ Cái màu đỏ bên trái là của tôi. ‖ The red one on the left is mine.
+我 的 手表 在 房间 里 ， 旁边 是 报纸 和 牛奶 。 ‖ Đồng hồ của tôi ở trong phòng, bên cạnh là báo và sữa. ‖ My watch is in the room, next to the newspaper and milk.
+丈夫 送 我 一 个 粉色 的 杯子 ， 我 真 喜欢 。 ‖ Chồng tặng tôi một cái cốc màu hồng, tôi thật sự rất thích. ‖ My husband gave me a pink cup, and I really like it.
+@h203b|dia|Cái nào là của bạn?|Which one is yours?|颜色|A=Lan;B=Hoa
+A: 请问 ， 哪 个 手表 是 你 的 ？ ‖ Xin hỏi, cái đồng hồ nào là của bạn? ‖ Excuse me, which watch is yours?
+B: 右边 那 个 蓝色 的 是 我 的 。 ‖ Cái màu xanh bên phải là của tôi. ‖ The blue one on the right is mine.
+A: 这 个 粉色 的 呢 ？ ‖ Còn cái màu hồng này? ‖ And this pink one?
+B: 那 是 我 姐姐 的 ， 真 漂亮 吧 ？ ‖ Đó là của chị tôi, đẹp thật phải không? ‖ That is my sister's. Pretty, isn't it?
+@h204a|mono|Thiệp sinh nhật|A birthday card|生日
+今天 是 你 的 生日 ， 祝 你 生日 快乐 ！ ‖ Hôm nay là sinh nhật bạn, chúc bạn sinh nhật vui vẻ! ‖ Today is your birthday. Happy birthday!
+我 晚上 给 你 打 电话 ， 你 接 吗 ？ ‖ Tối nay tôi gọi cho bạn, bạn nghe máy chứ? ‖ I will call you tonight. Will you pick up?
+你 已经 二十 五 岁 了 ， 非常 高兴 认识 你 。 ‖ Bạn đã hai mươi lăm tuổi rồi, rất vui vì quen bạn. ‖ You are already twenty-five. I am very glad to know you.
+@h204b|dia|Công việc do bạn giới thiệu|A job through a friend|介绍|A=Nam;B=Lan
+A: 这 个 工作 是 谁 帮 你 介绍 的 ？ ‖ Công việc này là ai giúp bạn giới thiệu? ‖ Who helped introduce this job to you?
+B: 是 我 朋友 ， 他 已经 做 了 两 年 了 。 ‖ Là bạn tôi, anh ấy đã làm hai năm rồi. ‖ My friend, he has worked there for two years.
+A: 什么 时候 开始 工作 ？ ‖ Khi nào bắt đầu làm việc? ‖ When do you start?
+B: 下 个 月 ， 我 非常 高兴 。 ‖ Tháng sau, tôi rất vui. ‖ Next month. I am very happy.
+@h205a|mono|Chuẩn bị đi thi|Getting ready for the exam|考试
+明天 有 考试 ， 我 要 准备 一下 。 ‖ Ngày mai có thi, tôi phải chuẩn bị một chút. ‖ There is an exam tomorrow, so I need to prepare.
+外面 很 吵 ， 我 就 在 家 喝 咖啡 看 书 。 ‖ Bên ngoài ồn ào, tôi ở nhà uống cà phê đọc sách. ‖ It is noisy outside, so I will stay home with coffee and a book.
+考 得 不错 的 话 ， 我 就 去 吃 鱼 。 ‖ Nếu thi tốt, tôi sẽ đi ăn cá. ‖ If I do well, I will go and eat fish.
+@h205b|dia|Mua chiếc áo này đi|Let's buy this one|买衣服|A=Mai;B=Chị bán hàng
+A: 这 件 衣服 可以 试 一下 吗 ？ ‖ Cái áo này mặc thử được không? ‖ Can I try this on?
+B: 可以 ， 你 觉得 怎么样 ？ ‖ Được ạ, bạn thấy thế nào? ‖ Yes. How do you like it?
+A: 还 不错 ， 就 买 这 件 吧 。 ‖ Cũng không tệ, mua cái này đi. ‖ Not bad. Let us buy this one.
+B: 好 的 ， 谢谢 你 。 ‖ Vâng, cảm ơn bạn. ‖ Okay, thank you.
+@h206a|mono|Món mì thịt cừu|Lamb noodles|吃面
+我 最 喜欢 吃 羊肉 面条 ， 因为 很 好吃 。 ‖ Tôi thích nhất ăn mì thịt cừu, vì rất ngon. ‖ I like lamb noodles best because they are delicious.
+所以 我 经常 去 那 家 店 。 ‖ Vì thế tôi thường đến quán đó. ‖ So I often go to that shop.
+我 也 经常 游泳 ， 打篮球 ， 现在 六十 公斤 。 ‖ Tôi cũng thường bơi lội, chơi bóng rổ, bây giờ nặng sáu mươi cân. ‖ I also swim and play basketball often, and I now weigh sixty kilos.
+@h206b|dia|Sao bạn không ăn nữa?|Why aren't you eating?|不吃了|A=Mẹ;B=Con
+A: 你 怎么 不 吃 了 ？ ‖ Sao con không ăn nữa? ‖ Why are you not eating anymore?
+B: 我 吃 饱 了 ， 面条 很 好吃 。 ‖ Con no rồi, mì rất ngon. ‖ I am full. The noodles were delicious.
+A: 那 你 想 喝 水 吗 ？ ‖ Vậy con muốn uống nước không? ‖ Do you want some water?
+B: 想 ， 谢谢 妈妈 。 ‖ Có ạ, cảm ơn mẹ. ‖ Yes, thanks Mom.
+@h207a|mono|Từ nhà đến công ty|From home to the office|上班
+我 家 离 公司 很 远 。 ‖ Nhà tôi cách công ty rất xa. ‖ My home is far from the company.
+我 坐 公共汽车 去 上班 ， 要 一 个 小时 。 ‖ Tôi đi xe buýt đi làm, mất một tiếng. ‖ I take the bus to work and it takes an hour.
+路 上 车 很 多 ， 所以 很 慢 。 ‖ Trên đường nhiều xe, nên rất chậm. ‖ There are many cars on the road, so it is slow.
+走路 去 机场 也 很 远 。 ‖ Đi bộ đến sân bay cũng rất xa. ‖ Walking to the airport is also far.
+@h207b|dia|Hỏi đường đến sân bay|Asking the way to the airport|问路|A=Khách;B=Người đi đường
+A: 请问 ， 机场 离 这儿 远 吗 ？ ‖ Xin hỏi, sân bay cách đây có xa không? ‖ Excuse me, is the airport far from here?
+B: 不 太 远 ， 坐 公共汽车 要 二十 分钟 。 ‖ Không xa lắm, đi xe buýt mất hai mươi phút. ‖ Not too far, twenty minutes by bus.
+A: 我 想 走 过 去 。 ‖ Tôi muốn đi bộ qua đó. ‖ I want to walk there.
+B: 走 过 去 很 慢 ， 你 还是 坐 车 吧 。 ‖ Đi bộ qua đó rất chậm, bạn nên đi xe thì hơn. ‖ Walking is slow. You had better take a bus.
+@h208a|mono|Để tôi nghĩ đã|Let me think|想想
+让 我 想想 再 告诉 你 。 ‖ Để tôi nghĩ đã rồi sẽ nói với bạn. ‖ Let me think and then I will tell you.
+这 件 事情 很 白 也 很 黑 ， 我 不 知道 怎么 说 。 ‖ Chuyện này không rõ trắng đen, tôi không biết nói thế nào. ‖ This matter is unclear, and I do not know what to say.
+服务员 说 这 个 太 贵 了 ， 我 再 等 等 。 ‖ Nhân viên nói cái này đắt quá, tôi đợi thêm chút nữa. ‖ The waiter said this is too expensive, so I will wait a bit.
+@h208b|dia|Tìm một cuốn sách|Looking for a book|找书|A=Lan;B=Nam
+A: 你 在 找 什么 ？ ‖ Bạn đang tìm gì? ‖ What are you looking for?
+B: 我 在 找 我 的 书 ， 你 看见 了 吗 ？ ‖ Tôi đang tìm sách của tôi, bạn thấy không? ‖ I am looking for my book. Have you seen it?
+A: 让 我 想想 ， 好像 在 桌子 上 。 ‖ Để tôi nghĩ xem, hình như trên bàn. ‖ Let me think. I think it is on the table.
+B: 啊 ， 找 到 了 ！ 谢谢 你 。 ‖ A, tìm thấy rồi! Cảm ơn bạn. ‖ Ah, found it! Thank you.
+@h209a|mono|Bài thi hôm nay|Today's test|试题
+今天 的 题 太 多 ， 我 没 做 完 。 ‖ Đề hôm nay nhiều quá, tôi làm không hết. ‖ There were too many questions today and I did not finish.
+第一 个 问题 我 懂 ， 可是 有 一 个 错 了 。 ‖ Câu hỏi thứ nhất tôi hiểu, nhưng có một câu sai. ‖ I understood the first question, but I got one wrong.
+我 希望 下 次 能 做 得 好 一点儿 。 ‖ Tôi hy vọng lần sau làm tốt hơn một chút. ‖ I hope to do better next time.
+@h209b|dia|Chào mừng đến công ty mới|Welcome to the company|上班|A=Giám đốc;B=Tuấn
+A: 欢迎 你 ！ 你 从 哪儿 来 ？ ‖ Chào mừng bạn! Bạn đến từ đâu? ‖ Welcome! Where are you from?
+B: 我 从 上海 来 ， 今天 第一 天 上班 。 ‖ Tôi đến từ Thượng Hải, hôm nay là ngày đầu đi làm. ‖ I am from Shanghai. Today is my first day at work.
+A: 有 问题 就 问 我 。 ‖ Có vấn đề cứ hỏi tôi. ‖ Ask me if you have any questions.
+B: 好 ， 我 希望 能 做 好 。 ‖ Vâng, tôi hy vọng làm tốt. ‖ Okay, I hope to do well.
+@h210a|mono|Điện thoại ở đâu?|Where is the phone?|手机
+别 找 了 ， 手机 在 桌子 上 呢 。 ‖ Đừng tìm nữa, điện thoại ở trên bàn kìa. ‖ Stop looking, the phone is on the table.
+我 哥哥 正在 洗 西瓜 ， 他 还 要 做 鸡蛋 。 ‖ Anh tôi đang rửa dưa hấu, anh ấy còn phải làm trứng. ‖ My brother is washing a watermelon and he is going to make eggs.
+今天 没有 课 ， 谢谢 你 帮助 我 。 ‖ Hôm nay không có tiết, cảm ơn bạn đã giúp tôi. ‖ There is no class today. Thank you for helping me.
+@h210b|dia|Tìm điện thoại|Looking for the phone|找手机|A=Mẹ;B=Con trai
+A: 别 找 了 ， 你 的 手机 在 这儿 。 ‖ Đừng tìm nữa, điện thoại của con ở đây. ‖ Stop looking, your phone is right here.
+B: 啊 ， 谢谢 妈妈 ！ 你 在 做 什么 ？ ‖ A, cảm ơn mẹ! Mẹ đang làm gì? ‖ Ah, thanks Mom! What are you doing?
+A: 我 正在 洗 西瓜 ， 你 要 吃 吗 ？ ‖ Mẹ đang rửa dưa hấu, con ăn không? ‖ I am washing a watermelon. Do you want some?
+B: 要 ， 我 想 吃 。 ‖ Có, con muốn ăn. ‖ Yes, I do.
+@h211a|mono|Anh trai tôi|My older brother|哥哥
+我 哥哥 比 我 大 三 岁 。 ‖ Anh trai tôi lớn hơn tôi ba tuổi. ‖ My brother is three years older than me.
+他 说话 很 好听 ， 也 喜欢 唱歌 。 ‖ Anh ấy nói chuyện rất dễ nghe, cũng thích hát. ‖ He speaks nicely and likes to sing.
+去年 他 买 了 一 件 便宜 的 衣服 ， 可能 比 我 的 好看 。 ‖ Năm ngoái anh ấy mua một cái áo rẻ, có lẽ đẹp hơn cái của tôi. ‖ Last year he bought a cheap shirt, which may look better than mine.
+@h211b|dia|Hai người con|Two kids|孩子|A=Chị Lý;B=Chị Vương
+A: 你 家 的 男 孩子 多 大 了 ？ ‖ Cậu con trai nhà chị bao nhiêu tuổi rồi? ‖ How old is your son?
+B: 他 比 他 姐姐 小 两 岁 ， 今年 八 岁 。 ‖ Nó nhỏ hơn chị nó hai tuổi, năm nay tám tuổi. ‖ He is two years younger than his sister, eight this year.
+A: 女 孩子 呢 ？ ‖ Còn bé gái? ‖ And the girl?
+B: 她 十 岁 ， 很 喜欢 唱歌 。 ‖ Con bé mười tuổi, rất thích hát. ‖ She is ten and loves singing.
+@h212a|mono|Trời lạnh rồi|It's getting cold|穿衣
+今天 下雪 了 ， 外面 零下 五 度 。 ‖ Hôm nay có tuyết, bên ngoài âm năm độ. ‖ It is snowing today, five degrees below zero outside.
+我 弟弟 穿 得 太 少 了 ， 他 的 妻子 说 他 。 ‖ Em trai tôi mặc quá ít, vợ nó nhắc nó. ‖ My younger brother is dressed too lightly, and his wife told him so.
+他 进 房间 ， 穿 上 一 件 衣服 。 ‖ Nó vào phòng, mặc thêm một cái áo. ‖ He went into the room and put on a coat.
+@h212b|dia|Nhà tôi gần đây|My home is close|近|A=Nam;B=Lan
+A: 你 穿 得 太 少 了 ， 不 冷 吗 ？ ‖ Bạn mặc ít quá, không lạnh à? ‖ You are wearing too little. Are you not cold?
+B: 不 冷 ， 我 家 很 近 。 ‖ Không lạnh, nhà tôi rất gần. ‖ I am not cold, my home is very near.
+A: 你 走 得 很 快 吧 ？ ‖ Bạn đi nhanh lắm nhỉ? ‖ You walk quickly, right?
+B: 对 ， 十 分钟 就 到 了 。 ‖ Đúng, mười phút là tới. ‖ Yes, I am there in ten minutes.
+@h213a|mono|Cửa đang mở|The door is open|门开着
+门 开 着 ， 他 的 手 里 拿 着 一 个 铅笔 。 ‖ Cửa đang mở, trong tay anh ấy cầm một cây bút chì. ‖ The door is open and he holds a pencil in his hand.
+我们 班 的 同学 笑 着 说话 。 ‖ Các bạn lớp tôi vừa cười vừa nói chuyện. ‖ My classmates talk while smiling.
+一直 往 前 走 ， 路口 旁边 就 是 宾馆 。 ‖ Cứ đi thẳng về phía trước, bên cạnh ngã tư chính là nhà khách. ‖ Keep walking straight; the guesthouse is next to the intersection.
+@h213b|dia|Đi đến nhà khách|Getting to the guesthouse|宾馆|A=Khách;B=Chú bảo vệ
+A: 请问 ， 宾馆 在 哪儿 ？ ‖ Xin hỏi, nhà khách ở đâu? ‖ Excuse me, where is the guesthouse?
+B: 你 一直 往 前 走 ， 到 路口 往 右 。 ‖ Anh cứ đi thẳng, đến ngã tư rẽ phải. ‖ Go straight ahead, and turn right at the intersection.
+A: 门 开 着 吗 ？ ‖ Cửa có đang mở không? ‖ Is the door open?
+B: 开 着 呢 ， 欢迎 你 。 ‖ Đang mở đấy, chào mừng anh. ‖ It is open. Welcome.
+@h214a|mono|Một bộ phim hay|A good film|电影
+我 看 过 那 个 电影 ， 很 有 意思 。 ‖ Tôi đã xem bộ phim đó, rất thú vị. ‖ I have seen that film, and it was interesting.
+虽然 电影 有 点儿 长 ， 但是 我 看 了 两 次 。 ‖ Tuy phim hơi dài, nhưng tôi đã xem hai lần. ‖ Although the film is a bit long, I watched it twice.
+明天 天 晴 ， 我们 去 玩 ， 好 吗 ？ ‖ Ngày mai trời nắng, chúng ta đi chơi nhé? ‖ Tomorrow will be sunny. Shall we go out?
+@h214b|dia|Bạn đã xem phim chưa?|Have you seen the film?|看过|A=Lan;B=Tuấn
+A: 你 看 过 那 个 电影 吗 ？ ‖ Bạn đã xem bộ phim đó chưa? ‖ Have you seen that film?
+B: 看 过 一 次 ， 你 呢 ？ ‖ Xem một lần rồi, còn bạn? ‖ Once. And you?
+A: 没 看 过 ， 它 是 什么 意思 ？ ‖ Chưa xem, nó nói về điều gì? ‖ Not yet. What is it about?
+B: 很 有 意思 ， 我们 一起 去 看 吧 。 ‖ Rất thú vị, chúng ta cùng đi xem nhé. ‖ It is interesting. Let us go see it together.
+@h215a|mono|Năm mới sắp đến|New Year is coming|新年
+新年 就要 到 了 ， 大家 都 很 高兴 。 ‖ Năm mới sắp đến rồi, mọi người đều rất vui. ‖ The New Year is coming and everyone is happy.
+我 妹妹 买 了 火车 票 ， 要 去 看 爷爷 。 ‖ Em gái tôi mua vé tàu, định đi thăm ông. ‖ My sister bought a train ticket to visit Grandpa.
+今天 天 阴 ， 可是 我 觉得 更 开心 。 ‖ Hôm nay trời âm u, nhưng tôi thấy càng vui hơn. ‖ It is cloudy today, but I feel even happier.
+@h215b|dia|Ở ga tàu|At the train station|火车站|A=Khách;B=Nhân viên
+A: 请问 ， 去 北京 的 票 多少 钱 ？ ‖ Xin hỏi, vé đi Bắc Kinh bao nhiêu tiền? ‖ Excuse me, how much is a ticket to Beijing?
+B: 一 张 三百 块 ， 你 要 几 张 ？ ‖ Một vé ba trăm tệ, bạn cần mấy vé? ‖ Three hundred yuan each. How many do you need?
+A: 我 要 两 张 ， 新年 就要 到 了 。 ‖ Tôi lấy hai vé, năm mới sắp đến rồi. ‖ Two, please. The New Year is coming.
+B: 好 ， 祝 你 新年 快乐 ！ ‖ Vâng, chúc bạn năm mới vui vẻ! ‖ Okay, happy New Year!

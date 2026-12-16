@@ -1,0 +1,17 @@
+MP=[
+ ['n-l','n / l','Người miền Bắc hay lẫn n và l. n: âm mũi, đầu lưỡi chạm lợi trên, hơi thoát ra mũi. l: hơi thoát ra hai bên lưỡi, không qua mũi.',[['女:nǚ:nữ, con gái','旅:lǚ:du lịch'],['男:nán:nam','蓝:lán:xanh lam'],['你:nǐ:bạn','李:lǐ:họ Lý'],['牛:niú:con bò','留:liú:ở lại'],['年:nián:năm','连:lián:liền, nối']]],
+ ['zh-z','zh / z','zh: uốn đầu lưỡi lên vòm miệng, như "tr" đọc uốn lưỡi. z: lưỡi thẳng, đầu lưỡi chạm sau răng cửa, gần "ch" nhẹ, không bật hơi.',[['知:zhī:biết','资:zī:vốn, tiền'],['志:zhì:chí','字:zì:chữ'],['猪:zhū:con lợn','租:zū:thuê'],['找:zhǎo:tìm','早:zǎo:sớm']]],
+ ['ch-c','ch / c','Cả hai đều bật hơi mạnh. ch: uốn lưỡi. c: lưỡi thẳng, đọc như "ts" có bật hơi.',[['初:chū:đầu tiên','粗:cū:thô, to'],['柴:chái:củi','才:cái:mới; tài'],['插:chā:cắm','擦:cā:lau'],['迟:chí:muộn','词:cí:từ']]],
+ ['sh-s','sh / s','sh: uốn lưỡi, giống "s" của người miền Nam. s: lưỡi thẳng, giống "x" tiếng Việt.',[['山:shān:núi','三:sān:ba'],['是:shì:là','四:sì:bốn'],['书:shū:sách','苏:sū:họ Tô'],['树:shù:cây','速:sù:nhanh']]],
+ ['q-ch','q / ch','q: mặt lưỡi áp lên vòm, môi dẹt, bật hơi, gần "ch" tiếng Việt nhưng có hơi. ch: uốn lưỡi, bật hơi.',[['七:qī:bảy','吃:chī:ăn'],['骑:qí:cưỡi','迟:chí:muộn'],['起:qǐ:dậy','尺:chǐ:thước']]],
+ ['x-sh','x / sh','x: mặt lưỡi gần vòm, môi dẹt, như "x" nhưng ép hơi hơn. sh: uốn lưỡi.',[['西:xī:phía tây','诗:shī:thơ'],['洗:xǐ:rửa','使:shǐ:khiến'],['习:xí:học tập','十:shí:mười']]],
+ ['b-p','b / p','b: không bật hơi, gần "p" trong "pin". p: bật hơi mạnh, đặt tay trước miệng sẽ thấy gió.',[['爸:bà:bố','怕:pà:sợ'],['白:bái:trắng','牌:pái:thẻ, biển'],['宝:bǎo:báu vật','跑:pǎo:chạy']]],
+ ['d-t','d / t','d: không bật hơi, gần "t" tiếng Việt. t: bật hơi, gần "th".',[['弟:dì:em trai','替:tì:thay'],['读:dú:đọc','图:tú:tranh, bản đồ'],['多:duō:nhiều','拖:tuō:kéo']]],
+ ['g-k','g / k','g: không bật hơi, gần "c" tiếng Việt. k: bật hơi, gần "kh" nhưng không cọ xát.',[['哥:gē:anh trai','科:kē:khoa'],['狗:gǒu:con chó','口:kǒu:miệng'],['关:guān:đóng','宽:kuān:rộng']]],
+ ['u-ü','u / ü','ü: môi tròn như "u" nhưng lưỡi để như "i", nghe gần "uy" đọc liền. Sau j, q, x, y thì ü viết thành u.',[['女:nǚ:nữ, con gái','努:nǔ:cố gắng'],['旅:lǚ:du lịch','鲁:lǔ:nước Lỗ'],['驴:lǘ:con lừa','炉:lú:cái lò']]],
+ ['an-ang','an / ang','an: kết thúc bằng "n", đầu lưỡi chạm lợi. ang: kết thúc bằng "ng", lưỡi lùi về sau, miệng mở.',[['山:shān:núi','伤:shāng:vết thương'],['饭:fàn:cơm','放:fàng:đặt, thả'],['蓝:lán:xanh lam','狼:láng:con sói'],['半:bàn:một nửa','棒:bàng:giỏi; cái gậy']]],
+ ['en-eng','en / eng','en: kết thúc bằng "n". eng: kết thúc bằng "ng", đọc gần "âng".',[['分:fēn:phút','风:fēng:gió'],['真:zhēn:thật','蒸:zhēng:hấp'],['身:shēn:cơ thể','声:shēng:âm thanh']]],
+ ['in-ing','in / ing','in: kết thúc bằng "n", gần "in". ing: kết thúc bằng "ng", gần "inh".',[['心:xīn:tim','星:xīng:ngôi sao'],['民:mín:dân','明:míng:sáng'],['林:lín:rừng','零:líng:số không'],['金:jīn:vàng','经:jīng:trải qua']]],
+ ['ian-iang','ian / iang','ian: đọc gần "iên". iang: đọc gần "i-ang", có "ng" ở cuối.',[['先:xiān:trước','香:xiāng:thơm'],['千:qiān:nghìn','枪:qiāng:súng'],['脸:liǎn:mặt','两:liǎng:hai']]],
+ ['r-l','r / l','r: uốn lưỡi, hơi rung, gần "r" (hoặc "gi") của miền Nam. l: như "l" tiếng Việt.',[['日:rì:ngày','力:lì:sức'],['让:ràng:để, cho','浪:làng:sóng'],['肉:ròu:thịt','漏:lòu:rò rỉ']]],
+]

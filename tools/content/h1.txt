@@ -1,0 +1,161 @@
+@h101a|mono|Tin nhắn chào bạn mới|A greeting message to a new friend|问候
+你好 ！ 我 是 小明 。 ‖ Xin chào! Tôi là Tiểu Minh. ‖ Hello! I am Xiao Ming.
+您 好 ， 老师 ！ ‖ Chào thầy cô ạ! ‖ Hello, teacher!
+你们 好 ， 欢迎 你们 。 ‖ Chào các bạn, chào mừng các bạn. ‖ Hello everyone, welcome.
+对不起 ， 我 来 晚 了 。 ‖ Xin lỗi, tôi đến muộn rồi. ‖ Sorry, I am late.
+没关系 ， 请 坐 。 ‖ Không sao, mời ngồi. ‖ No problem, please sit down.
+@h101b|dia|Gặp nhau ở cổng trường|Meeting at the school gate|校门|A=Lan;B=Tiểu Minh
+A: 你好 ！ ‖ Chào bạn! ‖ Hello!
+B: 你好 ， 你 是 小丽 吗 ？ ‖ Chào bạn, bạn là Tiểu Lệ phải không? ‖ Hello, are you Xiao Li?
+A: 对不起 ， 我 不 是 。 我 叫 小兰 。 ‖ Xin lỗi, không phải. Tôi tên Tiểu Lan. ‖ Sorry, I am not. My name is Xiao Lan.
+B: 没关系 ！ 你 好 ， 小兰 ！ ‖ Không sao! Chào Tiểu Lan! ‖ No problem! Hello, Xiao Lan!
+A: 你 好 ！ 再见 ！ ‖ Chào bạn! Tạm biệt! ‖ Hello! Goodbye!
+@h102a|mono|Tấm thiệp cảm ơn|A thank-you card|谢意
+谢谢 老师 ！ ‖ Cảm ơn thầy cô! ‖ Thank you, teacher!
+谢谢 你们 ， 我 很 高兴 。 ‖ Cảm ơn các bạn, tôi rất vui. ‖ Thank you all, I am very happy.
+不 客气 。 ‖ Đừng khách sáo. ‖ You are welcome.
+明天 再见 ！ ‖ Ngày mai gặp lại! ‖ See you tomorrow!
+@h102b|dia|Ở quán cà phê|At the café|咖啡|A=Khách;B=Nhân viên
+A: 你好 ， 请 给 我 一 杯 茶 。 ‖ Chào bạn, cho tôi một cốc trà. ‖ Hello, a cup of tea, please.
+B: 好 的 ， 给 你 。 ‖ Vâng, của bạn đây. ‖ Okay, here you are.
+A: 谢谢 ！ ‖ Cảm ơn! ‖ Thank you!
+B: 不 客气 。 再见 ！ ‖ Đừng khách sáo. Tạm biệt! ‖ You are welcome. Goodbye!
+@h103a|mono|Tự giới thiệu|Introducing myself|自我
+你好 ， 我 叫 大卫 。 ‖ Xin chào, tôi tên David. ‖ Hello, my name is David.
+我 是 学生 ， 我 是 美国 人 。 ‖ Tôi là học sinh, tôi là người Mỹ. ‖ I am a student, and I am American.
+他 是 我 的 老师 ， 他 是 中国 人 。 ‖ Ông ấy là thầy của tôi, ông ấy là người Trung Quốc. ‖ He is my teacher, and he is Chinese.
+很 高兴 认识 你们 。 ‖ Rất vui được làm quen với các bạn. ‖ Nice to meet you all.
+@h103b|dia|Hỏi tên|Asking names|名字|A=An;B=Lệ
+A: 你 叫 什么 名字 ？ ‖ Bạn tên là gì? ‖ What is your name?
+B: 我 叫 小丽 。 你 呢 ？ ‖ Tôi tên Tiểu Lệ. Còn bạn? ‖ I am Xiao Li. And you?
+A: 我 叫 王 小明 。 你 是 学生 吗 ？ ‖ Tôi tên Vương Tiểu Minh. Bạn là học sinh à? ‖ I am Wang Xiaoming. Are you a student?
+B: 是 ， 我 是 学生 。 你 呢 ？ ‖ Vâng, tôi là học sinh. Còn bạn? ‖ Yes, I am. And you?
+A: 我 是 老师 。 ‖ Tôi là giáo viên. ‖ I am a teacher.
+@h104a|mono|Giới thiệu bạn tôi|My friend|朋友
+这 是 我 的 朋友 ， 他 叫 小王 。 ‖ Đây là bạn tôi, anh ấy tên Tiểu Vương. ‖ This is my friend. His name is Xiao Wang.
+他 是 我 的 同学 ， 他 是 中国 人 。 ‖ Anh ấy là bạn học của tôi, là người Trung Quốc. ‖ He is my classmate and he is Chinese.
+她 是 谁 ？ 她 是 我 的 汉语 老师 。 ‖ Cô ấy là ai? Cô ấy là cô giáo tiếng Trung của tôi. ‖ Who is she? She is my Chinese teacher.
+我们 都 是 好 朋友 。 ‖ Chúng tôi đều là bạn tốt. ‖ We are all good friends.
+@h104b|dia|Ảnh gia đình bạn|A friend's photo|照片|A=Mai;B=Hùng
+A: 这 是 谁 ？ ‖ Đây là ai? ‖ Who is this?
+B: 这 是 我 的 朋友 。 ‖ Đây là bạn tôi. ‖ This is my friend.
+A: 他 是 哪 国 人 ？ ‖ Anh ấy là người nước nào? ‖ Which country is he from?
+B: 他 是 美国 人 。 他 是 我 的 同学 。 ‖ Anh ấy là người Mỹ. Anh ấy là bạn học của tôi. ‖ He is American. He is my classmate.
+A: 他 也 学 汉语 吗 ？ ‖ Anh ấy cũng học tiếng Trung à? ‖ Does he study Chinese too?
+B: 是 ， 他 学 汉语 。 ‖ Vâng, anh ấy học tiếng Trung. ‖ Yes, he studies Chinese.
+@h105a|mono|Nhà tôi có năm người|My family of five|全家
+我 家 有 五 口 人 。 ‖ Nhà tôi có năm người. ‖ There are five people in my family.
+爸爸 、 妈妈 、 哥哥 、 妹妹 和 我 。 ‖ Bố, mẹ, anh trai, em gái và tôi. ‖ Dad, mom, my older brother, my younger sister and I.
+我 今年 二十 岁 ， 妹妹 今年 十五 岁 。 ‖ Năm nay tôi hai mươi tuổi, em gái mười lăm tuổi. ‖ I am twenty this year, and my sister is fifteen.
+我们 家 很 快乐 。 ‖ Nhà chúng tôi rất vui vẻ. ‖ Our family is very happy.
+@h105b|dia|Hỏi tuổi|Asking ages|年龄|A=Cô giáo;B=Bé An
+A: 你 今年 几 岁 了 ？ ‖ Năm nay con mấy tuổi rồi? ‖ How old are you this year?
+B: 我 今年 六 岁 了 。 ‖ Năm nay con sáu tuổi rồi ạ. ‖ I am six this year.
+A: 你 家 有 几 口 人 ？ ‖ Nhà con có mấy người? ‖ How many people are in your family?
+B: 有 四 口 人 。 爸爸 、 妈妈 、 姐姐 和 我 。 ‖ Có bốn người ạ. Bố, mẹ, chị gái và con. ‖ Four. Dad, mom, my older sister and me.
+A: 你 姐姐 多 大 了 ？ ‖ Chị con bao nhiêu tuổi rồi? ‖ How old is your sister?
+B: 她 今年 十二 岁 。 ‖ Năm nay chị mười hai tuổi ạ. ‖ She is twelve this year.
+@h106a|mono|Tôi biết nấu ăn|I can cook|会做
+我 妈妈 会 做 菜 ， 她 做 的 菜 很 好吃 。 ‖ Mẹ tôi biết nấu ăn, món bà nấu rất ngon. ‖ My mom can cook, and her food is delicious.
+我 不 会 做 菜 ， 我 会 说 汉语 。 ‖ Tôi không biết nấu ăn, tôi biết nói tiếng Trung. ‖ I cannot cook, but I can speak Chinese.
+我 也 会 写 汉字 。 ‖ Tôi cũng biết viết chữ Hán. ‖ I can write Chinese characters too.
+我 想 学 做 菜 。 ‖ Tôi muốn học nấu ăn. ‖ I want to learn to cook.
+@h106b|dia|Bạn biết đọc chữ này không?|Can you read this character?|汉字|A=Lan;B=Tuấn
+A: 你 会 说 汉语 吗 ？ ‖ Bạn biết nói tiếng Trung không? ‖ Can you speak Chinese?
+B: 我 会 说 ， 可是 我 不 会 写 。 ‖ Tôi biết nói, nhưng tôi không biết viết. ‖ I can speak it, but I cannot write it.
+A: 这 个 字 怎么 读 ？ ‖ Chữ này đọc thế nào? ‖ How do you read this character?
+B: 这 个 字 读 好 。 ‖ Chữ này đọc là hǎo. ‖ This character is read hǎo.
+A: 谢谢 你 ！ ‖ Cảm ơn bạn! ‖ Thank you!
+@h107a|mono|Nhật ký hôm nay|Today's diary|日记
+今天 是 九月 十 号 ， 星期 三 。 ‖ Hôm nay là ngày 10 tháng 9, thứ Tư. ‖ Today is September 10th, Wednesday.
+昨天 我 去 学校 了 ， 今天 我 不 去 。 ‖ Hôm qua tôi đến trường, hôm nay tôi không đi. ‖ I went to school yesterday; today I am not going.
+明天 我 去 看 朋友 。 ‖ Ngày mai tôi đi thăm bạn. ‖ Tomorrow I will visit a friend.
+我 想 看 一 本 书 。 ‖ Tôi muốn đọc một cuốn sách. ‖ I want to read a book.
+@h107b|dia|Hôm nay là ngày mấy?|What is the date today?|日期|A=Lan;B=Minh
+A: 请问 ， 今天 几 号 ？ ‖ Xin hỏi, hôm nay là ngày mấy? ‖ Excuse me, what is the date today?
+B: 今天 五 号 ， 星期 五 。 ‖ Hôm nay ngày 5, thứ Sáu. ‖ Today is the 5th, Friday.
+A: 明天 呢 ？ ‖ Còn ngày mai? ‖ And tomorrow?
+B: 明天 是 六 号 ， 星期 六 。 ‖ Ngày mai là ngày 6, thứ Bảy. ‖ Tomorrow is the 6th, Saturday.
+A: 谢谢 ， 明天 我 去 学校 看 书 。 ‖ Cảm ơn, ngày mai tôi đến trường đọc sách. ‖ Thanks, tomorrow I will go to school to read.
+@h108a|mono|Đi mua đồ|Going shopping|买东西
+下午 我 去 商店 。 ‖ Buổi chiều tôi đi cửa hàng. ‖ In the afternoon I go to the shop.
+我 想 买 一 个 杯子 。 ‖ Tôi muốn mua một cái cốc. ‖ I want to buy a cup.
+这 个 杯子 多少 钱 ？ 十 块 。 ‖ Cái cốc này bao nhiêu tiền? Mười tệ. ‖ How much is this cup? Ten yuan.
+我 买 了 ， 我 很 高兴 。 ‖ Tôi mua rồi, tôi rất vui. ‖ I bought it, and I am very happy.
+@h108b|dia|Ở nhà ăn|In the canteen|食堂|A=Hùng;B=Lan
+A: 你 想 吃 什么 ？ ‖ Bạn muốn ăn gì? ‖ What would you like to eat?
+B: 我 想 吃 米饭 ， 你 呢 ？ ‖ Tôi muốn ăn cơm, còn bạn? ‖ I want rice. And you?
+A: 我 想 喝 茶 ， 不 想 吃 米饭 。 ‖ Tôi muốn uống trà, không muốn ăn cơm. ‖ I want tea, not rice.
+B: 好 ， 我们 去 买 吧 。 ‖ Được, chúng ta đi mua nhé. ‖ Okay, let us go buy it.
+@h109a|mono|Con mèo của tôi|My cat|小猫
+我 有 一 只 小 猫 。 ‖ Tôi có một chú mèo nhỏ. ‖ I have a little cat.
+它 在 椅子 下面 。 ‖ Nó ở dưới cái ghế. ‖ It is under the chair.
+我 哥哥 有 一 只 小 狗 ， 它 在 那儿 。 ‖ Anh trai tôi có một chú chó nhỏ, nó ở đằng kia. ‖ My brother has a little dog, and it is over there.
+我们 都 很 爱 它们 。 ‖ Chúng tôi đều rất yêu chúng. ‖ We all love them very much.
+@h109b|dia|Bạn làm việc ở đâu?|Where do you work?|工作|A=Bình;B=Hoa
+A: 你 在 哪儿 工作 ？ ‖ Bạn làm việc ở đâu? ‖ Where do you work?
+B: 我 在 医院 工作 ， 我 是 医生 。 ‖ Tôi làm việc ở bệnh viện, tôi là bác sĩ. ‖ I work in a hospital. I am a doctor.
+A: 你 儿子 呢 ？ ‖ Còn con trai bạn? ‖ And your son?
+B: 他 在 学校 ， 他 是 学生 。 ‖ Cháu ở trường, cháu là học sinh. ‖ He is at school. He is a student.
+A: 你 家 很 好 ！ ‖ Gia đình bạn thật tốt! ‖ You have a nice family!
+@h110a|mono|Tìm chỗ ngồi|Finding a seat|座位
+这儿 有 一 张 桌子 。 ‖ Ở đây có một cái bàn. ‖ There is a table here.
+桌子 上 有 一 个 电脑 和 两 本 书 。 ‖ Trên bàn có một cái máy tính và hai cuốn sách. ‖ On the table there is a computer and two books.
+桌子 前面 有 人 ， 后面 没有 人 。 ‖ Phía trước bàn có người, phía sau không có người. ‖ There is someone in front of the table, and nobody behind it.
+我 能 坐 后面 吗 ？ ‖ Tôi ngồi phía sau được không? ‖ May I sit in the back?
+@h110b|dia|Ở thư viện|In the library|图书馆|A=Lan;B=Tuấn
+A: 请问 ， 我 能 坐 这儿 吗 ？ ‖ Xin hỏi, tôi ngồi đây được không? ‖ Excuse me, may I sit here?
+B: 对不起 ， 这儿 有 人 。 ‖ Xin lỗi, ở đây có người rồi. ‖ Sorry, this seat is taken.
+A: 那 前面 有 人 吗 ？ ‖ Vậy phía trước có người không? ‖ Then is anyone sitting in front?
+B: 前面 没有 人 ， 你 可以 坐 。 ‖ Phía trước không có ai, bạn ngồi được. ‖ Nobody is in front, you can sit there.
+A: 谢谢 ！ ‖ Cảm ơn! ‖ Thank you!
+@h111a|mono|Một ngày của tôi|My day|一天
+现在 是 早上 七 点 ， 我 起床 了 。 ‖ Bây giờ là bảy giờ sáng, tôi dậy rồi. ‖ It is seven in the morning now, and I get up.
+中午 十二 点 ， 我们 吃饭 。 ‖ Mười hai giờ trưa, chúng tôi ăn cơm. ‖ At noon we eat.
+下午 六 点 ， 我 回 家 。 ‖ Sáu giờ chiều, tôi về nhà. ‖ At six in the afternoon I go home.
+晚上 我 看 电影 。 ‖ Buổi tối tôi xem phim. ‖ In the evening I watch a movie.
+@h111b|dia|Mấy giờ rồi?|What time is it?|时间|A=Nam;B=Lan
+A: 现在 几 点 ？ ‖ Bây giờ mấy giờ? ‖ What time is it now?
+B: 现在 两 点 十 分 。 ‖ Bây giờ là hai giờ mười phút. ‖ It is ten past two.
+A: 你 什么 时候 回 家 ？ ‖ Khi nào bạn về nhà? ‖ When do you go home?
+B: 我 五 点 回 家 。 你 呢 ？ ‖ Tôi năm giờ về nhà. Còn bạn? ‖ At five. And you?
+A: 我 们 一起 回 吧 。 ‖ Chúng ta cùng về nhé. ‖ Let us go back together.
+@h112a|mono|Dự báo thời tiết|Weather forecast|天气
+今天 天气 很 好 ， 不 冷 也 不 热 。 ‖ Hôm nay trời rất đẹp, không lạnh cũng không nóng. ‖ The weather is nice today, neither cold nor hot.
+明天 会 下雨 ， 请 带 一 把 伞 。 ‖ Ngày mai sẽ mưa, xin hãy mang theo một cái ô. ‖ It will rain tomorrow, so please bring an umbrella.
+下 个 星期 天气 太 热 了 。 ‖ Tuần sau trời nóng quá. ‖ Next week it will be too hot.
+@h112b|dia|Mai trời thế nào?|How is the weather tomorrow?|明天|A=Hoa;B=Minh
+A: 明天 天气 怎么样 ？ ‖ Ngày mai thời tiết thế nào? ‖ How is the weather tomorrow?
+B: 明天 下雨 ， 很 冷 。 ‖ Ngày mai mưa, rất lạnh. ‖ It will rain and be cold.
+A: 那 我们 不 去 商店 了 。 ‖ Vậy chúng ta không đi cửa hàng nữa. ‖ Then we will not go to the shop.
+B: 好 ， 在 家 吃 水果 吧 。 ‖ Được, ở nhà ăn trái cây nhé. ‖ Okay, let us eat fruit at home.
+@h113a|mono|Anh ấy đang làm gì?|What is he doing?|在做
+喂 ， 你 好 ！ 我 是 小李 。 ‖ A lô, xin chào! Tôi là Tiểu Lý. ‖ Hello! This is Xiao Li.
+我 哥哥 在 看 电视 ， 我 妈妈 在 做 菜 。 ‖ Anh tôi đang xem tivi, mẹ tôi đang nấu ăn. ‖ My brother is watching TV and my mom is cooking.
+我 在 学习 汉语 。 ‖ Tôi đang học tiếng Trung. ‖ I am studying Chinese.
+你 在 做 什么 呢 ？ ‖ Bạn đang làm gì đấy? ‖ What are you doing?
+@h113b|dia|Gọi điện thoại|A phone call|电话|A=Lan;B=Mẹ
+A: 喂 ， 妈妈 ， 你 在 做 什么 呢 ？ ‖ A lô, mẹ ơi, mẹ đang làm gì đấy? ‖ Hello, Mom, what are you doing?
+B: 我 在 看 电视 。 你 呢 ？ ‖ Mẹ đang xem tivi. Còn con? ‖ I am watching TV. And you?
+A: 我 在 学习 。 下午 我 想 给 你 打电话 。 ‖ Con đang học. Chiều con muốn gọi cho mẹ. ‖ I am studying. I want to call you this afternoon.
+B: 好 ， 你 去 睡觉 吧 。 ‖ Được, con đi ngủ đi. ‖ Okay, go to sleep.
+@h114a|mono|Đi mua sắm cuối tuần|Weekend shopping|买衣服
+周末 她 去 商店 买 了 很 多 衣服 。 ‖ Cuối tuần cô ấy đi cửa hàng mua rất nhiều quần áo. ‖ At the weekend she went to the shop and bought many clothes.
+这 件 衣服 很 漂亮 ， 她 买 了 一 件 。 ‖ Cái áo này rất đẹp, cô ấy mua một cái. ‖ This piece of clothing is pretty, so she bought one.
+她 还 买 了 一点儿 苹果 。 ‖ Cô ấy còn mua một ít táo. ‖ She also bought a few apples.
+她 开 车 回来 ， 二十 分钟 就 到 了 。 ‖ Cô ấy lái xe về, hai mươi phút là tới. ‖ She drove back and got there in twenty minutes.
+@h114b|dia|Ở cửa hàng quần áo|At the clothes shop|买衣|A=Khách;B=Nhân viên
+A: 先生 ， 这 件 衣服 怎么样 ？ ‖ Thưa ông, cái áo này thế nào ạ? ‖ Sir, how about this piece?
+B: 很 漂亮 ， 你 看 ， 它 不 贵 。 ‖ Rất đẹp, bạn xem, nó không đắt. ‖ Very pretty. Look, it is not expensive.
+A: 我 看见 了 。 我 想 买 两 件 。 ‖ Tôi thấy rồi. Tôi muốn mua hai cái. ‖ I see it. I would like to buy two.
+B: 好 的 ， 请 等 一下 。 ‖ Vâng, xin đợi một chút. ‖ Okay, please wait a moment.
+@h115a|mono|Tôi đến Trung Quốc bằng máy bay|I came to China by plane|坐飞机
+我 是 坐 飞机 来 的 。 ‖ Tôi đến bằng máy bay. ‖ I came by plane.
+我 在 大学 学习 汉语 ， 已经 一 年 了 。 ‖ Tôi học tiếng Trung ở trường đại học, đã một năm rồi. ‖ I study Chinese at university, and it has been a year.
+我 坐 出租车 去 饭店 ， 很 高兴 认识 你们 。 ‖ Tôi đi taxi đến khách sạn, rất vui được làm quen với các bạn. ‖ I take a taxi to the hotel. Nice to meet you all.
+@h115b|dia|Làm quen ở sân bay|Meeting at the airport|机场|A=Lan;B=David
+A: 你 好 ， 我 叫 小兰 。 我 认识 你 。 ‖ Chào bạn, tôi tên Tiểu Lan. Tôi biết bạn. ‖ Hello, I am Xiao Lan. I know you.
+B: 你 好 ， 很 高兴 认识 你 。 ‖ Chào bạn, rất vui được làm quen. ‖ Hello, nice to meet you.
+A: 你 是 坐 飞机 来 的 吗 ？ ‖ Bạn đến bằng máy bay à? ‖ Did you come by plane?
+B: 是 的 ， 我 想 坐 出租车 去 饭店 。 ‖ Vâng, tôi muốn đi taxi đến khách sạn. ‖ Yes, I want to take a taxi to the hotel.
+A: 我们 一起 去 吧 。 ‖ Chúng ta cùng đi nhé. ‖ Let us go together.

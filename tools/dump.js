@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm');
+const src=fs.readFileSync(process.argv[2],'utf8');
+const a=src.indexOf('const LESSONS=['),b=src.indexOf('/* index all phrases */');
+const code=src.slice(a,b)+'\n;__out={LESSONS,READS,GL,parse};';
+const ctx={__out:null};vm.createContext(ctx);vm.runInContext(code,ctx);
+const {LESSONS,READS,GL,parse}=ctx.__out;
+LESSONS.forEach(L=>{L.phrases.forEach((x,i)=>x.id=L.id+'-'+i);L.grammar.forEach((g,gi)=>g.ex.forEach((x,i)=>x.id=L.id+'-g'+gi+'-'+i));L.dialog.forEach((x,i)=>x.id=L.id+'-d'+i);
+ [...L.phrases,...L.grammar.flatMap(g=>g.ex),...L.dialog].forEach(x=>{x.w=parse(x.s);x.h=x.w.map(w=>w.h).join('')})});
+READS.forEach(T=>T.lines.forEach((x,i)=>{x.id=T.id+'-'+i;x.w=parse(x.s);x.h=x.w.map(w=>w.h).join('')}));
+fs.writeFileSync(process.argv[3],JSON.stringify({LESSONS,READS,GL}));
+console.log(LESSONS.length,READS.length,Object.keys(GL).length);

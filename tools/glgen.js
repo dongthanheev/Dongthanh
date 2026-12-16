@@ -1,0 +1,10 @@
+const fs=require("fs");const dir=process.argv[2];
+const idx=fs.readFileSync("/home/user/dongthanh/index.html","utf8");
+const GL={};const m=idx.match(/const GL=Object\.fromEntries\(`([\s\S]*?)`/);m[1].split(/;(?! )/).forEach(e=>{GL[e.split('=')[0]]=1});
+(idx.match(/GL2=`([\s\S]*?)`/g)||[]).forEach(b=>b.slice(5,-1).split(/;(?! )/).forEach(e=>{GL[e.split('=')[0]]=1}));
+const L=eval("["+fs.readFileSync(dir+"/les.js","utf8")+"]");const out=[];
+const man=fs.existsSync(dir+"/glm.txt")?fs.readFileSync(dir+"/glm.txt","utf8").trim():'';
+man.split(/;(?! )/).filter(Boolean).forEach(e=>GL[e.split('=')[0]]=1);
+const clean=s=>s.replace(/[;=|]/g,',');
+L.forEach(l=>l.phrases.forEach(x=>{const h=x.s.split(' ').map(t=>t.split(':')[0]).join('');if(!GL[h]){GL[h]=1;out.push(h+'='+clean(x.vi)+'|'+clean(x.en))}}));
+fs.writeFileSync(dir+"/gl.txt",[man,...out].filter(Boolean).join(';'));console.log('auto',out.length);
